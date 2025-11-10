@@ -1,0 +1,164 @@
+================================================================================
+THAI WATSADU PRODUCT MATCHING & PRICE COMPARISON REPORT
+================================================================================
+Generated: 2025-11-09T13:25:05.698517
+
+OVERALL STATISTICS
+--------------------------------------------------------------------------------
+Total Thai Watsadu products analyzed: 5,179
+Total products with matches found: 1,507
+Match rate: 29.1%
+
+PRICE COMPARISON SUMMARY
+--------------------------------------------------------------------------------
+Thai Watsadu is CHEAPER: 1,573 (45.1%)
+Thai Watsadu is MORE EXPENSIVE: 1,068 (30.6%)
+Same price: 847 (24.3%)
+
+BREAKDOWN BY RETAILER
+--------------------------------------------------------------------------------
+
+HomePro:
+  Total matches: 2,087
+  Thai Watsadu cheaper: 940
+  Thai Watsadu more expensive: 616
+  Same price: 531
+  Average price difference: -65.58 THB
+
+DoHome:
+  Total matches: 870
+  Thai Watsadu cheaper: 399
+  Thai Watsadu more expensive: 273
+  Same price: 198
+  Average price difference: +32.70 THB
+
+GlobalHouse:
+  Total matches: 205
+  Thai Watsadu cheaper: 104
+  Thai Watsadu more expensive: 80
+  Same price: 21
+  Average price difference: -1739.11 THB
+
+Boonthavorn:
+  Total matches: 250
+  Thai Watsadu cheaper: 92
+  Thai Watsadu more expensive: 80
+  Same price: 78
+  Average price difference: +104.53 THB
+
+MegaHome:
+  Total matches: 76
+  Thai Watsadu cheaper: 38
+  Thai Watsadu more expensive: 19
+  Same price: 19
+  Average price difference: -128.18 THB
+
+TOP 10 PRICE ADVANTAGES (Thai Watsadu is cheaper)
+--------------------------------------------------------------------------------
+
+1. กระดาษทรายขัดสกิมโค้ท WAC TOA รุ่น 100 ขนาด 9 x 11 นิ้ว สีน้
+   Thai Watsadu: 9.00 THB
+   DoHome: 4704.00 THB
+   SAVINGS: 4695.00 THB (99.8%) - Match confidence: 56.9%
+
+2. กระดาษทรายขัดสกิมโค้ท WAC TOA รุ่น 100 ขนาด 9 x 11 นิ้ว สีน้
+   Thai Watsadu: 9.00 THB
+   DoHome: 4222.00 THB
+   SAVINGS: 4213.00 THB (99.8%) - Match confidence: 56.8%
+
+3. กระดาษทรายขัดสกิมโค้ท WAC TOA รุ่น 100 ขนาด 9 x 11 นิ้ว สีน้
+   Thai Watsadu: 9.00 THB
+   HomePro: 490.00 THB
+   SAVINGS: 481.00 THB (98.2%) - Match confidence: 55.5%
+
+4. กระดาษทรายขัดสกิมโค้ท WAC TOA รุ่น 100 ขนาด 9 x 11 นิ้ว สีน้
+   Thai Watsadu: 9.00 THB
+   DoHome: 453.00 THB
+   SAVINGS: 444.00 THB (98.0%) - Match confidence: 60.3%
+
+5. ประแจแหวนข้างปากตาย STANLEY รุ่น STMT80215-8 ขนาด 1 นิ้ว สีเ
+   Thai Watsadu: 33.00 THB
+   HomePro: 950.00 THB
+   SAVINGS: 917.00 THB (96.5%) - Match confidence: 50.5%
+
+6. สบู่เหลวล้างมือ SPACLEAN ขนาด 400 มล. (แพ็ก 1 แถม 1) กลิ่นไน
+   Thai Watsadu: 72.00 THB
+   HomePro: 1990.00 THB
+   SAVINGS: 1918.00 THB (96.4%) - Match confidence: 69.4%
+
+7. สบู่เหลวล้างมือ SPACLEAN ขนาด 400 มล. (แพ็ก 1 แถม 1) กลิ่นไน
+   Thai Watsadu: 72.00 THB
+   HomePro: 1990.00 THB
+   SAVINGS: 1918.00 THB (96.4%) - Match confidence: 69.4%
+
+8. ประแจแหวนข้างปากตาย STANLEY รุ่น STMT80216-8 ขนาด 7 มม. สีเง
+   Thai Watsadu: 35.00 THB
+   HomePro: 950.00 THB
+   SAVINGS: 915.00 THB (96.3%) - Match confidence: 51.0%
+
+9. ประแจแหวนข้างปากตาย STANLEY รุ่น STMT80217-8 ขนาด 8 มม. สีเง
+   Thai Watsadu: 40.00 THB
+   HomePro: 950.00 THB
+   SAVINGS: 910.00 THB (95.8%) - Match confidence: 51.0%
+
+10. ประแจแหวนข้างปากตาย STANLEY รุ่น STMT80218-8 ขนาด 9 มม. สีเง
+   Thai Watsadu: 45.00 THB
+   HomePro: 950.00 THB
+   SAVINGS: 905.00 THB (95.3%) - Match confidence: 51.0%
+
+TOP 10 PRICE DISADVANTAGES (Thai Watsadu is more expensive)
+--------------------------------------------------------------------------------
+
+1. เครื่องกำเนิดไฟฟ้าดีเซล HYUNDAI รุ่น HD6500LDE กำลัง 5.0 กิโ
+   Thai Watsadu: 62900.00 THB
+   HomePro: 1990.00 THB
+   EXTRA COST: 60910.00 THB (3060.8%) - Match confidence: 71.5%
+
+2. แอร์ติดผนัง Inverter 21,500 BTU SAMSUNG รุ่น AR24DYHZBWKNST
+   Thai Watsadu: 29990.00 THB
+   GlobalHouse: 1000.00 THB
+   EXTRA COST: 28990.00 THB (2899.0%) - Match confidence: 69.6%
+
+3. แอร์ติดผนัง Inverter 18,000 BTU SAMSUNG รุ่น AR18DYHZBWKNST
+   Thai Watsadu: 22990.00 THB
+   GlobalHouse: 1000.00 THB
+   EXTRA COST: 21990.00 THB (2199.0%) - Match confidence: 76.3%
+
+4. แอร์ติดผนัง Inverter 12,000 BTU SAMSUNG รุ่น AR13DYHZBWKNST
+   Thai Watsadu: 16990.00 THB
+   GlobalHouse: 1000.00 THB
+   EXTRA COST: 15990.00 THB (1599.0%) - Match confidence: 77.4%
+
+5. ท่ออ่อนลูกฟูก HACO รุ่น Fx20 ขนาด 20 มม. x 50 เมตร สีขาว
+   Thai Watsadu: 723.00 THB
+   HomePro: 45.00 THB
+   EXTRA COST: 678.00 THB (1506.7%) - Match confidence: 50.7%
+
+6. แอร์ติดผนัง Inverter 9,000 BTU SAMSUNG รุ่น AR10DYHZBWKNST
+   Thai Watsadu: 14990.00 THB
+   GlobalHouse: 1000.00 THB
+   EXTRA COST: 13990.00 THB (1399.0%) - Match confidence: 72.1%
+
+7. เตารีดแห้ง 1,200 วัตต์ PHILIPS รุ่น GC160/22 สีขาว
+   Thai Watsadu: 690.00 THB
+   HomePro: 48.00 THB
+   EXTRA COST: 642.00 THB (1337.5%) - Match confidence: 65.8%
+
+8. ชุดประแจแหวนข้างปากตาย STANLEY รุ่น STMT78092-8 (แพ็ก 14 ชิ้
+   Thai Watsadu: 949.00 THB
+   GlobalHouse: 73.00 THB
+   EXTRA COST: 876.00 THB (1200.0%) - Match confidence: 71.9%
+
+9. ท่ออ่อนลูกฟูก HACO รุ่น Fx20 ขนาด 20 มม. x 50 เมตร สีขาว
+   Thai Watsadu: 723.00 THB
+   HomePro: 99.00 THB
+   EXTRA COST: 624.00 THB (630.3%) - Match confidence: 56.0%
+
+10. เครื่องสกัดไฟฟ้า MAKITA รุ่น M011-M8600B กำลัง 900 วัตต์ ขนา
+   Thai Watsadu: 6980.00 THB
+   HomePro: 990.00 THB
+   EXTRA COST: 5990.00 THB (605.0%) - Match confidence: 67.5%
+
+================================================================================
+End of Report
+================================================================================

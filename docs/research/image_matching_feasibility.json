@@ -1,0 +1,264 @@
+{
+  "approaches": {
+    "Option A: Traditional CV (ResNet + Cosine Similarity)": {
+      "description": "Use pre-trained ResNet to extract image features, compute cosine similarity",
+      "pros": [
+        "Free (self-hosted)",
+        "Fast (~50-100ms per comparison on GPU)",
+        "Moderate accuracy (good for identical products)",
+        "No API dependencies",
+        "Works offline"
+      ],
+      "cons": [
+        "Requires GPU for reasonable speed",
+        "May miss subtle differences (color, size variants)",
+        "Lower accuracy than vision-language models",
+        "Need to implement feature extraction pipeline"
+      ],
+      "cost": "$0 (self-hosted, one-time GPU setup)",
+      "latency": "50-100ms per comparison (GPU), 500ms+ (CPU)",
+      "accuracy": "Moderate (70-80% for identical products)",
+      "implementation_complexity": "Medium",
+      "libraries": [
+        "torch",
+        "torchvision",
+        "PIL"
+      ],
+      "estimated_setup_time": "4-6 hours"
+    },
+    "Option B: Vision-Language Models (CLIP)": {
+      "description": "Use CLIP to understand both image content and text descriptions",
+      "pros": [
+        "Free (self-hosted)",
+        "High accuracy (understands product context)",
+        "Can compare image to text description",
+        "State-of-the-art for semantic similarity",
+        "Good at distinguishing product variants"
+      ],
+      "cons": [
+        "Slower than traditional CV (~200-500ms per comparison)",
+        "Requires GPU for acceptable performance",
+        "Larger model download (~1-2GB)",
+        "Higher memory requirements"
+      ],
+      "cost": "$0 (self-hosted, one-time GPU setup)",
+      "latency": "200-500ms per comparison (GPU), 2-5s (CPU)",
+      "accuracy": "High (85-95% for product matching)",
+      "implementation_complexity": "Medium",
+      "libraries": [
+        "transformers",
+        "torch",
+        "PIL"
+      ],
+      "estimated_setup_time": "3-5 hours"
+    },
+    "Option C: Cloud Vision APIs": {
+      "description": "Use Google Vision API, AWS Rekognition, or similar cloud services",
+      "pros": [
+        "Fast (100-200ms per API call)",
+        "High accuracy",
+        "No GPU required locally",
+        "Managed service (no maintenance)",
+        "Can extract labels, text, logos"
+      ],
+      "cons": [
+        "Paid service ($1.50-$3.50 per 1000 images)",
+        "API rate limits",
+        "Requires internet connection",
+        "Ongoing costs scale with usage",
+        "May not be optimized for product matching"
+      ],
+      "cost": "$2.00 per 1000 images (avg), ~$200-400 for full dataset",
+      "latency": "100-200ms per comparison (network dependent)",
+      "accuracy": "High (90-95%)",
+      "implementation_complexity": "Low",
+      "libraries": [
+        "google-cloud-vision"
+      ],
+      "estimated_setup_time": "2-3 hours"
+    },
+    "Option D: Specialized Product Matching APIs": {
+      "description": "Use product-specific APIs like Clarifai Product Recognition",
+      "pros": [
+        "Optimized for product matching",
+        "Very high accuracy for similar products",
+        "Can detect brand logos, packaging",
+        "Managed service"
+      ],
+      "cons": [
+        "Most expensive ($5-10 per 1000 images)",
+        "API dependencies",
+        "Rate limits",
+        "May have minimum commitment"
+      ],
+      "cost": "$7.00 per 1000 images (avg), ~$700+ for full dataset",
+      "latency": "150-300ms per comparison",
+      "accuracy": "Very High (95-98%)",
+      "implementation_complexity": "Low",
+      "libraries": [
+        "clarifai API client"
+      ],
+      "estimated_setup_time": "2-4 hours"
+    }
+  },
+  "scenarios": {
+    "Naive (all vs all)": {
+      "comparisons": 30183212,
+      "description": "Compare every master product to every competitor product",
+      "practical": false,
+      "reason": "30M+ comparisons - too slow and expensive"
+    },
+    "Fuzzy pre-filter (top 20)": {
+      "comparisons": 103580,
+      "description": "Fuzzy matching first, then image matching for top 20 candidates",
+      "practical": true,
+      "reason": "~100K comparisons - manageable with any approach"
+    },
+    "Fuzzy pre-filter (top 10)": {
+      "comparisons": 51790,
+      "description": "Fuzzy matching first, then image matching for top 10 candidates",
+      "practical": true,
+      "reason": "~52K comparisons - optimal for fast turnaround"
+    },
+    "Fuzzy pre-filter (top 5)": {
+      "comparisons": 25895,
+      "description": "Fuzzy matching first, then image matching for top 5 candidates",
+      "practical": true,
+      "reason": "~26K comparisons - fastest, may miss some matches"
+    },
+    "LLM uncertain range only": {
+      "comparisons": 7768,
+      "description": "Only use image matching for uncertain LLM scores (40-80%)",
+      "practical": true,
+      "reason": "~8K comparisons - most cost-effective, hybrid approach"
+    }
+  },
+  "cost_latency_estimates": {
+    "Fuzzy pre-filter (top 20)": {
+      "Option A: Traditional CV (ResNet + Cosine Similarity)": {
+        "total_comparisons": 103580,
+        "avg_latency_ms": 75.0,
+        "total_time_sec": 7768.5,
+        "total_time_hours": 2.1579166666666665,
+        "total_cost_usd": 0
+      },
+      "Option B: Vision-Language Models (CLIP)": {
+        "total_comparisons": 103580,
+        "avg_latency_ms": 350.0,
+        "total_time_sec": 36253.0,
+        "total_time_hours": 10.070277777777777,
+        "total_cost_usd": 0
+      },
+      "Option C: Cloud Vision APIs": {
+        "total_comparisons": 103580,
+        "avg_latency_ms": 150.0,
+        "total_time_sec": 15537.0,
+        "total_time_hours": 4.315833333333333,
+        "total_cost_usd": 207.16
+      },
+      "Option D: Specialized Product Matching APIs": {
+        "total_comparisons": 103580,
+        "avg_latency_ms": 225.0,
+        "total_time_sec": 23305.5,
+        "total_time_hours": 6.47375,
+        "total_cost_usd": 725.06
+      }
+    },
+    "Fuzzy pre-filter (top 10)": {
+      "Option A: Traditional CV (ResNet + Cosine Similarity)": {
+        "total_comparisons": 51790,
+        "avg_latency_ms": 75.0,
+        "total_time_sec": 3884.25,
+        "total_time_hours": 1.0789583333333332,
+        "total_cost_usd": 0
+      },
+      "Option B: Vision-Language Models (CLIP)": {
+        "total_comparisons": 51790,
+        "avg_latency_ms": 350.0,
+        "total_time_sec": 18126.5,
+        "total_time_hours": 5.035138888888889,
+        "total_cost_usd": 0
+      },
+      "Option C: Cloud Vision APIs": {
+        "total_comparisons": 51790,
+        "avg_latency_ms": 150.0,
+        "total_time_sec": 7768.5,
+        "total_time_hours": 2.1579166666666665,
+        "total_cost_usd": 103.58
+      },
+      "Option D: Specialized Product Matching APIs": {
+        "total_comparisons": 51790,
+        "avg_latency_ms": 225.0,
+        "total_time_sec": 11652.75,
+        "total_time_hours": 3.236875,
+        "total_cost_usd": 362.53
+      }
+    },
+    "Fuzzy pre-filter (top 5)": {
+      "Option A: Traditional CV (ResNet + Cosine Similarity)": {
+        "total_comparisons": 25895,
+        "avg_latency_ms": 75.0,
+        "total_time_sec": 1942.125,
+        "total_time_hours": 0.5394791666666666,
+        "total_cost_usd": 0
+      },
+      "Option B: Vision-Language Models (CLIP)": {
+        "total_comparisons": 25895,
+        "avg_latency_ms": 350.0,
+        "total_time_sec": 9063.25,
+        "total_time_hours": 2.5175694444444443,
+        "total_cost_usd": 0
+      },
+      "Option C: Cloud Vision APIs": {
+        "total_comparisons": 25895,
+        "avg_latency_ms": 150.0,
+        "total_time_sec": 3884.25,
+        "total_time_hours": 1.0789583333333332,
+        "total_cost_usd": 51.79
+      },
+      "Option D: Specialized Product Matching APIs": {
+        "total_comparisons": 25895,
+        "avg_latency_ms": 225.0,
+        "total_time_sec": 5826.375,
+        "total_time_hours": 1.6184375,
+        "total_cost_usd": 181.265
+      }
+    },
+    "LLM uncertain range only": {
+      "Option A: Traditional CV (ResNet + Cosine Similarity)": {
+        "total_comparisons": 7768,
+        "avg_latency_ms": 75.0,
+        "total_time_sec": 582.6,
+        "total_time_hours": 0.16183333333333333,
+        "total_cost_usd": 0
+      },
+      "Option B: Vision-Language Models (CLIP)": {
+        "total_comparisons": 7768,
+        "avg_latency_ms": 350.0,
+        "total_time_sec": 2718.8,
+        "total_time_hours": 0.7552222222222222,
+        "total_cost_usd": 0
+      },
+      "Option C: Cloud Vision APIs": {
+        "total_comparisons": 7768,
+        "avg_latency_ms": 150.0,
+        "total_time_sec": 1165.2,
+        "total_time_hours": 0.32366666666666666,
+        "total_cost_usd": 15.536
+      },
+      "Option D: Specialized Product Matching APIs": {
+        "total_comparisons": 7768,
+        "avg_latency_ms": 225.0,
+        "total_time_sec": 1747.8,
+        "total_time_hours": 0.4855,
+        "total_cost_usd": 54.376
+      }
+    }
+  },
+  "recommendations": {
+    "quick_win": "Option B (CLIP) with fuzzy pre-filter (top 5)",
+    "reason": "High accuracy, zero cost, acceptable latency for 26K comparisons",
+    "alternative": "Option A (ResNet) if latency is critical",
+    "not_recommended": "Option C/D - cost too high for uncertain ROI"
+  }
+}

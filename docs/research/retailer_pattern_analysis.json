@@ -1,0 +1,391 @@
+{
+  "generated_at": "2025-11-10T00:18:37.473827",
+  "overall_metrics": {
+    "true_positives": 1519,
+    "false_positives": 1969,
+    "false_negatives": 4540,
+    "precision": 0.4355,
+    "recall": 0.2507,
+    "f1_score": 0.3182,
+    "accuracy": 0.1892
+  },
+  "retailer_analysis": {
+    "HomePro": {
+      "metrics": {
+        "expected_matches": 2217,
+        "found_matches": 1178,
+        "true_positives": 34,
+        "false_positives": 1144,
+        "false_negatives": 2183,
+        "precision": 2.886247877758913,
+        "recall": 1.5336039693279206,
+        "f1_score": 36.18
+      },
+      "naming_conventions": {
+        "total_products": 3743,
+        "avg_name_length": 46.10659898477157,
+        "brand_prefix_pct": 0.0,
+        "model_in_name_pct": 80.71065989847716,
+        "has_brand_field": 100.0,
+        "has_model_field": 86.9623296820732,
+        "has_description": 100.0,
+        "avg_description_length": 151.89553833823138,
+        "category_populated": 99.97328346246327
+      },
+      "confidence_distribution": {
+        "true_positive_scores": {
+          "count": 72,
+          "mean": 63.419583333333335,
+          "median": 61.41,
+          "min": 50.62,
+          "max": 88.49
+        },
+        "false_positive_scores": {
+          "count": 0,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "mismatch_samples": {
+        "false_positives": [
+          {
+            "master_name": "ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส",
+            "matched_name": "ลูกบิดทั่วไป YALE KN-VCA5127US32D หัวกลม สีสเตนเลส",
+            "confidence": 74.26,
+            "expected_url": "https://www.homepro.co.th/p/253682",
+            "actual_url": "https://www.homepro.co.th/p/253679"
+          },
+          {
+            "master_name": "น้ำยาขจัดคราบสบู่ คราบครีมอาบน้ำ และให้ความเงาสุขภัณฑ์ HG ขนาด 500 มล.",
+            "matched_name": "สเปรย์ขจัดคราบราห้องน้ำ HG 500 มล.",
+            "confidence": 64.33,
+            "expected_url": "https://www.homepro.co.th/p/281013",
+            "actual_url": "https://www.homepro.co.th/p/171861"
+          },
+          {
+            "master_name": "น้ำยาขจัดคราบสบู่ คราบครีมอาบน้ำ และให้ความเงาสุขภัณฑ์ HG ขนาด 500 มล.",
+            "matched_name": "สเปรย์ขจัดคราบราห้องน้ำ HG 500 มล.",
+            "confidence": 63.91,
+            "expected_url": "https://www.homepro.co.th/p/281013",
+            "actual_url": "https://www.homepro.co.th/p/171861"
+          },
+          {
+            "master_name": "น้ำยาขจัดคราบสบู่ คราบครีมอาบน้ำ และให้ความเงาสุขภัณฑ์ HG ขนาด 500 มล.",
+            "matched_name": "น้ำยาทำความสะอาดกระจก HG 500 มล.",
+            "confidence": 63.89,
+            "expected_url": "https://www.homepro.co.th/p/281013",
+            "actual_url": "https://www.homepro.co.th/p/1046488"
+          },
+          {
+            "master_name": "น้ำยาขจัดคราบสบู่ คราบครีมอาบน้ำ และให้ความเงาสุขภัณฑ์ HG ขนาด 500 มล.",
+            "matched_name": "สเปรย์ทำความสะอาดวัสดุ UPVC HG 500 มล.",
+            "confidence": 63.82,
+            "expected_url": "https://www.homepro.co.th/p/281013",
+            "actual_url": "https://www.homepro.co.th/p/1035573"
+          }
+        ],
+        "false_negatives": [
+          {
+            "master_name": "น้ำส้มควันไม้ ไล่งู ตะขาบ แมงป่อง กิ้งกือ แกลลอน สูตรเข้มข้น KIENGMOOL ขนาด 1,000 มล. สีขาว",
+            "expected_url": "https://www.homepro.co.th/p/1182291",
+            "reason": "no_match_found"
+          },
+          {
+            "master_name": "น้ำส้มควันไม้ ไล่งู ตะขาบ แมงป่อง กิ้งกือ แกลลอน สูตรเข้มข้น KIENGMOOL ขนาด 1,000 มล. สีขาว",
+            "expected_url": "https://www.homepro.co.th/p/1182291",
+            "reason": "no_match_found"
+          },
+          {
+            "master_name": "เครื่องฉีดน้ำแรงดันสูง 125 บาร์ 1,600 วัตต์ PUMPKIN รุ่น GENEVA (50307)",
+            "expected_url": "https://www.homepro.co.th/p/1189908?srsltid=AfmBOoodhPy2E5CXY_FrOPG8S36p1jB2ckta6fcpTsmZFuZLYyuWhOql",
+            "reason": "no_match_found"
+          },
+          {
+            "master_name": "น้ำยาขจัดคราบสบู่ คราบครีมอาบน้ำ และให้ความเงาสุขภัณฑ์ HG ขนาด 500 มล.",
+            "expected_url": "https://www.homepro.co.th/p/281013",
+            "reason": "url_not_matched"
+          },
+          {
+            "master_name": "น้ำยาขจัดคราบสบู่ คราบครีมอาบน้ำ และให้ความเงาสุขภัณฑ์ HG ขนาด 500 มล.",
+            "expected_url": "https://www.homepro.co.th/p/281013",
+            "reason": "url_not_matched"
+          }
+        ]
+      }
+    },
+    "DoHome": {
+      "metrics": {
+        "expected_matches": 937,
+        "found_matches": 506,
+        "true_positives": 12,
+        "false_positives": 494,
+        "false_negatives": 925,
+        "precision": 2.371541501976284,
+        "recall": 1.2806830309498398,
+        "f1_score": 34.64
+      },
+      "naming_conventions": {
+        "total_products": 1441,
+        "avg_name_length": 46.82373351839001,
+        "brand_prefix_pct": 81.40180430256765,
+        "model_in_name_pct": 81.05482303955587,
+        "has_brand_field": 100.0,
+        "has_model_field": 90.42331714087439,
+        "has_description": 100.0,
+        "avg_description_length": 131.3143650242887,
+        "category_populated": 99.16724496877168
+      },
+      "confidence_distribution": {
+        "true_positive_scores": {
+          "count": 24,
+          "mean": 66.60833333333333,
+          "median": 71.525,
+          "min": 50.64,
+          "max": 77.36
+        },
+        "false_positive_scores": {
+          "count": 0,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "mismatch_samples": {
+        "false_positives": [
+          {
+            "master_name": "ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส",
+            "matched_name": "YALE ลูกบิดประตู สแตนเลส รุ่น KN-VCA5127US32D",
+            "confidence": 74.11,
+            "expected_url": "https://www.dohome.co.th/th/yale-stainless-bathroom-door-knob-kn-vca5122us32d-10101704.html",
+            "actual_url": "https://www.dohome.co.th/th/yale-stainless-door-knob-kn-vca5127us32d-10101699.html"
+          },
+          {
+            "master_name": "ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส",
+            "matched_name": "YALE ลูกบิดห้องน้ำ สแตนเลส รุ่น EKN-VCA5142US32D",
+            "confidence": 72.78,
+            "expected_url": "https://www.dohome.co.th/th/yale-stainless-bathroom-door-knob-kn-vca5122us32d-10101704.html",
+            "actual_url": "https://www.dohome.co.th/th/yale-stainless-bathroom-door-knob-ekn-vca5142us32d-10303795.html"
+          },
+          {
+            "master_name": "เครื่องซักอบผ้าฝาหน้า 8/5 กก. HITACHI รุ่น BDD802HVOW สีขาว",
+            "matched_name": "HITACHI เครื่องซักผ้า ฝาหน้า 8 กก. รุ่น BD802HVOW สีขาว [ไม่รวมติดตั้ง]",
+            "confidence": 75.6,
+            "expected_url": "N/A",
+            "actual_url": "https://www.dohome.co.th/th/hitachi-washing-machine-front-load-8kg-no-bd802hvow-white-10403940.html"
+          },
+          {
+            "master_name": "ชุดเต้ารับ 3 ขากลมแบนพร้อมกราวนด์ PHILIPS รุ่น LEAF สีขาว",
+            "matched_name": "PHILIPS ปลั๊กฝังคู่ 3 ขากราวด์ Leaf สีขาว",
+            "confidence": 71.74,
+            "expected_url": "N/A",
+            "actual_url": "https://www.dohome.co.th/th/philips-leaf-grounding-double-plug-socket-3-holes-white-10361062.html"
+          },
+          {
+            "master_name": "ชุดเต้ารับ 3 ขากลมแบนพร้อมกราวนด์ PHILIPS รุ่น LEAF สีขาว",
+            "matched_name": "PHILIPS LEAF สวิตช์ ทางเดียว ขนาด 1 ช่อง สีขาว",
+            "confidence": 71.31,
+            "expected_url": "N/A",
+            "actual_url": "https://www.dohome.co.th/th/philips-leaf-switch-one-way-size-1-slots-white-10361154.html"
+          }
+        ],
+        "false_negatives": [
+          {
+            "master_name": "ตู้คอนซูมเมอร์ยูนิตสำเร็จรูป 4 ช่อง 50A RACER รุ่น PROTECT สีขาว",
+            "expected_url": "https://www.dohome.co.th/th/racer-consumer-unit-4-slots-50a-no-hybrid-10317925.html",
+            "reason": "no_match_found"
+          },
+          {
+            "master_name": "ชุดไขควง STANLEY รุ่น STMT66671 (แพ็ก 4 ชิ้น) สีดำ - เหลือง",
+            "expected_url": "https://www.dohome.co.th/th/stanley-screwdriver-no-65-242-6-pieces-10011358.html",
+            "reason": "no_match_found"
+          },
+          {
+            "master_name": "น้ำยาดันฝุ่น - ถูพื้น ขวดสเปรย์ กลิ่นวิคตอเรียพิงค์ SPACLEAN ขนาด 250 มล. สีชมพู",
+            "expected_url": "https://www.dohome.co.th/th/spaclean-liquid-dust-cleaner-pink-size-250-ml-10311699.html",
+            "reason": "no_match_found"
+          },
+          {
+            "master_name": "น้ำยาดันฝุ่น - ถูพื้น ขวดสเปรย์ กลิ่นวิคตอเรียพิงค์ SPACLEAN ขนาด 250 มล. สีชมพู",
+            "expected_url": "https://www.dohome.co.th/th/spaclean-liquid-dust-cleaner-pink-size-250-ml-10311699.html",
+            "reason": "no_match_found"
+          },
+          {
+            "master_name": "เทปพันสายไฟยางละลาย SCOTCH รุ่น Z053-0050 ขนาด 3/4 นิ้ว x 6 ฟุต สีดำ",
+            "expected_url": "https://www.dohome.co.th/th/3m-rubber-splicing-tape-no-23-10190286.html",
+            "reason": "no_match_found"
+          }
+        ]
+      }
+    },
+    "Boonthavorn": {
+      "metrics": {
+        "expected_matches": 210,
+        "found_matches": 148,
+        "true_positives": 3,
+        "false_positives": 145,
+        "false_negatives": 207,
+        "precision": 2.027027027027027,
+        "recall": 1.4285714285714286,
+        "f1_score": 37.37
+      },
+      "naming_conventions": {
+        "total_products": 244,
+        "avg_name_length": 35.61065573770492,
+        "brand_prefix_pct": 1.639344262295082,
+        "model_in_name_pct": 89.75409836065575,
+        "has_brand_field": 100.0,
+        "has_model_field": 96.31147540983606,
+        "has_description": 100.0,
+        "avg_description_length": 138.4344262295082,
+        "category_populated": 100.0
+      },
+      "confidence_distribution": {
+        "true_positive_scores": {
+          "count": 3,
+          "mean": 61.97666666666667,
+          "median": 63.42,
+          "min": 56.92,
+          "max": 65.59
+        },
+        "false_positive_scores": {
+          "count": 0,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "mismatch_samples": {
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "master_name": "ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส",
+            "expected_url": "https://www.boonthavorn.com/yale-118068",
+            "reason": "no_match_found"
+          }
+        ]
+      }
+    },
+    "GlobalHouse": {
+      "metrics": {
+        "expected_matches": 1120,
+        "found_matches": 143,
+        "true_positives": 1,
+        "false_positives": 142,
+        "false_negatives": 1119,
+        "precision": 0.6993006993006993,
+        "recall": 0.08928571428571429,
+        "f1_score": 9.08
+      },
+      "naming_conventions": {
+        "total_products": 264,
+        "avg_name_length": 57.83712121212121,
+        "brand_prefix_pct": 74.24242424242425,
+        "model_in_name_pct": 92.8030303030303,
+        "has_brand_field": 100.0,
+        "has_model_field": 96.5909090909091,
+        "has_description": 100.0,
+        "avg_description_length": 219.50378787878788,
+        "category_populated": 100.0
+      },
+      "confidence_distribution": {
+        "true_positive_scores": {
+          "count": 1,
+          "mean": 54.29,
+          "median": 54.29,
+          "min": 54.29,
+          "max": 54.29
+        },
+        "false_positive_scores": {
+          "count": 0,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "mismatch_samples": {
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "master_name": "สายยางเด้ง 3/4 นิ้ว ท่อยางไทย ยาว 50 เมตร",
+            "expected_url": "https://globalhouse.co.th/product/detail/051803051013?s=Theparak",
+            "reason": "no_match_found"
+          },
+          {
+            "master_name": "ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส",
+            "expected_url": "https://www.globalhouse.co.th/product/detail/8852730004498?s=Theparak",
+            "reason": "no_match_found"
+          },
+          {
+            "master_name": "ท่อ PE ไชโย รุ่น 398-20 (PN2.5) ขนาด 20 มม. x 100 ม. สีดำคาดขาว",
+            "expected_url": "https://globalhouse.co.th/product/Super-Products-%E0%B8%97%E0%B9%88%E0%B8%AD-LDPE-PN2.5-%E0%B8%82%E0%B8%99%E0%B8%B2%E0%B8%9412-%E0%B8%99%E0%B8%B4%E0%B9%89%E0%B8%A7-20-%E0%B8%A1%E0%B8%A1.x200-%E0%B8%A1.%E0%B8%84%E0%B8%B2%E0%B8%94%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%A7-i.8855638058129?s=Theparak",
+            "reason": "no_match_found"
+          },
+          {
+            "master_name": "หลอดไฟ LED 12 วัตต์ Cool Daylight PHILIPS รุ่น LEDBULB 12W E27 (แพ็ค 3 + 1 หลอด)",
+            "expected_url": "https://www.globalhouse.co.th/product/detail/8718696823385?s=Theparak",
+            "reason": "no_match_found"
+          },
+          {
+            "master_name": "ทิชชูม้วน พิวริฟาย ซูเปอร์ เอ็กซ์ตร้า บิ๊กโรล CELLOX รุ่น CE17124 (แพ็ค 24 ม้วน)",
+            "expected_url": "https://globalhouse.co.th/product/CELLOX%20%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B2%E0%B8%A9%E0%B8%8A%E0%B8%B3%E0%B8%A3%E0%B8%B0%E0%B8%A1%E0%B9%89%E0%B8%A7%E0%B8%99%202%20%E0%B8%8A%E0%B8%B1%E0%B9%89%E0%B8%99%20%E0%B8%9E%E0%B8%B4%E0%B8%A7%E0%B8%A3%E0%B8%B4%E0%B8%9F%E0%B8%B2%E0%B8%A2%20%E0%B8%8B%E0%B8%B9%E0%B9%80%E0%B8%9B%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%81%E0%B8%8B%E0%B9%8C%E0%B8%95%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%9A%E0%B8%B4%E0%B9%8A%E0%B8%81%E0%B9%82%E0%B8%A3%E0%B8%A5%2023%20%E0%B9%80%E0%B8%A1%E0%B8%95%E0%B8%A3%20(24%20%E0%B8%A1%E0%B9%89%E0%B8%A7%E0%B8%99%2F%E0%B9%81%E0%B8%9E%E0%B9%87%E0%B8%84)-i.8850046010233?s=Theparak",
+            "reason": "no_match_found"
+          }
+        ]
+      }
+    },
+    "MegaHome": {
+      "metrics": {
+        "expected_matches": 106,
+        "found_matches": 44,
+        "true_positives": 0,
+        "false_positives": 44,
+        "false_negatives": 106,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 29.909999999999997
+      },
+      "naming_conventions": {
+        "total_products": 136,
+        "avg_name_length": 56.05882352941177,
+        "brand_prefix_pct": 0.0,
+        "model_in_name_pct": 91.91176470588235,
+        "has_brand_field": 100.0,
+        "has_model_field": 94.11764705882352,
+        "has_description": 100.0,
+        "avg_description_length": 180.56617647058823,
+        "category_populated": 100.0
+      },
+      "confidence_distribution": {
+        "true_positive_scores": {
+          "count": 0,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "false_positive_scores": {
+          "count": 0,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "mismatch_samples": {
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "master_name": "สีรองพื้นปูนเก่า DULUX รุ่น เวเธอร์ชีลด์พาวเวอร์พลัส 1000 ขนาด 5 แกลลอน สี A5421000 ขาว",
+            "expected_url": "https://www.megahome.co.th/p/245704",
+            "reason": "no_match_found"
+          }
+        ]
+      }
+    }
+  }
+}

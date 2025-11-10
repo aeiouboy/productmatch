@@ -1,0 +1,26 @@
+# Product Matching System Dependencies
+
+# Core fuzzy matching
+rapidfuzz>=3.0.0
+
+# LLM / Gemini integration (new)
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# Supabase and pgvector integration
+supabase>=2.0.0
+pgvector>=0.2.0
+psycopg2-binary>=2.9.0
+
+# Embedding generation (multilingual support for Thai)
+sentence-transformers>=2.2.0
+
+# Optional: For advanced data processing
+# pandas>=2.0.0
+
+# Phase 2: Image-based matching (CLIP)
+transformers>=4.35.0
+torch>=2.1.0
+torchvision>=0.16.0
+pillow>=10.0.0
+numpy>=1.24.0

@@ -1,0 +1,345 @@
+====================================================================================================
+PRODUCT MATCH COMPARISON REPORT - URL-VERIFIED & FULL-SKU COVERAGE
+====================================================================================================
+Generated: 2025-11-10T00:18:37.473827
+Confidence Threshold: 50.0%
+Retailers Analyzed: HomePro, DoHome, Boonthavorn, GlobalHouse, MegaHome
+
+VERIFICATION METHOD:
+  ✓ URL-VERIFIED EXACT MATCHING: Products are deemed accurate ONLY if URLs match exactly
+  ✓ 100% SKU COVERAGE: All base SKUs are verified with no sampling
+
+Input Files:
+  product_matches: apps/output/product_matches.json
+  test_answers: apps/test_awnser/test_awnser_core_retailers.json
+
+DATA COVERAGE & SCOPE
+====================================================================================================
+Total Expected Matches in Test File:     6,245
+Matches with Thaiwatsadu Master Data:    6,059
+Unmapped Products (IGNORED):             77
+Unmapped Expected Matches (IGNORED):     133
+
+⚠️  WARNING: Some products in test_awnser_core_retailers.json were NOT found in Thaiwatsadu master data
+   These products are EXCLUDED from accuracy calculations.
+
+Unmapped Products by Retailer:
+  Boonthavorn: 14 expected matches skipped
+  DoHome: 37 expected matches skipped
+  GlobalHouse: 34 expected matches skipped
+  HomePro: 64 expected matches skipped
+
+Sample Unmapped Products (first 5):
+  1. ประตูภายนอก uPVC 6 ลูกฟัก HI DOOR รุ่น OK002 80 x 200 ซม. สีขาว (เจาะล
+     Expected matches: 1 from HomePro
+  2. ตลับกุญแจบานเลื่อนซิงค์ SOLEX 5100HT ขาว
+     Expected matches: 1 from HomePro
+  3. ปั้มลมโรตารี่ PUMPKIN XTREME  PTT-X3HP #31551 3.0HP 50 ลืตร ส้ม
+     Expected matches: 1 from HomePro
+  4. ปั๊มลมโรตารี่ ZINSANO รุ่น ACP13050 3 HP ขนาด 50 ลิตร สีน้ำเงิน
+     Expected matches: 2 from DoHome, HomePro
+  5. มือจับก้านโยกห้องทั่วไปซิงค์พรีเมี่ยมจานกลม  SOLEX 1702 SN สเตนเลสด้าน
+     Expected matches: 1 from DoHome
+
+
+OVERALL VALIDATION METRICS (Based on products WITH master data)
+====================================================================================================
+
+MATCH RESULTS:
+  ✓ True Positives (Correct Matches):   1,519
+  ✗ False Positives (Wrong Matches):    1,969
+  ✗ False Negatives (Missed Matches):   4,540
+  → Total Evaluated:                    8,028
+
+ACCURACY METRICS:
+  Precision: 43.55%  (Of all matches found, how many were correct)
+  Recall:    25.07%  (Of all expected matches, how many were found)
+  F1-Score:  31.82%  (Balance between precision and recall)
+  Accuracy:  18.92%  (Overall correctness rate)
+
+KEY INSIGHTS
+====================================================================================================
+✗ POOR: Algorithm requires major improvements
+
+⚠ LOW PRECISION (43.5%): Algorithm makes too many wrong matches
+  → 1969 incorrect matches out of 3488 total matches
+  → Users will see many products incorrectly matched together
+
+⚠ LOW RECALL (25.1%): Algorithm misses many valid matches
+  → Missing 4540 valid matches out of 6059 expected
+  → Users will not see many products that should be matched
+
+BREAKDOWN BY RETAILER
+====================================================================================================
+
+Boonthavorn:
+  ✓ Correct Matches:      105 / 312
+  ✗ Wrong Matches:        145
+  ✗ Missed Matches:       207
+  → Precision: 42.00%  |  Recall: 33.65%  |  F1: 37.37%
+
+DoHome:
+  ✓ Correct Matches:      376 / 1,301
+  ✗ Wrong Matches:        494
+  ✗ Missed Matches:       925
+  → Precision: 43.22%  |  Recall: 28.90%  |  F1: 34.64%
+
+GlobalHouse:
+  ✓ Correct Matches:      63 / 1,182
+  ✗ Wrong Matches:        142
+  ✗ Missed Matches:       1,119
+  → Precision: 30.73%  |  Recall: 5.33%  |  F1: 9.08%
+
+HomePro:
+  ✓ Correct Matches:      943 / 3,126
+  ✗ Wrong Matches:        1,144
+  ✗ Missed Matches:       2,183
+  → Precision: 45.18%  |  Recall: 30.17%  |  F1: 36.18%
+
+MegaHome:
+  ✓ Correct Matches:      32 / 138
+  ✗ Wrong Matches:        44
+  ✗ Missed Matches:       106
+  → Precision: 42.11%  |  Recall: 23.19%  |  F1: 29.91%
+
+MISMATCH ANALYSIS - Why Matching Failed
+====================================================================================================
+
+Missed Matches (False Negatives) by Retailer:
+  HomePro: 2183 valid matches were missed
+  GlobalHouse: 1119 valid matches were missed
+  DoHome: 925 valid matches were missed
+  Boonthavorn: 207 valid matches were missed
+  MegaHome: 106 valid matches were missed
+
+Incorrect Matches (False Positives) by Retailer:
+  HomePro: 1144 incorrect matches were made
+  DoHome: 494 incorrect matches were made
+  Boonthavorn: 145 incorrect matches were made
+  GlobalHouse: 142 incorrect matches were made
+  MegaHome: 44 incorrect matches were made
+
+⚠️  CRITICAL: 91 HIGH CONFIDENCE ERRORS (>80% confidence)
+   These are particularly concerning as users will trust them:
+
+   1. Confidence: 86.0%
+      TW Product: เครื่องซักอบผ้าฝาหน้า 8/5 กก. HITACHI รุ่น BDD802HVOW สีขาว
+      Wrongly matched to: เครื่องซักผ้าฝาหน้า HITACHI BD802HVOW 8 กก. 1200RPM อินเวอร์ (HomePro)
+
+   2. Confidence: 87.6%
+      TW Product: พัดลมอุตสาหกรรม HATARI รุ่น IS22M1 ขนาด 22 นิ้ว สีดำ
+      Wrongly matched to: พัดลมอุตสาหกรรม 22 นิ้ว HATARI IS22M1 สีเทา (HomePro)
+
+   3. Confidence: 82.2%
+      TW Product: วงกบประตูไม้เรดวูด WINDOORS รุ่น Com1 ขนาด 80 x 200 ซม. สีธร
+      Wrongly matched to: WINDOORS วงกบประตู ไม้เต็งแดง Com1 บัทจ๊อยท์ ขนาด 80x200 ซม. (DoHome)
+
+   4. Confidence: 81.5%
+      TW Product: น้ำยาสำหรับเคลือบเงาพื้นกระเบื้อง ซานตินกลอส HG ขนาด 1 ลิตร
+      Wrongly matched to: น้ำยาขจัดคราบยาแนวพื้นกระเบื้อง HG 1,000 มล. (HomePro)
+
+   5. Confidence: 81.7%
+      TW Product: น้ำยาเคลือบเงาพื้นไม้ปาร์เก้ HG ขนาด 1,000 มล.
+      Wrongly matched to: น้ำยาทำความสะอาดกระจก HG 500 มล. (HomePro)
+
+
+CONFIDENCE SCORE DISTRIBUTION
+--------------------------------------------------------------------------------
+True Positives (Correct Matches):
+  Count: 1519
+  Mean:  68.68
+  Range: 50.01 - 92.03
+
+False Positives (Incorrect Matches):
+  Count: 1969
+  Mean:  61.72
+  Range: 50.00 - 87.61
+
+ACTIONABLE RECOMMENDATIONS TO IMPROVE MATCHING ACCURACY
+====================================================================================================
+
+1. 🔴 CRITICAL PRIORITY: High Confidence Errors (91 cases)
+   Impact: Users may trust incorrect matches due to high confidence scores
+   Suggestion: Review matching weights and features. High confidence errors indicate systematic issues in the algorithm.
+
+2. 🟠 HIGH PRIORITY: High False Negative Rate (Missing Matches)
+   Impact: 4540 valid matches are being missed
+   Suggestion: Algorithm is too strict. Consider: (1) Lowering confidence threshold, (2) Relaxing matching criteria, (3) Improving text normalization for Thai language
+
+3. 🟡 MEDIUM PRIORITY: DoHome: High False Negatives (925 cases)
+   Impact: Missing many valid matches for DoHome
+   Suggestion: Review DoHome product data quality and naming conventions. May need retailer-specific matching rules.
+
+4. 🟡 MEDIUM PRIORITY: DoHome: False Positives (494 cases)
+   Impact: Incorrect matches for DoHome affecting accuracy
+   Suggestion: Review DoHome matching criteria. Products may be too similar or need better differentiation.
+
+5. 🟡 MEDIUM PRIORITY: GlobalHouse: High False Negatives (1119 cases)
+   Impact: Missing many valid matches for GlobalHouse
+   Suggestion: Review GlobalHouse product data quality and naming conventions. May need retailer-specific matching rules.
+
+6. 🟡 MEDIUM PRIORITY: GlobalHouse: False Positives (142 cases)
+   Impact: Incorrect matches for GlobalHouse affecting accuracy
+   Suggestion: Review GlobalHouse matching criteria. Products may be too similar or need better differentiation.
+
+7. 🟡 MEDIUM PRIORITY: Boonthavorn: High False Negatives (207 cases)
+   Impact: Missing many valid matches for Boonthavorn
+   Suggestion: Review Boonthavorn product data quality and naming conventions. May need retailer-specific matching rules.
+
+8. 🟡 MEDIUM PRIORITY: Boonthavorn: False Positives (145 cases)
+   Impact: Incorrect matches for Boonthavorn affecting accuracy
+   Suggestion: Review Boonthavorn matching criteria. Products may be too similar or need better differentiation.
+
+9. 🟡 MEDIUM PRIORITY: MegaHome: High False Negatives (106 cases)
+   Impact: Missing many valid matches for MegaHome
+   Suggestion: Review MegaHome product data quality and naming conventions. May need retailer-specific matching rules.
+
+10. 🟡 MEDIUM PRIORITY: MegaHome: False Positives (44 cases)
+   Impact: Incorrect matches for MegaHome affecting accuracy
+   Suggestion: Review MegaHome matching criteria. Products may be too similar or need better differentiation.
+
+11. 🟡 MEDIUM PRIORITY: HomePro: High False Negatives (2183 cases)
+   Impact: Missing many valid matches for HomePro
+   Suggestion: Review HomePro product data quality and naming conventions. May need retailer-specific matching rules.
+
+12. 🟡 MEDIUM PRIORITY: HomePro: False Positives (1144 cases)
+   Impact: Incorrect matches for HomePro affecting accuracy
+   Suggestion: Review HomePro matching criteria. Products may be too similar or need better differentiation.
+
+NEXT STEPS:
+----------------------------------------------------------------------------------------------------
+1. Review the high-priority recommendations above
+2. Examine sample false negatives and false positives below
+3. Test algorithm changes with this script to measure improvement
+4. Focus on retailers with the worst performance first
+5. Add missing products to Thaiwatsadu master data to improve coverage
+
+SAMPLE CORRECT MATCHES - URL-VERIFIED (First 5)
+====================================================================================================
+
+1. ✓ URL-VERIFIED MATCH | Confidence: 77.1%
+   TW Product:  เครื่องชาร์จสตาร์ทแบตเตอรี่ 50 แอมป์ SUMO รุ่น CS-140
+   Matched to:  เครื่องชาร์จสตาร์ตแบตเตอรี่ SUMO CS-140 50 แอมแปร์ (HomePro)
+   Expected:    เครื่องชาร์จสตาร์ทแบตเตอรี่ SUMO CS-140 50แอมป์ แดง-ดำ
+   Expected URL: https://www.homepro.co.th/p/1267818
+   Actual URL:   https://www.homepro.co.th/p/1267818
+   ✓ URLs match exactly - VERIFIED
+
+2. ✓ URL-VERIFIED MATCH | Confidence: 79.2%
+   TW Product:  ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส
+   Matched to:  ลูกบิดห้องน้ำ YALE KN-VCA5122US32D หัวกลม สีสเตนเลส (HomePro)
+   Expected:    ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส
+   Expected URL: https://www.homepro.co.th/p/253682
+   Actual URL:   https://www.homepro.co.th/p/253682
+   ✓ URLs match exactly - VERIFIED
+
+3. ✓ URL-VERIFIED MATCH | Confidence: 77.4%
+   TW Product:  ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส
+   Matched to:  YALE ลูกบิดประตูห้องน้ำ สแตนเลส รุ่น KN-VCA5122US32D (DoHome)
+   Expected:    ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส
+   Expected URL: https://www.dohome.co.th/th/yale-stainless-bathroom-door-knob-kn-vca5122us32d-10101704.html
+   Actual URL:   https://www.dohome.co.th/th/yale-stainless-bathroom-door-knob-kn-vca5122us32d-10101704.html
+   ✓ URLs match exactly - VERIFIED
+
+4. ✓ URL-VERIFIED MATCH | Confidence: 54.3%
+   TW Product:  เครื่องฉีดน้ำแรงดันสูง 125 บาร์ 1,600 วัตต์ PUMPKIN รุ่น GENEVA (50307
+   Matched to:  PUMPKIN เครื่องฉีดน้ำแรงดันสูง GENEVA 125 บาร์ (GlobalHouse)
+   Expected:    เครื่องฉีดน้ำแรงดันสูง 1,600 วัตต์  PUMPKIN GENEVA (50307) 125 บาร์ ส้
+   Expected URL: https://globalhouse.co.th/product/PUMPKIN-%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B5%E0%B8%94%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%81%E0%B8%A3%E0%B8%87%E0%B8%94%E0%B8%B1%E0%B8%99%E0%B8%AA%E0%B8%B9%E0%B8%87-GENEVA-125-%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C-i.8859539597954
+   Actual URL:   https://globalhouse.co.th/product/PUMPKIN-%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B5%E0%B8%94%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%81%E0%B8%A3%E0%B8%87%E0%B8%94%E0%B8%B1%E0%B8%99%E0%B8%AA%E0%B8%B9%E0%B8%87-GENEVA-125-%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C-i.8859539597954
+   ✓ URLs match exactly - VERIFIED
+
+5. ✓ URL-VERIFIED MATCH | Confidence: 88.5%
+   TW Product:  แอร์เคลื่อนที่ 11,000 BTU TCL รุ่น TAC-11CPA/SL2
+   Matched to:  แอร์เคลื่อนที่ TCL TAC-11CPA/SL2 11000 บีทียู (HomePro)
+   Expected:    แอร์เคลื่อนที่ (11000 BTU) TCL TAC-11CPA/PSL2 สีขาว
+   Expected URL: https://www.homepro.co.th/p/1252991
+   Actual URL:   https://www.homepro.co.th/p/1252991
+   ✓ URLs match exactly - VERIFIED
+
+SAMPLE INCORRECT MATCHES (First 5) - URL Mismatch or Unexpected
+====================================================================================================
+
+1. ✗ Confidence: 74.3% (WRONG - url_mismatch)
+   TW Product:  ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส
+   Matched to:  ลูกบิดทั่วไป YALE KN-VCA5127US32D หัวกลม สีสเตนเลส (HomePro)
+   ✗ URL MISMATCH:
+     Expected: https://www.homepro.co.th/p/253682
+     Actual:   https://www.homepro.co.th/p/253679
+
+2. ✗ Confidence: 74.1% (WRONG - url_mismatch)
+   TW Product:  ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส
+   Matched to:  YALE ลูกบิดประตู สแตนเลส รุ่น KN-VCA5127US32D (DoHome)
+   ✗ URL MISMATCH:
+     Expected: https://www.dohome.co.th/th/yale-stainless-bathroom-door-knob-kn-vca5122us32d-10101704.html
+     Actual:   https://www.dohome.co.th/th/yale-stainless-door-knob-kn-vca5127us32d-10101699.html
+
+3. ✗ Confidence: 72.8% (WRONG - url_mismatch)
+   TW Product:  ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส
+   Matched to:  YALE ลูกบิดห้องน้ำ สแตนเลส รุ่น EKN-VCA5142US32D (DoHome)
+   ✗ URL MISMATCH:
+     Expected: https://www.dohome.co.th/th/yale-stainless-bathroom-door-knob-kn-vca5122us32d-10101704.html
+     Actual:   https://www.dohome.co.th/th/yale-stainless-bathroom-door-knob-ekn-vca5142us32d-10303795.html
+
+4. ✗ Confidence: 64.3% (WRONG - url_mismatch)
+   TW Product:  น้ำยาขจัดคราบสบู่ คราบครีมอาบน้ำ และให้ความเงาสุขภัณฑ์ HG ขนาด 500 มล.
+   Matched to:  สเปรย์ขจัดคราบราห้องน้ำ HG 500 มล. (HomePro)
+   ✗ URL MISMATCH:
+     Expected: https://www.homepro.co.th/p/281013
+     Actual:   https://www.homepro.co.th/p/171861
+
+5. ✗ Confidence: 63.9% (WRONG - url_mismatch)
+   TW Product:  น้ำยาขจัดคราบสบู่ คราบครีมอาบน้ำ และให้ความเงาสุขภัณฑ์ HG ขนาด 500 มล.
+   Matched to:  สเปรย์ขจัดคราบราห้องน้ำ HG 500 มล. (HomePro)
+   ✗ URL MISMATCH:
+     Expected: https://www.homepro.co.th/p/281013
+     Actual:   https://www.homepro.co.th/p/171861
+
+SAMPLE MISSED MATCHES (First 5) - Expected but Not Found
+====================================================================================================
+
+1. ✗ MISSED (no_match_found)
+   TW Product:  น้ำส้มควันไม้ ไล่งู ตะขาบ แมงป่อง กิ้งกือ แกลลอน สูตรเข้มข้น KIENGMOOL
+   Should match: น้ำส้มควันไม้ ไล่งู ตะขาบ แมงป่อง กิ้งกือ แกลลอน สูตรเข้มข้น KIENGMOOL (HomePro)
+   Expected URL: https://www.homepro.co.th/p/1182291
+   Brand: KIENGMOOL
+   SKU: 60365312
+   → Algorithm failed to find this valid match
+
+2. ✗ MISSED (no_match_found)
+   TW Product:  น้ำส้มควันไม้ ไล่งู ตะขาบ แมงป่อง กิ้งกือ แกลลอน สูตรเข้มข้น KIENGMOOL
+   Should match: น้ำส้มควันไม้ ไล่งู ตะขาบ แมงป่อง กิ้งกือ แกลลอน สูตรเข้มข้น KIENGMOOL (HomePro)
+   Expected URL: https://www.homepro.co.th/p/1182291
+   Brand: KIENGMOOL
+   SKU: 60365312
+   → Algorithm failed to find this valid match
+
+3. ✗ MISSED (no_match_found)
+   TW Product:  สายยางเด้ง 3/4 นิ้ว ท่อยางไทย ยาว 50 เมตร
+   Should match: สายยางเด้ง 3/4 นิ้ว ท่อยางไทย ยาว 50 เมตร (GlobalHouse)
+   Expected URL: https://globalhouse.co.th/product/detail/051803051013?s=Theparak
+   Brand: ท่อยางไทย
+   SKU: 60327150
+   → Algorithm failed to find this valid match
+
+4. ✗ MISSED (no_match_found)
+   TW Product:  ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส
+   Should match: ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส (GlobalHouse)
+   Expected URL: https://www.globalhouse.co.th/product/detail/8852730004498?s=Theparak
+   Brand: YALE
+   SKU: 60246001
+   → Algorithm failed to find this valid match
+
+5. ✗ MISSED (no_match_found)
+   TW Product:  ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส
+   Should match: ลูกบิดห้องน้ำหัวกลม สเตนเลส 304 YALE รุ่น KN-VCA5122US32D สีสเตนเลส (Boonthavorn)
+   Expected URL: https://www.boonthavorn.com/yale-118068
+   Brand: YALE
+   SKU: 60246001
+   → Algorithm failed to find this valid match
+
+====================================================================================================
+END OF COMPARISON REPORT
+====================================================================================================
+
+Full details saved in JSON format at: apps/output/comparison_report.json

@@ -1,0 +1,14 @@
+{
+  "total_high_confidence_errors": 1,
+  "error_categories": {
+    "same_brand_diff_product": 1
+  },
+  "sample_errors": [
+    {
+      "master_name": "ปั๊มน้ำอัตโนมัติแรงดันคงที่ HITACHI รุ่น WM-P250XX กำลัง 250 วัตต์ สีเทา",
+      "matched_name": "ปั๊มอัตโนมัติ HITACHI WM-P150XX 150 วัตต์",
+      "confidence": 82.45,
+      "retailer": "HomePro"
+    }
+  ]
+}

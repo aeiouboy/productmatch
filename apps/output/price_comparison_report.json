@@ -1,0 +1,451 @@
+{
+  "generated_at": "2025-11-09T13:25:05.698517",
+  "total_products_analyzed": 5179,
+  "total_matches_found": 1507,
+  "by_retailer": {
+    "HomePro": {
+      "match_count": 2087,
+      "cheaper_count": 940,
+      "more_expensive_count": 616,
+      "same_price_count": 531,
+      "avg_price_difference": -65.58
+    },
+    "DoHome": {
+      "match_count": 870,
+      "cheaper_count": 399,
+      "more_expensive_count": 273,
+      "same_price_count": 198,
+      "avg_price_difference": 32.7
+    },
+    "GlobalHouse": {
+      "match_count": 205,
+      "cheaper_count": 104,
+      "more_expensive_count": 80,
+      "same_price_count": 21,
+      "avg_price_difference": -1739.11
+    },
+    "Boonthavorn": {
+      "match_count": 250,
+      "cheaper_count": 92,
+      "more_expensive_count": 80,
+      "same_price_count": 78,
+      "avg_price_difference": 104.53
+    },
+    "MegaHome": {
+      "match_count": 76,
+      "cheaper_count": 38,
+      "more_expensive_count": 19,
+      "same_price_count": 19,
+      "avg_price_difference": -128.18
+    }
+  },
+  "price_statistics": {
+    "thaiwatsadu_cheaper": 1573,
+    "thaiwatsadu_more_expensive": 1068,
+    "thaiwatsadu_same_price": 847
+  },
+  "top_price_advantages": [
+    {
+      "thaiwatsadu_product_name": "กระดาษทรายขัดสกิมโค้ท WAC TOA รุ่น 100 ขนาด 9 x 11 นิ้ว สีน้ำตาล",
+      "thaiwatsadu_price": 9,
+      "competitor": "DoHome",
+      "competitor_product_name": "TOA สีน้ำกึ่งเงา SUPERSHIELD 5 แกลลอน รุ่น G100 สีขาว",
+      "competitor_price": 4704,
+      "savings": 4695,
+      "savings_percent": 99.81,
+      "confidence": 56.89
+    },
+    {
+      "thaiwatsadu_product_name": "กระดาษทรายขัดสกิมโค้ท WAC TOA รุ่น 100 ขนาด 9 x 11 นิ้ว สีน้ำตาล",
+      "thaiwatsadu_price": 9,
+      "competitor": "DoHome",
+      "competitor_product_name": "TOA สีน้ำภายนอก-เนียน SUPERSHIELD 5 แกลลอน รุ่น S100 สีขาว",
+      "competitor_price": 4222,
+      "savings": 4213,
+      "savings_percent": 99.79,
+      "confidence": 56.83
+    },
+    {
+      "thaiwatsadu_product_name": "กระดาษทรายขัดสกิมโค้ท WAC TOA รุ่น 100 ขนาด 9 x 11 นิ้ว สีน้ำตาล",
+      "thaiwatsadu_price": 9,
+      "competitor": "HomePro",
+      "competitor_product_name": "น้ำยาเคลือบเงา TOA A100 1 แกลลอน",
+      "competitor_price": 490,
+      "savings": 481,
+      "savings_percent": 98.16,
+      "confidence": 55.46
+    },
+    {
+      "thaiwatsadu_product_name": "กระดาษทรายขัดสกิมโค้ท WAC TOA รุ่น 100 ขนาด 9 x 11 นิ้ว สีน้ำตาล",
+      "thaiwatsadu_price": 9,
+      "competitor": "DoHome",
+      "competitor_product_name": "TOA น้ำยาเคลื่อบใสกันซึม รุ่น 100 1 แกลลอน",
+      "competitor_price": 453,
+      "savings": 444,
+      "savings_percent": 98.01,
+      "confidence": 60.26
+    },
+    {
+      "thaiwatsadu_product_name": "ประแจแหวนข้างปากตาย STANLEY รุ่น STMT80215-8 ขนาด 1 นิ้ว สีเงิน",
+      "thaiwatsadu_price": 33,
+      "competitor": "HomePro",
+      "competitor_product_name": "ชุดประแจแหวนข้างปากตาย STANLEY STMT78092-8 14 ชิ้น/ชุด",
+      "competitor_price": 950,
+      "savings": 917,
+      "savings_percent": 96.53,
+      "confidence": 50.55
+    },
+    {
+      "thaiwatsadu_product_name": "สบู่เหลวล้างมือ SPACLEAN ขนาด 400 มล. (แพ็ก 1 แถม 1) กลิ่นไนส์เบอรี่",
+      "thaiwatsadu_price": 72,
+      "competitor": "HomePro",
+      "competitor_product_name": "น้ำยาทำความสะอาดพื้นผิวทั่วไป SPACLEAN 700 มล. (1+1) บูเก้",
+      "competitor_price": 1990.0,
+      "savings": 1918.0,
+      "savings_percent": 96.38,
+      "confidence": 69.4
+    },
+    {
+      "thaiwatsadu_product_name": "สบู่เหลวล้างมือ SPACLEAN ขนาด 400 มล. (แพ็ก 1 แถม 1) กลิ่นไนส์เบอรี่",
+      "thaiwatsadu_price": 72,
+      "competitor": "HomePro",
+      "competitor_product_name": "น้ำยาทำความสะอาดพื้นผิวทั่วไป SPACLEAN 700 มล. (1+1) บูเก้",
+      "competitor_price": 1990.0,
+      "savings": 1918.0,
+      "savings_percent": 96.38,
+      "confidence": 69.4
+    },
+    {
+      "thaiwatsadu_product_name": "ประแจแหวนข้างปากตาย STANLEY รุ่น STMT80216-8 ขนาด 7 มม. สีเงิน",
+      "thaiwatsadu_price": 35,
+      "competitor": "HomePro",
+      "competitor_product_name": "ชุดประแจแหวนข้างปากตาย STANLEY STMT78092-8 14 ชิ้น/ชุด",
+      "competitor_price": 950,
+      "savings": 915,
+      "savings_percent": 96.32,
+      "confidence": 50.96
+    },
+    {
+      "thaiwatsadu_product_name": "ประแจแหวนข้างปากตาย STANLEY รุ่น STMT80217-8 ขนาด 8 มม. สีเงิน",
+      "thaiwatsadu_price": 40,
+      "competitor": "HomePro",
+      "competitor_product_name": "ชุดประแจแหวนข้างปากตาย STANLEY STMT78092-8 14 ชิ้น/ชุด",
+      "competitor_price": 950,
+      "savings": 910,
+      "savings_percent": 95.79,
+      "confidence": 50.96
+    },
+    {
+      "thaiwatsadu_product_name": "ประแจแหวนข้างปากตาย STANLEY รุ่น STMT80218-8 ขนาด 9 มม. สีเงิน",
+      "thaiwatsadu_price": 45,
+      "competitor": "HomePro",
+      "competitor_product_name": "ชุดประแจแหวนข้างปากตาย STANLEY STMT78092-8 14 ชิ้น/ชุด",
+      "competitor_price": 950,
+      "savings": 905,
+      "savings_percent": 95.26,
+      "confidence": 50.96
+    },
+    {
+      "thaiwatsadu_product_name": "เซฟตี้เบรกเกอร์พร้อมกล่องลอย HACO รุ่น SB-N32L/B11 32A",
+      "thaiwatsadu_price": 98,
+      "competitor": "HomePro",
+      "competitor_product_name": "เซฟตี้เบรกเกอร์พร้อมกล่อง 32 แอมป์ 1 เฟส HACO SB",
+      "competitor_price": 1990.0,
+      "savings": 1892.0,
+      "savings_percent": 95.08,
+      "confidence": 51.9
+    },
+    {
+      "thaiwatsadu_product_name": "เซฟตี้เบรกเกอร์พร้อมกล่องลอย HACO รุ่น SB-N25L/B11 25A",
+      "thaiwatsadu_price": 98,
+      "competitor": "HomePro",
+      "competitor_product_name": "เซฟตี้เบรกเกอร์พร้อมกล่อง 32 แอมป์ 1 เฟส HACO SB",
+      "competitor_price": 1990.0,
+      "savings": 1892.0,
+      "savings_percent": 95.08,
+      "confidence": 51.6
+    },
+    {
+      "thaiwatsadu_product_name": "เซฟตี้เบรกเกอร์พร้อมกล่องลอย HACO รุ่น SB-N20L/B11 20A",
+      "thaiwatsadu_price": 98,
+      "competitor": "HomePro",
+      "competitor_product_name": "เซฟตี้เบรกเกอร์พร้อมกล่อง 32 แอมป์ 1 เฟส HACO SB",
+      "competitor_price": 1990.0,
+      "savings": 1892.0,
+      "savings_percent": 95.08,
+      "confidence": 51.6
+    },
+    {
+      "thaiwatsadu_product_name": "ทินเนอร์ Barco รุ่น AAA ขนาด ขวดใหญ่",
+      "thaiwatsadu_price": 45,
+      "competitor": "HomePro",
+      "competitor_product_name": "ทินเนอร์ BARGO AAA 11 ลิตร (ปี๊ป)",
+      "competitor_price": 874,
+      "savings": 829,
+      "savings_percent": 94.85,
+      "confidence": 51.92
+    },
+    {
+      "thaiwatsadu_product_name": "ประแจแหวนข้างปากตาย STANLEY รุ่น STMT80219-8 ขนาด 10 มม. สีเงิน",
+      "thaiwatsadu_price": 50,
+      "competitor": "HomePro",
+      "competitor_product_name": "ชุดประแจแหวนข้างปากตาย STANLEY STMT78092-8 14 ชิ้น/ชุด",
+      "competitor_price": 950,
+      "savings": 900,
+      "savings_percent": 94.74,
+      "confidence": 51.13
+    },
+    {
+      "thaiwatsadu_product_name": "ทินเนอร์ Barco รุ่น AAA ขนาด ขวดใหญ่",
+      "thaiwatsadu_price": 45,
+      "competitor": "DoHome",
+      "competitor_product_name": "BARCO ทินเนอร์ 11 กก. รุ่น AAA (ปี๊บ)",
+      "competitor_price": 848,
+      "savings": 803,
+      "savings_percent": 94.69,
+      "confidence": 77.41
+    },
+    {
+      "thaiwatsadu_product_name": "ประแจแหวนข้างปากตาย STANLEY รุ่น STMT80220-8 ขนาด 11 มม. สีเงิน",
+      "thaiwatsadu_price": 57,
+      "competitor": "HomePro",
+      "competitor_product_name": "ชุดประแจแหวนข้างปากตาย STANLEY STMT78092-8 14 ชิ้น/ชุด",
+      "competitor_price": 950,
+      "savings": 893,
+      "savings_percent": 94.0,
+      "confidence": 51.13
+    },
+    {
+      "thaiwatsadu_product_name": "ประแจแหวนข้างปากตาย STANLEY รุ่น STMT80222-8 ขนาด 12 มม. สีเงิน",
+      "thaiwatsadu_price": 58,
+      "competitor": "HomePro",
+      "competitor_product_name": "ชุดประแจแหวนข้างปากตาย STANLEY STMT78092-8 14 ชิ้น/ชุด",
+      "competitor_price": 950,
+      "savings": 892,
+      "savings_percent": 93.89,
+      "confidence": 51.13
+    },
+    {
+      "thaiwatsadu_product_name": "โคมดาวน์ไลท์หน้ากลม 4 นิ้ว E27x1 PHILIPS รุ่น FBS111C Max15W สีขาว",
+      "thaiwatsadu_price": 125,
+      "competitor": "HomePro",
+      "competitor_product_name": "ดาวน์ไลท์ PHILIPS FBS115C 5 นิ้ว สีขาว กลม",
+      "competitor_price": 1990.0,
+      "savings": 1865.0,
+      "savings_percent": 93.72,
+      "confidence": 66.94
+    },
+    {
+      "thaiwatsadu_product_name": "ประแจแหวนข้างปากตาย STANLEY รุ่น STMT80223-8 ขนาด 13 มม. สีเงิน",
+      "thaiwatsadu_price": 63,
+      "competitor": "HomePro",
+      "competitor_product_name": "ชุดประแจแหวนข้างปากตาย STANLEY STMT78092-8 14 ชิ้น/ชุด",
+      "competitor_price": 950,
+      "savings": 887,
+      "savings_percent": 93.37,
+      "confidence": 51.13
+    }
+  ],
+  "top_price_disadvantages": [
+    {
+      "thaiwatsadu_product_name": "เครื่องกำเนิดไฟฟ้าดีเซล HYUNDAI รุ่น HD6500LDE กำลัง 5.0 กิโลวัตต์ สีน้ำเงิน",
+      "thaiwatsadu_price": 62900,
+      "competitor": "HomePro",
+      "competitor_product_name": "เครื่องกำเนิดไฟฟ้าดีเซล HYUNDAI HD6500LDE 5 KVA",
+      "competitor_price": 1990.0,
+      "extra_cost": 60910.0,
+      "extra_cost_percent": 3060.8,
+      "confidence": 71.47
+    },
+    {
+      "thaiwatsadu_product_name": "แอร์ติดผนัง Inverter 21,500 BTU SAMSUNG รุ่น AR24DYHZBWKNST",
+      "thaiwatsadu_price": 29990,
+      "competitor": "GlobalHouse",
+      "competitor_product_name": "SAMSUNG เครื่องปรับอากาศ S-Inverter Eco Plus 12000BTU AR13DYHZBWKNST สีขาว",
+      "competitor_price": 1000.0,
+      "extra_cost": 28990.0,
+      "extra_cost_percent": 2899.0,
+      "confidence": 69.63
+    },
+    {
+      "thaiwatsadu_product_name": "แอร์ติดผนัง Inverter 18,000 BTU SAMSUNG รุ่น AR18DYHZBWKNST",
+      "thaiwatsadu_price": 22990,
+      "competitor": "GlobalHouse",
+      "competitor_product_name": "SAMSUNG เครื่องปรับอากาศ S-Inverter Eco Plus 12000BTU AR13DYHZBWKNST สีขาว",
+      "competitor_price": 1000.0,
+      "extra_cost": 21990.0,
+      "extra_cost_percent": 2199.0,
+      "confidence": 76.33
+    },
+    {
+      "thaiwatsadu_product_name": "แอร์ติดผนัง Inverter 12,000 BTU SAMSUNG รุ่น AR13DYHZBWKNST",
+      "thaiwatsadu_price": 16990,
+      "competitor": "GlobalHouse",
+      "competitor_product_name": "SAMSUNG เครื่องปรับอากาศ S-Inverter Eco Plus 12000BTU AR13DYHZBWKNST สีขาว",
+      "competitor_price": 1000.0,
+      "extra_cost": 15990.0,
+      "extra_cost_percent": 1599.0,
+      "confidence": 77.4
+    },
+    {
+      "thaiwatsadu_product_name": "ท่ออ่อนลูกฟูก HACO รุ่น Fx20 ขนาด 20 มม. x 50 เมตร สีขาว",
+      "thaiwatsadu_price": 723,
+      "competitor": "HomePro",
+      "competitor_product_name": "ท่อตรง PVC HACO EC20 20 มม. 2.90 ม. สีขาว",
+      "competitor_price": 45,
+      "extra_cost": 678,
+      "extra_cost_percent": 1506.67,
+      "confidence": 50.68
+    },
+    {
+      "thaiwatsadu_product_name": "แอร์ติดผนัง Inverter 9,000 BTU SAMSUNG รุ่น AR10DYHZBWKNST",
+      "thaiwatsadu_price": 14990,
+      "competitor": "GlobalHouse",
+      "competitor_product_name": "SAMSUNG เครื่องปรับอากาศ S-Inverter Eco Plus 12000BTU AR13DYHZBWKNST สีขาว",
+      "competitor_price": 1000.0,
+      "extra_cost": 13990.0,
+      "extra_cost_percent": 1399.0,
+      "confidence": 72.12
+    },
+    {
+      "thaiwatsadu_product_name": "เตารีดแห้ง 1,200 วัตต์ PHILIPS รุ่น GC160/22 สีขาว",
+      "thaiwatsadu_price": 690,
+      "competitor": "HomePro",
+      "competitor_product_name": "เตารีดแห้ง PHILIPS GC160/22 1.50ปอนด์",
+      "competitor_price": 48.0,
+      "extra_cost": 642.0,
+      "extra_cost_percent": 1337.5,
+      "confidence": 65.85
+    },
+    {
+      "thaiwatsadu_product_name": "ชุดประแจแหวนข้างปากตาย STANLEY รุ่น STMT78092-8 (แพ็ก 14 ชิ้น) สีเงิน",
+      "thaiwatsadu_price": 949,
+      "competitor": "GlobalHouse",
+      "competitor_product_name": "STANLEY ประแจแหวนข้าง ปากตาย 16 มม.รุ่น STMT80226-8",
+      "competitor_price": 73,
+      "extra_cost": 876,
+      "extra_cost_percent": 1200.0,
+      "confidence": 71.91
+    },
+    {
+      "thaiwatsadu_product_name": "ท่ออ่อนลูกฟูก HACO รุ่น Fx20 ขนาด 20 มม. x 50 เมตร สีขาว",
+      "thaiwatsadu_price": 723,
+      "competitor": "HomePro",
+      "competitor_product_name": "ท่ออ่อนลายลูกฟูก HACO 20 มม. 5 ม. สีขาว",
+      "competitor_price": 99,
+      "extra_cost": 624,
+      "extra_cost_percent": 630.3,
+      "confidence": 56.04
+    },
+    {
+      "thaiwatsadu_product_name": "เครื่องสกัดไฟฟ้า MAKITA รุ่น M011-M8600B กำลัง 900 วัตต์ ขนาด 5 กก. สีเขียว",
+      "thaiwatsadu_price": 6980,
+      "competitor": "HomePro",
+      "competitor_product_name": "สว่านไฟฟ้า MAKITA M011-M0600B 350 วัตต์",
+      "competitor_price": 990,
+      "extra_cost": 5990,
+      "extra_cost_percent": 605.05,
+      "confidence": 67.55
+    },
+    {
+      "thaiwatsadu_product_name": "ท่อ HDPE (คาดฟ้า) ตรามือ รุ่น PN10 PE100 ขนาด 63 มม. x 100 เมตร สีดำ - ฟ้า",
+      "thaiwatsadu_price": 6650,
+      "competitor": "HomePro",
+      "competitor_product_name": "ท่อ HDPE คาดฟ้า ตรามือ PN10 PE100 32 มม. X 100 ม.",
+      "competitor_price": 950,
+      "extra_cost": 5700,
+      "extra_cost_percent": 600.0,
+      "confidence": 75.69
+    },
+    {
+      "thaiwatsadu_product_name": "อ่างล้างจานฝัง 2 หลุม 1 ที่พัก MEX รุ่น SCD1202 ขนาด 120 ซม. สีสเตนเลส",
+      "thaiwatsadu_price": 12892,
+      "competitor": "GlobalHouse",
+      "competitor_product_name": "MEX อ่างล้างจาน 1 หลุม 1 ที่พัก รุ่น DSX100 สีสเตนเลส",
+      "competitor_price": 1890,
+      "extra_cost": 11002,
+      "extra_cost_percent": 582.12,
+      "confidence": 51.29
+    },
+    {
+      "thaiwatsadu_product_name": "หลอดไฟ LED 19.5W Daylight RACER รุ่น KATIE (3 แถม 1) A65 E27",
+      "thaiwatsadu_price": 385,
+      "competitor": "DoHome",
+      "competitor_product_name": "RACER หลอดไฟ LED BULB A60 10.5 วัตต์ รุ่น KATIE (Day Light)",
+      "competitor_price": 58,
+      "extra_cost": 327,
+      "extra_cost_percent": 563.79,
+      "confidence": 74.82
+    },
+    {
+      "thaiwatsadu_product_name": "ใบตัด SUMO รุ่น Super Cut ขนาด 14 นิ้ว สีดำ",
+      "thaiwatsadu_price": 88,
+      "competitor": "HomePro",
+      "competitor_product_name": "ใบตัด SUMO SUPER CUT ใย 2 ชั้น 4 นิ้ว 1X16 มม. สีเขียว",
+      "competitor_price": 14,
+      "extra_cost": 74,
+      "extra_cost_percent": 528.57,
+      "confidence": 70.54
+    },
+    {
+      "thaiwatsadu_product_name": "เร้าเตอร์ 1,650 วัตต์ MAKITA รุ่น M011-M3600B",
+      "thaiwatsadu_price": 5630,
+      "competitor": "HomePro",
+      "competitor_product_name": "สว่านไฟฟ้า MAKITA M011-M0600B 350 วัตต์",
+      "competitor_price": 990,
+      "extra_cost": 4640,
+      "extra_cost_percent": 468.69,
+      "confidence": 70.54
+    },
+    {
+      "thaiwatsadu_product_name": "บอลวาล์ว SCG ขนาด 2 นิ้ว สีฟ้า",
+      "thaiwatsadu_price": 193,
+      "competitor": "HomePro",
+      "competitor_product_name": "บอลวาล์ว PVC SCG 1/2 นิ้ว สีฟ้า",
+      "competitor_price": 34,
+      "extra_cost": 159,
+      "extra_cost_percent": 467.65,
+      "confidence": 52.06
+    },
+    {
+      "thaiwatsadu_product_name": "ทินเนอร์ สีเคลือบ TOA รุ่น 21 ขนาด 1 แกลอน สีใส #0021",
+      "thaiwatsadu_price": 367,
+      "competitor": "DoHome",
+      "competitor_product_name": "TOA WIN สีสเปรย์ 400 ซีซี รุ่น 212 สีดำด้าน",
+      "competitor_price": 65,
+      "extra_cost": 302,
+      "extra_cost_percent": 464.62,
+      "confidence": 57.49
+    },
+    {
+      "thaiwatsadu_product_name": "อะคริลิคโป๊ว วอลล์พัตตี้ BOSNY รุ่น B219 ขนาด 5 กก. สีขาว",
+      "thaiwatsadu_price": 273,
+      "competitor": "DoHome",
+      "competitor_product_name": "BOSNY เคมีโป้วผนังวอลพัตตี้ 0.5 กก. รุ่น B219",
+      "competitor_price": 49,
+      "extra_cost": 224,
+      "extra_cost_percent": 457.14,
+      "confidence": 76.73
+    },
+    {
+      "thaiwatsadu_product_name": "บอลวาล์ว SCG ขนาด 2 นิ้ว สีฟ้า",
+      "thaiwatsadu_price": 193,
+      "competitor": "HomePro",
+      "competitor_product_name": "บอลวาล์ว PVC SCG 1/2 นิ้ว สีฟ้า",
+      "competitor_price": 36,
+      "extra_cost": 157,
+      "extra_cost_percent": 436.11,
+      "confidence": 52.06
+    },
+    {
+      "thaiwatsadu_product_name": "บอลวาล์ว SCG ขนาด 2 นิ้ว สีฟ้า",
+      "thaiwatsadu_price": 193,
+      "competitor": "HomePro",
+      "competitor_product_name": "บอลวาล์ว PVC SCG 1/2 นิ้ว สีฟ้า",
+      "competitor_price": 36,
+      "extra_cost": 157,
+      "extra_cost_percent": 436.11,
+      "confidence": 51.12
+    }
+  ]
+}

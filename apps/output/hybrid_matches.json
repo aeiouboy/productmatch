@@ -1,0 +1,64 @@
+[
+  {
+    "thaiwatsadu_product": {
+      "name": "คีมล๊อคปากตรง SOLO รุ่น 2000 ขนาด 10 นิ้ว สีเงิน",
+      "retailer": "Thai Watsadu",
+      "url": "https://www.thaiwatsadu.com/th/sku/60272160",
+      "current_price": 255,
+      "original_price": 488,
+      "product_key": "198ae7bee322",
+      "brand": "SOLO",
+      "model": "2000",
+      "sku": "60272160",
+      "category": "เครื่องมือช่าง",
+      "volume": "10 นิ้ว",
+      "dimensions": "18x2x13 ซม.",
+      "material": "วัสดุคุณภาพสูง",
+      "color": "สีเงิน",
+      "images": [
+        "https://www.thaiwatsadu.com/_next/image?url=https%3A%2F%2Fpim.thaiwatsadu.com%2FTWDPIM%2Fweb%2FThumbnail%2FImage%2F0106%2F60272160.jpg&w=1920&q=75",
+        "https://www.thaiwatsadu.com/_next/image?url=https%3A%2F%2Fpim.thaiwatsadu.com%2FTWDPIM%2Fweb%2FThumbnail%2FImage%2F0106%2F60272160_1.jpg&w=1920&q=75",
+        "https://www.thaiwatsadu.com/_next/image?url=https%3A%2F%2Fpim.thaiwatsadu.com%2FTWDPIM%2Fweb%2FThumbnail%2FImage%2F0106%2F60272160_2.jpg&w=1920&q=75",
+        "https://www.thaiwatsadu.com/_next/image?url=https%3A%2F%2Fpim.thaiwatsadu.com%2FTWDPIM%2Fweb%2FThumbnail%2FImage%2F0106%2F60272160_3.jpg&w=1920&q=75",
+        "https://www.thaiwatsadu.com/images/svg/pdp/theone.svg"
+      ],
+      "description": "อุปกรณ์เครื่องมือช่าง เหมาะสำหรับงานจับผิวกลม จับท่อ จับน็อต ใช้เป็นตัวจับอเนกประสงค์หรือใช้แทนไขควงก็ได้ สะดวก ปลอดภัย ในการใช้งาน",
+      "scraped_at": "2025-11-06T10:58:46.041232",
+      "has_discount": true,
+      "discount_percent": 47.74590163934426,
+      "discount_amount": 233
+    },
+    "matches": []
+  },
+  {
+    "thaiwatsadu_product": {
+      "name": "คลิปรัดท่อชุบรุ้งทอง ORBIT รุ่น 1X ขนาด 28 - 41 มม. สีซิงค์รุ้ง",
+      "retailer": "Thai Watsadu",
+      "url": "https://www.thaiwatsadu.com/th/sku/60260253",
+      "current_price": 13,
+      "original_price": 13,
+      "product_key": "59206ae14998",
+      "brand": "ORBIT",
+      "model": "1X",
+      "sku": "60260253",
+      "category": "คลิปรัดท่อ",
+      "volume": "28 - 41 มม.",
+      "dimensions": "1.2 x 5 x 6 ซม.",
+      "material": "เหล็กแผ่นชุบซิงค์เหลืองทอง",
+      "color": "สีซิงค์รุ้ง",
+      "images": [
+        "https://www.thaiwatsadu.com/_next/image?url=https%3A%2F%2Fpim.thaiwatsadu.com%2FTWDPIM%2Fweb%2FThumbnail%2FImage%2F0104%2F60260253r.jpg&w=1920&q=75",
+        "https://www.thaiwatsadu.com/_next/image?url=https%3A%2F%2Fpim.thaiwatsadu.com%2FTWDPIM%2Fweb%2FThumbnail%2FImage%2F0104%2F60260253r_1.jpg&w=1920&q=75",
+        "https://www.thaiwatsadu.com/_next/image?url=https%3A%2F%2Fpim.thaiwatsadu.com%2FTWDPIM%2Fweb%2FThumbnail%2FImage%2F0104%2F60260253r_2.jpg&w=1920&q=75",
+        "https://www.thaiwatsadu.com/_next/image?url=https%3A%2F%2Fpim.thaiwatsadu.com%2FTWDPIM%2Fweb%2FThumbnail%2FImage%2F0104%2F60260253r_3.jpg&w=1920&q=75",
+        "https://www.thaiwatsadu.com/_next/image?url=https%3A%2F%2Fpim.thaiwatsadu.com%2FTWDPIM%2Fweb%2FThumbnail%2FImage%2F0104%2F60260253r_4.jpg&w=1920&q=75"
+      ],
+      "description": "ผลิตจากเหล็กแผ่นขึ้นรูปด้วยเครื่องจักรทันสมัยชิ้นงานชุบซิงค์เหลืองทองสวยงาม",
+      "scraped_at": "2025-11-06T10:55:09.731710",
+      "has_discount": false,
+      "discount_percent": null,
+      "discount_amount": null
+    },
+    "matches": []
+  }
+]

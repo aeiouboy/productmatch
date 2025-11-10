@@ -1,0 +1,78 @@
+# Environment variables
+.env
+app/server/.env
+.ports.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv
+*.egg-info/
+.pytest_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dist/
+.npm
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+!app/server/db/backup.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+trees/
+!trees/README.md
+
+# Claude hooks logs
+logs/
+
+# Agent output directories
+agents/
+
+claude-max-output.json
+claude-max-output.jsonl
+
+storage.json
+
+deep_specs/
+
+screenshots/
+
+# Playwright video recordings
+videos/
+
+# Bun lock files
+bun.lock
+bun.lockb
+
+deep_docs/
+
+# Product matching state files
+apps/output/.matching_state/
+
+# Cache directories
+apps/.cache/
+.cache/
