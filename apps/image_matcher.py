@@ -3,14 +3,18 @@ CLIP Image Matcher for Phase 2 Image-Based Validation
 
 This module implements CLIP-based visual similarity matching to improve
 product matching accuracy by comparing product images.
+
+Note: Heavy dependencies (torch, transformers) are lazy-loaded in __init__
+to allow module import without installing them. This enables the E2E matcher
+to import this module successfully, and dependencies are only loaded when
+actually instantiating the CLIPImageMatcher class (inside uv script context).
 """
 
-import torch
 import numpy as np
-from transformers import CLIPModel, CLIPProcessor
 from typing import List, Dict, Optional, Tuple
 import logging
 
+# Lightweight imports - always available
 from image_cache import EmbeddingCache
 from image_utils import fetch_image, validate_image
 from matching_config import get_image_config
@@ -28,10 +32,30 @@ class CLIPImageMatcher:
         """
         Initialize CLIP image matcher with caching.
 
+        Heavy dependencies (torch, transformers) are imported here for lazy loading.
+        This allows the module to be imported without these dependencies installed,
+        but raises clear error if dependencies are missing when actually using the matcher.
+
         Args:
             config (dict, optional): Image matching configuration.
                                      Defaults to get_image_config()
+
+        Raises:
+            ImportError: If torch or transformers are not installed
         """
+        # Lazy load heavy dependencies
+        try:
+            import torch
+            from transformers import CLIPModel, CLIPProcessor
+        except ImportError as e:
+            raise ImportError(
+                "CLIP dependencies not installed. Install with: pip install torch transformers\n"
+                "Or run through uv which manages dependencies automatically: uv run adws/adw_e2e_auto_matcher.py"
+            ) from e
+
+        # Store torch reference for use in methods
+        self.torch = torch
+
         self.config = config or get_image_config()
 
         # Setup device (CPU or GPU)
@@ -57,6 +81,26 @@ class CLIPImageMatcher:
         )
 
         logging.info("CLIP Image Matcher initialized successfully")
+
+    @staticmethod
+    def is_available() -> bool:
+        """
+        Check if CLIP dependencies (torch, transformers) are available.
+
+        This allows checking availability without instantiating the class,
+        which is useful for the E2E matcher to determine if image matching
+        should be enabled.
+
+        Returns:
+            bool: True if dependencies can be imported, False otherwise
+        """
+        try:
+            import torch
+            from transformers import CLIPModel, CLIPProcessor
+            return True
+        except ImportError as e:
+            logging.debug(f"CLIP dependencies not available: {e}")
+            return False
 
     def extract_embedding(self, image_url: str, use_cache: bool = True, referer: Optional[str] = None) -> Optional[np.ndarray]:
         """
@@ -105,7 +149,7 @@ class CLIPImageMatcher:
             # Process image through CLIP
             inputs = self.processor(images=image, return_tensors="pt").to(self.device)
 
-            with torch.no_grad():
+            with self.torch.no_grad():
                 image_features = self.model.get_image_features(**inputs)
 
             # Normalize embedding (important for cosine similarity)
@@ -357,6 +401,46 @@ class CLIPImageMatcher:
             dict: Cache statistics including hits, misses, hit rate, etc.
         """
         return self.cache.get_cache_stats()
+
+
+# Module-level helper function for backward compatibility
+def get_primary_image_url(product: dict) -> Optional[str]:
+    """
+    Extract primary image URL from product data (module-level convenience function).
+
+    This is a lightweight wrapper that doesn't require instantiating CLIPImageMatcher.
+    Useful for code that needs to extract image URLs without loading the full CLIP model.
+
+    Handles different product data structures:
+    - images: list of URLs
+    - images: dict with 'primary' key or first value
+    - image_url: single URL string
+    - imageUrl: single URL string (camelCase variant)
+
+    Args:
+        product (dict): Product data dictionary
+
+    Returns:
+        str or None: Primary image URL or None if not found
+    """
+    # Handle 'images' field (list or dict)
+    if 'images' in product and product['images']:
+        images = product['images']
+
+        # If images is a list
+        if isinstance(images, list):
+            return images[0] if images else None
+
+        # If images is a dict
+        elif isinstance(images, dict):
+            # Try 'primary' key first
+            if 'primary' in images:
+                return images['primary']
+            # Otherwise return first value
+            return list(images.values())[0] if images else None
+
+    # Fallback to image_url or imageUrl fields
+    return product.get('image_url') or product.get('imageUrl')
 
 
 if __name__ == '__main__':

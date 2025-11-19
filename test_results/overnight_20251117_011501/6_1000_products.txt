@@ -1,0 +1,3883 @@
+╭────────────────────────────── Configuration ───────────────────────────────╮
+│ E2E Auto Matcher Workflow                                                  │
+│                                                                            │
+│ Workflow ID: bf1378c4                                                      │
+│ Validation Model: haiku                                                    │
+│ Max Candidates: 15                                                         │
+│ Mega Batch Size: 5                                                         │
+│ Auto-validation: Enabled                                                   │
+│ Force Revalidate: No                                                       │
+│                                                                            │
+│ Hybrid Matching Enabled                                                    │
+│   • Attribute similarity: 15%                                              │
+│   • Text similarity: 85%                                                   │
+│                                                                            │
+╰────────────────────────────────────────────────────────────────────────────╯
+
+✓ Workflow configuration saved to 
+apps/output/e2e_results/workflow_bf1378c4_config.json
+
+Phase 1: Loading Products
+→ Loaded 3254 products with ground truth for metrics
+→ Selected 1000 products: 1000 with ground truth, 0 without
+✓ Loaded 1000 Thai Watsadu products
+
+Phase 2: Fuzzy Matching
+✓ Loaded 3743 products from HomePro
+
+Total competitor products: 3743
+
+Auto-Optimization: Testing thresholds on 20 products...
+  Threshold 25%: Avg 50.0 candidates/product
+  Threshold 30%: Avg 43.1 candidates/product
+  Threshold 35%: Avg 32.0 candidates/product
+  Threshold 40%: Avg 15.1 candidates/product
+✓ Selected optimal threshold: 30% (avg 0.0 candidates)
+→ Increased max candidates to 50 due to low match rate
+
+Matching 1000 products with optimized settings...
+Fuzzy matching ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:18:08
+✓ Generated fuzzy candidates for 1000 products
+→ Avg candidates per product: 15.0
+
+Phase 3: Auto-Validation
+✓ Auto-accepted: 0 matches
+✗ Auto-rejected: 11651 matches
+? Needs review: 3314 matches
+
+Phase 4: Batch Preparation
+→ 574 products need LLM review
+✓ Created 115 batches (batch size: 5)
+
+Phase 5: LLM Validation via Claude Code
+→ Model: haiku
+→ Batches to validate: 115
+  Batch 1: Using cached result
+  Batch 2: Using cached result
+  Batch 3: Using cached result
+  Batch 4: Using cached result
+  Batch 5: Using cached result
+  Batch 6: Using cached result
+  Batch 7: Using cached result
+  Batch 8: Using cached result
+  Batch 9: Using cached result
+  Batch 10: Using cached result
+  Batch 11: Using cached result
+  Batch 12: Using cached result
+  Batch 13: Using cached result
+  Batch 14: Using cached result
+  Batch 15: Using cached result
+  Batch 16: Using cached result
+  Batch 17: Using cached result
+  Batch 18: Using cached result
+  Batch 19: Using cached result
+  Batch 20: Using cached result
+  Batch 21: Using cached result
+  Batch 22: Using cached result
+  Batch 23: Using cached result
+  Batch 24: Using cached result
+  Batch 25: Using cached result
+  Batch 26: Using cached result
+  Batch 27: Using cached result
+  Batch 28: Using cached result
+  Batch 29: Using cached result
+  Batch 30: Using cached result
+  Batch 31: Using cached result
+  Batch 32: Using cached result
+  Batch 33: Using cached result
+  Batch 34: Using cached result
+  Batch 35: Using cached result
+  Batch 36: Using cached result
+  Batch 37: Using cached result
+  Batch 38: Using cached result
+  Batch 39: Using cached result
+  Batch 40: Using cached result
+  Batch 41: Using cached result
+  Batch 42: Using cached result
+  Batch 43: Using cached result
+  Batch 44: Using cached result
+  Batch 45: Using cached result
+  Batch 46: Using cached result
+  Batch 47: Using cached result
+  Batch 48: Using cached result
+  Batch 49: Using cached result
+  Batch 50: Using cached result
+  Batch 51: Using cached result
+  Batch 52: Using cached result
+  Batch 53: Using cached result
+  Batch 54: Using cached result
+  Batch 55: Using cached result
+  Batch 56: Using cached result
+  Batch 57: Using cached result
+  Batch 58: Using cached result
+  Batch 59: Using cached result
+  Batch 60: Using cached result
+  Batch 61: Using cached result
+  Batch 62: Using cached result
+  Batch 63: Using cached result
+  Batch 64: Using cached result
+  Batch 65: Using cached result
+  Batch 66: Using cached result
+  Batch 67: Using cached result
+  Batch 68: Using cached result
+  Batch 69: Using cached result
+  Batch 70: Using cached result
+  Batch 71: Using cached result
+  Batch 72: Using cached result
+  Batch 73: Using cached result
+  Batch 74: Using cached result
+  Batch 75: Using cached result
+  Batch 76: Using cached result
+  Batch 77: Using cached result
+  Batch 78: Using cached result
+  Batch 79: Using cached result
+  Batch 80: Using cached result
+  Batch 81: Using cached result
+  Batch 82: Using cached result
+  Batch 83: Using cached result
+  Batch 84: Using cached result
+  Batch 85: Using cached result
+  Batch 86: Using cached result
+  Batch 87: Using cached result
+  Batch 88: Using cached result
+  Batch 89: Using cached result
+  Batch 90: Using cached result
+  Batch 91: Using cached result
+  Batch 92: Using cached result
+  Batch 93: Using cached result
+  Batch 94: Using cached result
+  Batch 95: Using cached result
+  Batch 96: Using cached result
+  Batch 97: Using cached result
+  Batch 98: Using cached result
+  Batch 99: Using cached result
+  Batch 100: Using cached result
+  Batch 101: Using cached result
+  Batch 102: Using cached result
+  Batch 103: Using cached result
+  Batch 104: Using cached result
+  Batch 105: Using cached result
+  Batch 106: Using cached result
+  Batch 107: Using cached result
+  Batch 108: Using cached result
+  Batch 109: Using cached result
+  Batch 110: Using cached result
+  Batch 111: Using cached result
+  Batch 112: Using cached result
+  Batch 113: Using cached result
+  Batch 114: Using cached result
+  Batch 115: Using cached result
+  Validating batches ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:16
+
+✓ Validated 115 batches
+
+Phase 6: Results Analysis
+→ Total products processed: 1000
+→ Auto-accepted matches: 0
+→ Auto-rejected matches: 11651
+→ LLM validated batches: 115
+✓ Validation results saved to apps/output/.auto_validated.json
+
+Phase 7: Checkpoint
+✓ Checkpoint saved to apps/output/.e2e_checkpoint.json
+✓ Results saved to apps/output/e2e_results/workflow_bf1378c4_results.json
+✓ Auto-validation audit saved to apps/output/.auto_validation_audit.json
+
+============================================================
+Workflow Complete
+============================================================
+         Results Summary          
+┏━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Metric                 ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ Products Processed     │  1000 │
+│ Total Candidates Found │     0 │
+│ Auto-Accepted          │     0 │
+│ Auto-Rejected          │ 11651 │
+│ Needs LLM Review       │  3314 │
+└────────────────────────┴───────┘
+
+Output Files:
+  • Configuration: apps/output/e2e_results/workflow_bf1378c4_config.json
+  • Fuzzy results: apps/output/e2e_results/workflow_bf1378c4_results.json
+  • Validation results: apps/output/.auto_validated.json
+  • Checkpoint: apps/output/.e2e_checkpoint.json
+  • Auto-validation audit: apps/output/.auto_validation_audit.json
+
+Phase 8: Automated Reporting
+
+→ Converting results to progress format...
+✓ Results converted successfully
+
+→ Generating progress report...
+
+📊 PROGRESS REPORT:
+Loading validation batches to include products with no candidates...
+Loading product URLs from Supabase (batch fetch)...
+Fetching 1257 products in batch...
+  • Products being validated: 574
+  • Products with no candidates: 0
+  • Candidate products: 3213
+  Fetching batch 1/3 (500 keys)...
+  Fetching batch 2/3 (500 keys)...
+  Fetching batch 3/3 (257 keys)...
+✓ Loaded 1221 product URLs
+
+
+═══════════════════════════════════════════════════
+  Claude Validation Progress
+═══════════════════════════════════════════════════
+
+Total Test Size: 574 products
+  • Products with candidates (validated): 574
+  • Products with NO candidates (auto-classified): 0
+    └─ Correct No-Match: 0 | Missed Match: 0 (only from no candidates)
+
+Total Missed Matches Breakdown:
+  • From products WITH candidates: 139 (had candidates but didn't match)
+  • From products with NO candidates: 0 (no candidates found)
+  • Total Missed (in table below): 139
+
+                  Ground Truth Comparison (All 574 Products)                  
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Result Type                   ┃ Cou… ┃ Meaning                             ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ ✓ Correct Matches             │  423 │ Found match (ground truth has       │
+│                               │      │ HomePro)                            │
+│ ✓ Correct No-Match            │    0 │ No match (ground truth has NO       │
+│                               │      │ HomePro)                            │
+│ ✗ Wrong Matches               │   18 │ Found match (ground truth has NO    │
+│                               │      │ HomePro)                            │
+│ ✗ Missed Matches              │  139 │ No match (ground truth HAS HomePro) │
+│ ? Unknown Products            │    5 │ Not in ground truth                 │
+└───────────────────────────────┴──────┴─────────────────────────────────────┘
+
+Metrics:
+  Accuracy:  74.3% (correct decisions / total)
+  Precision: 95.9% (correct matches / all matches found)
+  Recall:    75.3% (correct matches / all expected matches)
+  F1-Score:  84.3% (balance of precision & recall)
+
+Recent Matches (last 10 products):
+
+  Product: 91659a10ba40...
+    → Match: f6ca5cb05942... (75%)
+      Same brand (HG), same size (1000 ml), described as cement/grout stain 
+remover fo...
+    → Match: f6ca5cb05942... (75%)
+      Duplicate of candidate 1. Same product - cement stain remover for 
+marble, same b...
+    → Match: efbf954441c1... (70%)
+      Same brand and size, but specifically for grout stains on tile floors 
+(ยาแนวพื้น...
+    → Match: efbf954441c1... (70%)
+      Duplicate of candidate 3. Different specific application (tile grout vs 
+marble c...
+    → Match: 5457fc8e5230... (95%)
+      Different product - oven cleaner (เตาอบ) vs marble cement remover. 
+Different siz...
+    → Match: 5457fc8e5230... (95%)
+      Duplicate of candidate 5. Different product (oven cleaner)....
+    → Match: 33e46e13bffd... (85%)
+      Same brand and size, but specifically for limescale in bathrooms 
+(คราบหินปูนห้อง...
+    → Match: 33e46e13bffd... (85%)
+      Duplicate of candidate 7. Different product (bathroom limescale 
+remover)....
+    → Match: 3debab0f68d5... (90%)
+      Different product - general porcelain tile cleaner vs specialized 
+cement/grout r...
+    → Match: 3debab0f68d5... (90%)
+      Duplicate of candidate 9. Different product (porcelain tile cleaner)....
+    → Match: 9836269cef23... (75%)
+      Same brand and size, for limescale on natural stone (หินธรรมชาติ). While
+marble ...
+    → Match: 9836269cef23... (75%)
+      Duplicate of candidate 11. Different specific purpose (limescale vs 
+cement/grout...
+    → Match: 094ab2daa938... (70%)
+      Same brand and size, for deep-set stains on natural stone. However, 
+price is sig...
+
+  Product: 49cf45b6570d...
+    → Match: 094ab2daa938... (85%)
+      Same brand (HG), same size (1,000ml/1L), same product type (removes 
+stubborn sta...
+    → Match: 094ab2daa938... (85%)
+      Same brand (HG), same size (1,000ml/1L), same product type (removes 
+stubborn sta...
+
+  Product: b63d49aba022...
+    → Match: 33e46e13bffd... (90%)
+      Same brand (HG), same size (1,000ml/1L), same product type (concentrated
+bathroo...
+    → Match: 33e46e13bffd... (90%)
+      Same brand (HG), same size (1,000ml/1L), same product type (concentrated
+bathroo...
+
+  Product: 271b377537c6...
+    → Match: 490411647cc8... (88%)
+      Same brand (HG), same size (500ml), product type matches (marble/natural
+stone b...
+    → Match: 490411647cc8... (88%)
+      Same brand (HG), same size (500ml), product type matches (marble/natural
+stone b...
+
+  Product: d0113a9448a1...
+    → Match: f147f271c898... (92%)
+      Same brand (FARCENT), same size (1,000ml), same product type (drain 
+opener/น้ำยา...
+    → Match: f147f271c898... (92%)
+      Same brand (FARCENT), same size (1,000ml), same product type (drain 
+opener/น้ำยา...
+
+  Product: f5e1251b2e9a...
+    → Match: 2f97ab4d4706... (95%)
+      Same brand (BACTOCEL), same model (2001), same size (1,000ml/cc), same 
+product t...
+    → Match: 2f97ab4d4706... (95%)
+      Same brand (BACTOCEL), same model (2001), same size (1,000ml/cc), same 
+product t...
+
+  Product: e0fe9c87d2b6...
+    → Match: 5457fc8e5230... (95%)
+      Different product - oven cleaner vs leather cleaner...
+    → Match: 5457fc8e5230... (95%)
+      Different product - oven cleaner vs leather cleaner...
+    → Match: 224bd317d9ea... (95%)
+      Different product - appliance descaler vs leather cleaner...
+    → Match: 224bd317d9ea... (95%)
+      Different product - appliance descaler vs leather cleaner...
+    → Match: 717d866a4acd... (95%)
+      Different product - kitchen degreaser vs leather cleaner...
+    → Match: 717d866a4acd... (95%)
+      Different product - kitchen degreaser vs leather cleaner...
+    → Match: c370a645439e... (95%)
+      Different product - bathroom fixture cleaner vs leather cleaner...
+    → Match: c370a645439e... (95%)
+      Different product - bathroom fixture cleaner vs leather cleaner...
+    → Match: 094ab2daa938... (95%)
+      Different product - natural stone cleaner vs leather cleaner...
+    → Match: 094ab2daa938... (95%)
+      Different product - natural stone cleaner vs leather cleaner...
+    → Match: f6ca5cb05942... (95%)
+      Different product - marble cement remover vs leather cleaner...
+
+  Product: 241258ce3d4b...
+    → Match: 3debab0f68d5... (90%)
+      Different product - porcelain tile cleaner vs ceramic tile 
+cement/grout/rust cle...
+    → Match: 3debab0f68d5... (90%)
+      Different product - porcelain tile cleaner vs ceramic tile 
+cement/grout/rust cle...
+    → Match: efbf954441c1... (85%)
+      Close but different - grout cleaner vs cement/grout/rust cleaner, no 
+BW1601 mode...
+    → Match: efbf954441c1... (85%)
+      Close but different - grout cleaner vs cement/grout/rust cleaner, no 
+BW1601 mode...
+    → Match: 5457fc8e5230... (95%)
+      Different product - oven cleaner vs tile cleaner...
+    → Match: 5457fc8e5230... (95%)
+      Different product - oven cleaner vs tile cleaner...
+    → Match: 9836269cef23... (90%)
+      Different product - natural stone limestone remover vs ceramic tile 
+cleaner...
+    → Match: 9836269cef23... (90%)
+      Different product - natural stone limestone remover vs ceramic tile 
+cleaner...
+    → Match: 33e46e13bffd... (90%)
+      Different product - concentrated bathroom limestone remover vs tile 
+cleaner...
+    → Match: 33e46e13bffd... (90%)
+      Different product - concentrated bathroom limestone remover vs tile 
+cleaner...
+    → Match: 0831fe9116d6... (95%)
+      Different product - bathroom mold spray vs tile cement/rust cleaner...
+    → Match: 9f4a9622fdd0... (95%)
+      Different product - ceramic cooktop cleaner vs tile cleaner...
+    → Match: 9f4a9622fdd0... (95%)
+      Different product - ceramic cooktop cleaner vs tile cleaner...
+
+  Product: 2ddb0c77cf85...
+    → Match: c370a645439e... (70%)
+      Possibly similar but lacks specific soap scum/shower cream/shine 
+features, no mo...
+    → Match: c370a645439e... (70%)
+      Possibly similar but lacks specific soap scum/shower cream/shine 
+features, no mo...
+    → Match: 5457fc8e5230... (95%)
+      Different product - oven cleaner vs bathroom fixture cleaner...
+    → Match: 5457fc8e5230... (95%)
+      Different product - oven cleaner vs bathroom fixture cleaner...
+    → Match: 224bd317d9ea... (95%)
+      Different product - appliance descaler vs bathroom fixture cleaner...
+    → Match: 224bd317d9ea... (95%)
+      Different product - appliance descaler vs bathroom fixture cleaner...
+    → Match: 0831fe9116d6... (90%)
+      Different product - mold remover spray vs soap scum cleaner...
+    → Match: 490411647cc8... (95%)
+      Different product - marble cleaner vs bathroom fixture cleaner...
+    → Match: 490411647cc8... (95%)
+      Different product - marble cleaner vs bathroom fixture cleaner...
+    → Match: 0831fe9116d6... (90%)
+      Different product - mold remover spray vs soap scum cleaner...
+    → Match: 2b7bbd849113... (90%)
+      Different product - limestone spray vs soap scum cleaner...
+    → Match: 2b7bbd849113... (90%)
+      Different product - limestone spray vs soap scum cleaner...
+    → Match: 6b1ea707b7f3... (95%)
+      Different product - natural stone countertop cleaner vs bathroom fixture
+cleaner...
+    → Match: 6b1ea707b7f3... (95%)
+      Different product - natural stone countertop cleaner vs bathroom fixture
+cleaner...
+    → Match: f625526e062b... (95%)
+      Different product - glass cleaner vs bathroom fixture cleaner...
+
+  Product: a3f9a8938ca1...
+    → Match: 5457fc8e5230... (95%)
+      Different product - oven cleaner vs toilet bowl cleaner...
+    → Match: 5457fc8e5230... (95%)
+      Different product - oven cleaner vs toilet bowl cleaner...
+    → Match: 224bd317d9ea... (95%)
+      Different product - appliance descaler vs toilet bowl cleaner...
+    → Match: 224bd317d9ea... (95%)
+      Different product - appliance descaler vs toilet bowl cleaner...
+    → Match: c370a645439e... (85%)
+      Different product - general bathroom fixture cleaner vs specific toilet 
+bowl cle...
+    → Match: c370a645439e... (85%)
+      Different product - general bathroom fixture cleaner vs specific toilet 
+bowl cle...
+    → Match: 0831fe9116d6... (90%)
+      Different product - mold remover spray vs toilet bowl cleaner...
+    → Match: 0831fe9116d6... (90%)
+      Different product - mold remover spray vs toilet bowl cleaner...
+    → Match: 490411647cc8... (95%)
+      Different product - marble cleaner vs toilet bowl cleaner...
+    → Match: 490411647cc8... (95%)
+      Different product - marble cleaner vs toilet bowl cleaner...
+    → Match: 6b1ea707b7f3... (95%)
+      Different product - natural stone countertop cleaner vs toilet bowl 
+cleaner...
+    → Match: 6b1ea707b7f3... (95%)
+      Different product - natural stone countertop cleaner vs toilet bowl 
+cleaner...
+    → Match: 2b7bbd849113... (90%)
+      Different product - bathroom limestone spray vs toilet bowl cleaner...
+
+Wrong Matches (13 products):
+  Found 13 products with wrong matches (URLs don't match ground truth)
+
+  Product: 19ec09f832d4...
+    → Wrong Match: 34427ba9d05c... (75%)
+      Model FLOOR PATCHING MORTAR is English for 'ฟลอร์ แพทซ์' (floor patch). 
+Same bra...
+
+  Product: 185caf0dfad6...
+    → Wrong Match: 93043c3c76bc... (90%)
+      Same brand (โบว์ลิ่ง), same height (11 นิ้ว), same size (เบอร์ 9.5), same
+color ...
+
+  Product: 24f7974cf97b...
+    → Wrong Match: 2dad2caddf92... (75%)
+      Same brand (โบว์ลิ่ง), same size (11.5), same color (black). However, 
+different ...
+
+  Product: 6a617b6fbca4...
+    → Wrong Match: a0b0a80c5563... (90%)
+      Same brand (SOLEX), model 5500SS is very similar to 5500 SSBK (SS likely
+= stain...
+
+  Product: 1a19f0bc371a...
+    → Wrong Match: 01e58084c3fb... (85%)
+      Same brand (ISON), same model (8711 matches NO.8711), same price (159 
+THB), same...
+    → Wrong Match: c17d87b0ef1b... (85%)
+      Same brand (ISON), same model (8711), same price (159 THB), same type 
+(bathroom ...
+
+  Product: a5c3918cb93b...
+    → Wrong Match: 01e58084c3fb... (85%)
+      Same brand (ISON), same model (8711 matches NO.8711 SS-BK), same price 
+(159 THB)...
+
+  Product: 2825d253cf7f...
+    → Wrong Match: 6d0587069312... (90%)
+      Duplicate of candidate 1. Same exact match - SISTA D100 PLUS 4 kg 
+gray....
+
+  Product: 29022a6a5bdd...
+    → Wrong Match: dacd840464e4... (80%)
+      Likely match - same brand (FONKEY), same size (2 inches), both are paint
+brushes...
+    → Wrong Match: dacd840464e4... (80%)
+      Duplicate of candidate 1 - same brand (FONKEY), same size (2 inches), 
+same price...
+
+  Product: fbf3f4679cef...
+    → Wrong Match: 06b236445f3a... (85%)
+      Same brand (U-HENG), same diameter (M16), same length (40cm = 400mm ≈ 
+300mm). No...
+
+  Product: d438f51dcbb8...
+    → Wrong Match: 379566032d5b... (85%)
+      Same brand (BESBOND), same model line (HB HYBRID), same size (300ml). 
+Model 'HB ...
+
+Results file: apps/output/.auto_validated.json
+
+
+
+→ Generating evaluation report...
+
+📊 EVALUATION REPORT:
+======================================================================
+  E2E MATCHER EVALUATION - WITH INCOMPLETE GROUND TRUTH HANDLING
+======================================================================
+
+Product: 198ae7bee322...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 022ec6b42d35... (95%)
+
+Product: d9fbf25feaf6...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 4b69f6b4762d... (92%)
+
+Product: c7722b8d63fe...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d5955b61eb3a... (93%)
+
+Product: 1e341b13c293...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c8be805c5d73... (90%)
+
+Product: 6770827f5769...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 3509843c4cdc... (88%)
+
+Product: 5b0b3f833a31...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1154fcb5b62f... (95%)
+
+Product: c1086d26f274...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 80c8daae7735... (85%)
+
+Product: 68d0237f8835...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 1dbb513a5a12...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5f5b3a28e546... (70%)
+
+Product: 3b4aef0b764c...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 6db52dbcd549...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 72f301a5a6d3... (95%)
+
+Product: 519f85084ccd...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 7009ba438212... (85%)
+
+Product: df81935b0122...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1ba2d1b6c420... (98%)
+
+Product: 11d4bc429dfc...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: e05a97d16db0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0bd20294840c... (95%)
+
+Product: 91f3b1732d5f...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0ace31e98969... (95%)
+
+Product: 4577eaad9d0b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 113f61b2a20d... (95%)
+
+Product: 15fbb6242b32...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 367fa99ff188...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 02725c1336fe... (90%)
+
+Product: 55bfeb7fc79c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8aff9aa026c9... (92%)
+
+Product: f6280f4e1473...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → aa34afda5b9c... (95%)
+
+Product: 663df0ffa334...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 23c0f4d2a35d... (90%)
+
+Product: 7c87c5689326...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 7b0b878c2135... (85%)
+
+Product: 64ec2d62ccc0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9e74d643a9da... (92%)
+
+Product: bff2031894db...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d3fbd118aa95... (95%)
+
+Product: ecaed9fb30b4...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 019e53652f25...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8de1e6febbe0... (95%)
+
+Product: 6fc02fbedbcc...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f1c6ba207ecf... (90%)
+
+Product: c58aa56379a9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5744b93acba8... (95%)
+
+Product: ba616deb2bb3...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0dcbae612714... (85%)
+
+Product: 066b772aeef2...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 803166d09f2a... (85%)
+
+Product: 4e93cbb8837a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 28e5ea225f98... (90%)
+
+Product: 95891ffb1ec0...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 19ec09f832d4...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e3ff1be31c75... (95%)
+
+Product: 3e1ce8513456...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 7d25a8abdcbb...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 0b280b06afa4...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → caea4f6df97f... (95%)
+
+Product: 220bc0866817...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 49b16ac1e2b0... (90%)
+
+Product: 03b4b09b02a0...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 01771681f97c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e0a505aeb4ae... (95%)
+
+Product: 451b3df5ba8a...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 38d5b398737e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5afb6ecfb764... (95%)
+
+Product: 3a48ef29b632...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 143aab719ef8... (90%)
+
+Product: af52947f470b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0cb09458eb3d... (85%)
+
+Product: 389eef57accc...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 6946f7c52556...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f1384b73c17f... (98%)
+
+Product: a3e3b0276126...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 93aaf479518e... (95%)
+
+Product: 0b0b00f95410...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 6802efd2d898... (92%)
+
+Product: 824277b18848...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → abd29284a089... (97%)
+
+Product: 367e752c63c5...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c02464767daf... (96%)
+
+Product: d0a0f2a81167...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d23fbb76de94... (95%)
+
+Product: 8d48cb239274...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c6fc47868266... (92%)
+
+Product: 886efd11ec0f...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8b15513039d0... (90%)
+
+Product: 52014aace72d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0a6b6dfcf231... (98%)
+
+Product: d18427aaaa40...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f65fdd3ad74c... (95%)
+
+Product: 1585f636b54e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d3cad13eccde... (85%)
+
+Product: bf1d9e8d5e9b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 36f9c939a97c... (95%)
+
+Product: 3d768d1fedaf...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 382a3967f988... (95%)
+
+Product: 9807ff0ba7a7...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 2471df7081d7...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 1e498bc282dc...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 6f7430e09468...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a1ab814b9921... (90%)
+
+Product: ed38d06344cf...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 2d80a97cdddf... (85%)
+
+Product: 73baacd5ce19...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 82f3450b8817... (95%)
+
+Product: 9641d7d38706...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5d3bf09bfa9f... (75%)
+
+Product: 8ba2b1ddb4f4...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9915106a30db... (95%)
+
+Product: 578a1ddef2bf...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f9bb5dc403b0... (90%)
+
+Product: 7d5cd95b7969...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → ef9dd297d81e... (75%)
+
+Product: ca32d0d8a4f2...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e5c9b90a3431... (92%)
+
+Product: 0e71c10362cf...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9317555cab35... (88%)
+
+Product: d5a8d4968799...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 44b0cb33104a...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 3bb107b9ff08...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 9b2d6651a940...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c2ca5e46e03f... (75%)
+
+Product: 90a905e49b41...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5d5d6fe49810... (85%)
+
+Product: 2fca15b8d013...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 38e7e5e6278d... (95%)
+
+Product: 2ead4a17be97...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 843f276f0f6a... (85%)
+
+Product: 06341c836045...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f354f6bc0b18... (90%)
+
+Product: d9af17192b6e...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 914e0bb30a20...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 1326cccca6a5...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9e8bb1081c58... (85%)
+
+Product: 30eefa4d3576...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: e1d8d935dc65...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 38e7e5e6278d... (75%)
+
+Product: 5946a06344ab...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 9b5a66b050fd...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 452d868c43af... (90%)
+
+Product: 72a218d014fc...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: ec612ab3067b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5ba48f4f8a17... (98%)
+
+Product: 644eda78981d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a9ca6f5e561b... (85%)
+
+Product: 087eb1093fa0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 660507d0ae04... (90%)
+
+Product: 7a996745cd13...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 7e73c9d4e2f6... (95%)
+
+Product: 7b61e86ea58d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 853be1efb615... (95%)
+
+Product: 6eb3b31ae94a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a773db43eeb7... (85%)
+
+Product: 8c144a6a0cf8...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → fb53ce93e403... (80%)
+
+Product: 480152fced32...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c3b2e14e59c2... (90%)
+
+Product: c1110d6b9f5a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → fa4f8352f3db... (90%)
+
+Product: 0d1d15eb216a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 78fb3bd42999... (95%)
+
+Product: c8f74442e588...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0b5fea0b3df8... (90%)
+
+Product: a45eddd43456...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 832569c8c54b... (90%)
+
+Product: f2e5fb9e3041...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → b75809b8fe00... (95%)
+
+Product: 279f31e76b76...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 283eaa05127a... (95%)
+
+Product: 4e593236b8cc...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → ddd5e6a10d0f... (95%)
+
+Product: bc728f0df6ef...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 44826d1cb17d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 6005781570cb... (95%)
+
+Product: 5e67fb4b40f9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 4dc9b30bebc7... (98%)
+
+Product: 21842aedb43d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1eee5d2f21e3... (98%)
+
+Product: 959d0c4e8e55...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → da78435ef30a... (85%)
+
+Product: ca25cf6983fe...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → b7d5958e91db... (90%)
+
+Product: 22d21f12d674...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5f4560d10423... (88%)
+
+Product: 8fee48888b7c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 41458b907ffe... (85%)
+
+Product: 8bdcc06b7b8e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1ff1c087d92a... (85%)
+
+Product: 35e9452fcdf9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1a12fbebaf0f... (85%)
+
+Product: 6686dd41fabe...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a4190eb156a6... (98%)
+
+Product: 526dbd7d9e28...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 55780af3ca8b... (92%)
+
+Product: 396ad4c98cf3...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 2a9f8228bce3... (88%)
+
+Product: d188322ad4ff...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8a57c2bc9ecc... (95%)
+
+Product: 51896c54ff67...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: a7745a7e70cf...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 8b2ec52cb6ae...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 5162c6578fb2...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5e27f7d68488... (90%)
+
+Product: 6f6c4e7eea15...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: fcced7008cdc...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: bbacea8c5d90...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 365f5d98f80b... (95%)
+
+Product: 6e534fede8e7...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → bf219f51fb57... (85%)
+
+Product: 1d839070389c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f3a095eec08f... (85%)
+
+Product: 93e3ad574cb9...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: eaf235dca953...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 549c00e1ea7f...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 80f6ffa38dba... (75%)
+
+Product: a7b665ef9d77...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 12e8f067427f... (75%)
+
+Product: bbabff5dbf4d...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 7f5748d34c91...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9a2998195859... (80%)
+
+Product: 4fb4cbf59f65...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 166b972a5a47... (95%)
+
+Product: ecbb40d9651b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 61944506b54e... (98%)
+
+Product: 1b1ff149192d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1cae563d7420... (92%)
+
+Product: c6d43f5ca1b0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 6fc4309b245d... (98%)
+
+Product: 6fa959ac6a01...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 030e292994c3... (99%)
+
+Product: 879244761f7a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 29d9ab62b01b... (95%)
+
+Product: d356c42dd170...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 92e5867d46f0... (75%)
+
+Product: 317632352e89...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8ed9be4e70d9... (98%)
+
+Product: 42aaf3bca998...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 38e4b5fc44e7...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 111f2b6ba7f1... (92%)
+
+Product: d29567685534...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 046527ecd528... (85%)
+
+Product: b5d2bd80039a...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: e5608afddad9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 4a24fa1c7084... (90%)
+
+Product: b44851dd126c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 7178d50aa015... (95%)
+
+Product: 5e9d641241d9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 340071be9ce5... (98%)
+
+Product: 0e1901adc7fc...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → fad6bf41d06d... (85%)
+
+Product: 4264e33983be...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: d0601fc0602e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 576a389360d2... (80%)
+
+Product: 24e586809d5d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → fb732fa0959a... (95%)
+
+Product: 611b02760e25...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 57f81d53e9c8... (90%)
+
+Product: 5c38280b4c3c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → bf608ca2dc60... (98%)
+
+Product: 7c5526f29f06...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → bcf34c44066d... (97%)
+
+Product: 223287fdd436...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → ecd63ed00205... (99%)
+
+Product: 28a5c4362be2...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 33fbec55f76d... (92%)
+
+Product: 162fb2a81b40...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: b4daa9133c81...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → b526effb25a3... (95%)
+
+Product: d1986623f44b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 4b873ceacc6a... (95%)
+
+Product: 034c62787d41...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 00a96c10601f... (92%)
+
+Product: e8d34cf746e0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9faa5e8317f0... (95%)
+
+Product: 94a026f31afe...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → ef7e87d8a0a7... (98%)
+
+Product: 6892889e6fdf...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 652a46fa9dec... (85%)
+
+Product: 8755c9bb794d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 6954e7ef9ba3... (90%)
+
+Product: bcd49d784817...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 23d9f75d7b10... (85%)
+
+Product: 40e8f40b4fbe...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 304839f62cbd...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 779aee39d8e9...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 39af990fef28...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 63a13610cf58...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a9a827173907... (95%)
+
+Product: bdcaee40b846...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 60a05e62cb1a... (100%)
+
+Product: 51f8ffa3b5e7...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 206766eaac39... (90%)
+
+Product: b959c72c8993...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: cced54684570...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 3f1124fa66a3...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9d19642c32a7... (90%)
+
+Product: 1db231247ee9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 443a9c27d286... (85%)
+
+Product: 806930a82afc...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 8796264b9e4f...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 3b22cd9a6e64...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c38dd0f87fdc... (95%)
+
+Product: c833fca71c0a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 067f050af4a1... (95%)
+
+Product: 902068078911...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 4f2668224e2a... (95%)
+
+Product: febeccd5c64d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 23279d33dff3... (90%)
+
+Product: 603d6cc2c44f...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 0a80d159729e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0abfa8fdcb97... (90%)
+
+Product: ad055e7d1b75...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 34427ba9d05c... (95%)
+
+Product: e70506994914...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 34d196b0c1fb... (92%)
+
+Product: 4579e60fe0cb...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f37df3e1b934... (95%)
+
+Product: 64eaedd72bdf...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: c2055810ea4a...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: ef90612277ff...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 456ec58c0df9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a9bc7697d83d... (90%)
+
+Product: 928de269a9c6...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 1c61967741d9...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 2f42b633f5ab...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 695644d3579e...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 46b80fa051e7...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 21d255f3bc02...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d634886232f1... (90%)
+
+Product: 1ae754453724...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: bbdec1953a89...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d2f38fdf306f... (98%)
+
+Product: 713fcfdc5a3e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 662731f995b4... (95%)
+
+Product: 7f35223a78c8...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e2fb0865fa06... (95%)
+
+Product: 6070adcc1cd1...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 155411537ba4... (97%)
+
+Product: 1272ba0f6b27...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: a8d7099a2257...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 8b028f1540b7...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → cda0e2399c4a... (90%)
+
+Product: 2f89cdc86ffc...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 596a246664e2...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5a475595adae... (95%)
+
+Product: d66912d48358...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: b3fbdf1f2655...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 6b8cbc057414...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9b497c9081c0... (85%)
+
+Product: 59b24cc56c3d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5a475595adae... (75%)
+
+Product: 177abdbda872...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 15eca4fae1bc... (80%)
+
+Product: 85314224d964...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8db2aaed79f8... (95%)
+
+Product: cd3272e5e620...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0d62e8b7d92f... (90%)
+
+Product: 16737083f776...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 03aa305f7d56...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → de181ef9075f... (92%)
+
+Product: 43e41e03f7c2...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: e5e302987014...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 072584561807... (95%)
+
+Product: 630cab0ef3f1...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 38a1afc3ce59... (90%)
+
+Product: 7d5f6c5206c6...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → b552ebd3385e... (85%)
+
+Product: 81f5aad36fea...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 2bc308cc41a0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e0803b613e67... (85%)
+
+Product: 4950a1baf8d7...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 4266bf516e8e...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: c09080383648...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 9036e0f4bfaf...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 9c0011638a54...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 24470e5564b3...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 87fe3c087871... (95%)
+
+Product: 185caf0dfad6...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 93043c3c76bc... (90%)
+
+Product: 003ab20e2fe6...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → ab7d2ba38994... (95%)
+
+Product: 14bd58da97c3...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 82b081c7a053...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: a62e617d8def...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f7aa37b040ef... (85%)
+
+Product: 0b88761490af...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 71a5e2979fcb... (85%)
+
+Product: a49ce83abda9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0e13d66021b0... (90%)
+
+Product: 8c79763aa3bf...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 2a7a6657c0d3... (95%)
+
+Product: 24f7974cf97b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 2dad2caddf92... (75%)
+
+Product: a9d3a2e863e9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → daf61dcc7cbc... (95%)
+
+Product: 42a87e613916...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5902cba211de... (98%)
+
+Product: 6b94fcc76734...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 3e6cac8e27dc... (92%)
+
+Product: 85c19c02a5c0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 12607c10822d... (98%)
+
+Product: c7c2915461e7...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 704b422cc413... (98%)
+
+Product: dc7d174a5a64...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 58814050989d... (98%)
+
+Product: 9d77a6bf546a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 2c7efbd44f65... (98%)
+
+Product: 127366a4a920...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 812597ea3107... (99%)
+
+Product: d5d277b67090...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c0244a865c6e... (99%)
+
+Product: fd298193bbae...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d64315118a91... (98%)
+
+Product: 6a617b6fbca4...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a0b0a80c5563... (90%)
+
+Product: 9d7d269d45f3...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → fa1ae1a6b9ce... (75%)
+
+Product: 16d1c92eb57a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → edb6f1eb88ec... (80%)
+
+Product: 6869cd4d1a9e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 789ec5a72ece... (90%)
+
+Product: 846ca37ae8d0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → edb6f1eb88ec... (95%)
+
+Product: 1a19f0bc371a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 01e58084c3fb... (85%)
+
+Product: a5c3918cb93b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 01e58084c3fb... (85%)
+
+Product: 8277bd244572...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 557ddbce3ee3... (90%)
+
+Product: 8d362fa4fe8f...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 12208afcd1ec...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 3b23c2b2c5ef... (95%)
+
+Product: 321fdcef93f2...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0be034e483d3... (95%)
+
+Product: 984c5e91aaa5...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 43099ce0a80e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e91d0dc13d06... (98%)
+
+Product: ee2fa89354bb...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f2771eb682ec... (97%)
+
+Product: a4f8e2760f69...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 6a4f9bace313... (98%)
+
+Product: 3d20c1cd9357...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1ec40d7d0ed1... (95%)
+
+Product: e1b21ac0b8cd...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: c0afdf5e854b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → ad402008ee63... (90%)
+
+Product: 8bd7355bcf5b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 232f02e26da4... (100%)
+
+Product: 7da00c775707...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8e96dae5109b... (95%)
+
+Product: 5846694b5485...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f1054a1dab63... (98%)
+
+Product: 9289744639d6...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9620ecc1da8c... (95%)
+
+Product: 227f465dd427...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 364ef7afc6ff... (90%)
+
+Product: 9128e0c19572...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 288bbff0479f... (95%)
+
+Product: 2c497431baf8...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → db8324bf7ad7... (98%)
+
+Product: 102e55436223...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9109dc31d2cb... (95%)
+
+Product: 1e728cdf8190...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d0302a280b35... (95%)
+
+Product: b3eb403fcc20...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → cb44ebfd0d20... (90%)
+
+Product: f1164b1c0ba7...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c89bdd81e48d... (95%)
+
+Product: d4f02e0a4f94...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → bd7aba688fa2... (98%)
+
+Product: 4d9b512520fa...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 73d6736c8d7d... (95%)
+
+Product: af5fc6493250...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8885746112e7... (85%)
+
+Product: 99e7fd88b8e0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8d9ee3ebd7c7... (98%)
+
+Product: 0f86e905ae17...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8e96dae5109b... (80%)
+
+Product: 304e6bc742cf...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → b0d4dfbf2dba... (97%)
+
+Product: 2926d63ab736...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 3a4b982d922b... (98%)
+
+Product: bab40be00f3d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 7f33c1af6a6b... (95%)
+
+Product: 27988887442a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0fe6dc0c9150... (99%)
+
+Product: 2014d421d439...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 84166ce46fdb... (90%)
+
+Product: 36ce1f22ea95...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1a5f3b2b5df5... (92%)
+
+Product: a0d66736d465...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 7bcb06027aa9... (95%)
+
+Product: 23cdad762f07...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: c1707a0d77ae...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 129c2022ddb0... (92%)
+
+Product: c4e86ed751e9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 6faf83d1bb31... (90%)
+
+Product: ac38277d373d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 3f48a7a10421... (98%)
+
+Product: 202cb71352c8...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → aa2a8957c364... (95%)
+
+Product: aa2d974ad86e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1af90c4cf563... (98%)
+
+Product: 7f5bc8bee530...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 56a07ad3be1f... (95%)
+
+Product: 27cf9f782141...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e5eebe969d9b... (92%)
+
+Product: 71b791bebfb8...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a39c2f522120... (90%)
+
+Product: f6000be34a49...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → b18ae8f7b890... (95%)
+
+Product: 851f9b064003...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a740d687776d... (98%)
+
+Product: 495845c3e29b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5ff0e52b7d30... (90%)
+
+Product: 0692f3ac6eff...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 227e7610c833... (85%)
+
+Product: 674debe322a3...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 431bdf134013... (98%)
+
+Product: de85c4617fb0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 91fa575ebec2... (92%)
+
+Product: 27f8174e5836...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → ca71665bdbf2... (95%)
+
+Product: 098df39f2d91...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 3a88199962e8... (90%)
+
+Product: 2224eae2f41c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 33d53a072f53... (93%)
+
+Product: 981b91a387ce...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 07bd46f88ce1... (88%)
+
+Product: 1fd992986dd1...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 4f368d0366a8... (95%)
+
+Product: cd6a23b2c114...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 682700861320... (95%)
+
+Product: 8f60b532e711...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 24e367a7e8e2... (95%)
+
+Product: 339c1b98946e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a76d4205a2d3... (90%)
+
+Product: b0871ab36029...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d91d0fca02ab... (95%)
+
+Product: 06dad9568ab9...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 53043a032ba0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 35a6c1ef80db... (85%)
+
+Product: e1433a987379...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 4439278d3f14... (90%)
+
+Product: 0d3800819887...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → b4f91733f3d0... (90%)
+
+Product: e32bf7d8cec6...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a53648ef81c4... (95%)
+
+Product: 6beadd32c2be...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 167bf9280a15... (95%)
+
+Product: add0fba507b1...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 87d44961f018... (98%)
+
+Product: df9538287c65...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a1693aad1f5c... (92%)
+
+Product: 0e418a40a83c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → b2ec28ab6237... (96%)
+
+Product: c9f4c8be42b3...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 6235ae073161...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5da14862ac91... (85%)
+
+Product: b6952f2599f2...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 3896da2e3bdc... (80%)
+
+Product: 2825d253cf7f...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 72e03a73891d... (90%)
+
+Product: b20876980e50...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 012ef60bc26f... (95%)
+
+Product: 9ed3167eedaa...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5b66ba0a34cb... (90%)
+
+Product: 380cd8f8ab73...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5d7c07ca678c... (85%)
+
+Product: 70af9d542b16...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → eb4a97eacab4... (90%)
+
+Product: f33021289bda...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c1064822d81d... (85%)
+
+Product: 6655d0db291c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → df2ad2bc9b72... (95%)
+
+Product: 96625ff1086b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a46d3bed5bfc... (90%)
+
+Product: 01a6444ee6ed...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 2804065fee34... (95%)
+
+Product: 79bd2f22ff01...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 056dd8f4b5cb... (95%)
+
+Product: 07437b14fac9...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 19c46b41714c...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: a9c5d8b81501...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f999cc680eb1... (85%)
+
+Product: f6b6acdba367...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0c848c7de302... (95%)
+
+Product: 06a5de19f3da...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 2f7a188a2014... (85%)
+
+Product: cadee32905df...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: b339993c932a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f61596e1def9... (95%)
+
+Product: 684b40446e44...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 13798125f6b3...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 937a077a39ee...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 59b0bdb513ca...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: f4bc30b36184...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 27a4c70fdcbf... (85%)
+
+Product: 330083182ecb...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a223dd8bca75... (90%)
+
+Product: 2cfb621aa209...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 06fbfb0d00ad...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 438a617f8b2d... (95%)
+
+Product: 14041b9a3693...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 54b06ce77bd7...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → ed8ee539e568... (75%)
+
+Product: 86bfcba75a1e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 95cac1b00f2a... (85%)
+
+Product: e0eaa4b2b716...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e66ac3a0a6f7... (95%)
+
+Product: 2fca585b90f6...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5fad5ace2659... (90%)
+
+Product: 44b274949ffb...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 4ceb6bc2ffa5... (99%)
+
+Product: 16a2493eb4d5...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → ad0eca0277b4... (95%)
+
+Product: 869dca5d1c68...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → ad5884e1e074... (98%)
+
+Product: dcb5b7ea5310...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 61bad205405b... (95%)
+
+Product: b4a0efb2bfac...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e28e9d1a3bae... (75%)
+
+Product: c06e7fbf907c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 38907b320989... (98%)
+
+Product: 953bb6267497...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c0ec8e09fb95... (85%)
+
+Product: 4ca33c44161f...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → df60a437a7ce... (92%)
+
+Product: 8f4bf51ffc7e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 2e0bfbdb38c7... (95%)
+
+Product: f95531beb368...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 710a0224198b... (75%)
+
+Product: 6ef7d7098979...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d0b9fd39c598... (85%)
+
+Product: 92dcc5d77592...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9784185eb25a... (95%)
+
+Product: 178522fa92dc...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 68a999dc4fda... (90%)
+
+Product: a99bb92557da...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → ccaec8b094b3... (95%)
+
+Product: 48f71ea6386f...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 01eb01d24486...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: b17076f3da16...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a15159c5b8f8... (85%)
+
+Product: 28666fb9492a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e21f1b728451... (95%)
+
+Product: f865ce8b1d42...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8ffd6b86e50d... (85%)
+
+Product: 85d3ddbe9d03...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 792f6f32e255... (90%)
+
+Product: 610c50428984...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c8717cac3af1... (98%)
+
+Product: 1136a508d253...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 854bf78bfcdf... (98%)
+
+Product: f03bfc957b41...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: ccb5adb26ef4...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 53fff99da9b7... (95%)
+
+Product: 18aa0fa38466...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 3e2ab4da1ad8... (100%)
+
+Product: 96804344bcc9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c59e8ddbb4db... (90%)
+
+Product: 42bd2f636097...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8303bbdb442c... (95%)
+
+Product: 43e002a6df8e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 15103514e0be... (85%)
+
+Product: 0ac6cfd82246...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 978acf429d0b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e76c96ad0da3... (90%)
+
+Product: 78fab0b1868c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → edb02f6fd633... (98%)
+
+Product: 517e33eab56d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1a1d17cb02f2... (98%)
+
+Product: e1c5ffbc1491...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d3e0cbec634c... (92%)
+
+Product: c7ccb6012a9c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9a5c22363118... (95%)
+
+Product: 5514af46a76b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 56c375c15b95... (85%)
+
+Product: ce365ec50d97...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f45ee3445f7c... (98%)
+
+Product: 812d7d77310f...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 6886650d3339... (92%)
+
+Product: a564cc77e0f1...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e499d0bff59b... (95%)
+
+Product: 897b10a24a16...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d4c1b902de62... (85%)
+
+Product: 378da0126adb...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 29187edc3d0e... (98%)
+
+Product: 5831b64b714a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c3e8a88c0603... (90%)
+
+Product: 0cfb93ee4858...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 05656216d950... (98%)
+
+Product: d6edb5c459d0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 62b448a1de47... (98%)
+
+Product: 205965ac2bd6...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 15446ad1e2b3...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a3bd83973e1d... (75%)
+
+Product: c27b3db293d7...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → fc601074a1f5... (95%)
+
+Product: 417ba616f836...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 034afbb23a4c... (95%)
+
+Product: a6b93dc1dc47...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9a5ad9fda532... (98%)
+
+Product: 452da8f03f49...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 3bee1e733746...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 028596a1906d... (95%)
+
+Product: 4e88b417b4b5...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 52a72bac42e0... (98%)
+
+Product: 4fbcf76205be...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 94d542df12c7... (97%)
+
+Product: 89da5dd6ea94...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: e35d5f629561...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f7117955d589... (95%)
+
+Product: dc3a8de395b4...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 43353ff99905... (95%)
+
+Product: 19d6104b8ed3...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → bb4fe8072bd7... (92%)
+
+Product: a178de018297...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 421b7b71ad67... (98%)
+
+Product: 4c05f0d7798e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e11943d5a6de... (98%)
+
+Product: df682747cb22...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 148921fb5146... (92%)
+
+Product: 03bb5d52cb9a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → deda657c6b9b... (98%)
+
+Product: 8bb7122ae830...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 7f340b3f138e... (90%)
+
+Product: dd2301dc479e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 569774bfb841... (98%)
+
+Product: 14d9f40c327f...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 32bd1e394d42... (95%)
+
+Product: 73b0ab03af30...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 0de71603fab2...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 4ccdbeb19b91... (90%)
+
+Product: 88dd02e1acb1...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 2b30101b751a... (99%)
+
+Product: ae51d7069415...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 1c92cd186264...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → b324aca00ef4... (99%)
+
+Product: 4f3ca9e88cf5...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → db4b697f63f0... (95%)
+
+Product: 4a8b19377eea...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 77d3a0df9094... (90%)
+
+Product: 01926c5eb44e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 33eb11a994d6... (98%)
+
+Product: b05dbf3796de...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 01bbbff6d1c1... (98%)
+
+Product: 068a8ced04cf...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 6c6b7e5c6924... (85%)
+
+Product: cf00a4019146...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1570a64bf302... (95%)
+
+Product: 650d49928703...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 330058a573e7... (95%)
+
+Product: 7a9d3c8f1002...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 976464b5dc30...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 943080630d32... (95%)
+
+Product: 002c45ecdd51...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9ff0e0291667... (95%)
+
+Product: 083459f4e9ac...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 0b4b877fb438...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → aa9d66f1ec88... (95%)
+
+Product: 094d0af44139...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 55e0f35c4def... (90%)
+
+Product: 2ee88ba191ac...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 114b644937c3... (95%)
+
+Product: 51f5d5edccbb...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 082ef6da8d91... (90%)
+
+Product: 4d16ff123767...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e700f773eaa1... (95%)
+
+Product: e3aae6d6bd57...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0626fb419808... (92%)
+
+Product: 707aefb40cf0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c674fe130b1f... (85%)
+
+Product: 29022a6a5bdd...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → dacd840464e4... (80%)
+
+Product: 749c0c4d08c3...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → bd78aa81df22... (98%)
+
+Product: 7e56bde786bb...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → eee0f7294d22... (95%)
+
+Product: b097669ac82c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → ae17f8e69b97... (85%)
+
+Product: 0474fd68cec3...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 99e86e7562ca... (90%)
+
+Product: 1c4cac326653...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 49cdaeb6fc8c... (88%)
+
+Product: 83e6db99c9a4...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → b3f7beea2342... (98%)
+
+Product: 95c3d8106a6b...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 86ee442e52d8...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 516a60c150c6... (98%)
+
+Product: b3c4d47448c1...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 2bb1f04ba397...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d04804195a00... (85%)
+
+Product: ed06d5ccbda1...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 09f8290bd78a... (90%)
+
+Product: b04879b22799...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c1c46294839e... (85%)
+
+Product: c8a797c623f2...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → fb9ec9cef629... (95%)
+
+Product: 356bbcb032ec...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 0407ee74334d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → edfbf13c6d95... (90%)
+
+Product: fbf3f4679cef...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 06b236445f3a... (85%)
+
+Product: 6fee8ffed40a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 06b236445f3a... (95%)
+
+Product: 89320550d418...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 4f13d368ab69...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 5d5bdbef2089...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 283e11c0b8e2... (95%)
+
+Product: c48e9ce028f0...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: b5c083bcd7c1...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 3d9ef2ad671a... (85%)
+
+Product: 829d9eff03da...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → dc08b84cc2bc... (90%)
+
+Product: 61c5f97d6bed...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c94d98ed8c01... (85%)
+
+Product: c491ae1a0b1d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c90150d6c40d... (90%)
+
+Product: 67b8ad2eb642...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → b9b2de947fca... (85%)
+
+Product: 2d58ad96ce2b...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 8596c2e186eb...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 3bd5356a7998... (95%)
+
+Product: 9cedf7294028...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 379566032d5b... (90%)
+
+Product: 47f51fcc05cc...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → edbb109ab609... (95%)
+
+Product: f26adf94d462...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 978542b59747... (95%)
+
+Product: 328be4e58b73...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → da686aecec4d... (95%)
+
+Product: 460615cc6759...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 01e7c0ab48bf... (92%)
+
+Product: 02a617041a96...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c17f8d8d11df... (95%)
+
+Product: 7bb4203c9945...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: d438f51dcbb8...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 379566032d5b... (85%)
+
+Product: dbec2df70e7d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0ac6fa0069f7... (85%)
+
+Product: bc1802befbcd...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 35b3fe85d60e... (90%)
+
+Product: 3c1d19925b24...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0ba809bcf94e... (75%)
+
+Product: 65138c3b5667...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → ff002139ca7e... (95%)
+
+Product: b10d0548043b...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: f2b2f484816b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 71c770fb5cc7... (95%)
+
+Product: ddcc6ce89c94...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 2c4d71b2b98a... (98%)
+
+Product: 33bf670a629e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1c3e4f9b7e5e... (92%)
+
+Product: e44cfe8b4e95...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d6fc84e18970... (98%)
+
+Product: e6ec1aecb947...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a8d0ecb2e623... (85%)
+
+Product: 89ed067b1e8f...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 1971ee5828ff...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 4c56cb0664d9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 521e75a2d2a5... (95%)
+
+Product: 69bbd9d3cf08...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: a0252b3d02cc...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 460ea3147bcf... (75%)
+
+Product: 3a665fd8e5fc...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 6859abd35bba... (85%)
+
+Product: 0a4a595942e5...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 3e68417ecfef...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 4c771e35267c... (95%)
+
+Product: d9776ff50a60...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9ad6f0f101f3... (90%)
+
+Product: 91ff524f8e4f...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 9a43ccbcaf08...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → deb0f98763c5... (90%)
+
+Product: c61cdd0ab6c5...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c64890a88ed3... (98%)
+
+Product: 8e76fc9aeac9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e5ca0494c714... (85%)
+
+Product: d3dc7c2e866a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8f8e66806c39... (95%)
+
+Product: f5a80e124544...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → af987f15f67f... (90%)
+
+Product: 7fad45780835...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 359af21232f1... (75%)
+
+Product: 14e99a8edc35...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 8bc71d040823...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 3ce4541f5080... (65%)
+
+Product: 6e073145bef3...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: af37dfd122ae...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 32b1d6db451b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 62d0a9d69bb5... (85%)
+
+Product: 7eb4a155b221...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → b47e14fa02ce... (75%)
+
+Product: ed94db929005...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 85edd2ba3f5f... (85%)
+
+Product: 3ee68822fc1f...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: ed7bebf4238a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → bef82b267b98... (80%)
+
+Product: 0f9761309623...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 573679946ac6... (95%)
+
+Product: 78ae07c3b8c8...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: c502d6d16489...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 028d3392a008... (92%)
+
+Product: bde8cf8850dd...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: e8a1d7a6ef84...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c86dc6d81eb1... (88%)
+
+Product: acee36ab30ce...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8bc346223549... (95%)
+
+Product: 0ca5960dfbc1...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 23daaf4d3efb...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: bbcc13dd255e...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 08a5a1180c0a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8141faa35a15... (90%)
+
+Product: 90ad67090b6d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a034412fa62f... (85%)
+
+Product: 687bf09c740d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9e93166760c4... (90%)
+
+Product: a2946d1a5e7a...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 90c3b604ab00...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 6823986511ee... (95%)
+
+Product: 38374c2cd249...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: c47bcd2078c6...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1f3177bace0e... (85%)
+
+Product: c4b0ab021b11...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 95a5559e9dc9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → be7d5663047f... (90%)
+
+Product: 61d3b2a824ec...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5ecf997ebbbc... (92%)
+
+Product: df8c4b99c0cc...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f2cdb35449e4... (88%)
+
+Product: fe0c320bd2b8...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 713c0e89c9b3...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → b1ca3cfe0c98... (75%)
+
+Product: 5516258e038f...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → bb417c35f881... (80%)
+
+Product: 643b051814e8...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 71145dcda27d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f1660f7057fb... (70%)
+
+Product: 17862ab82646...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5cc1002c604c... (85%)
+
+Product: 2bfa65133ccf...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 206dc3cd8adc... (80%)
+
+Product: c907e0851e7c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 6fd2ab2718fe... (90%)
+
+Product: 7627af4188ed...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 7984731c8697...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9b4d084a4484... (88%)
+
+Product: 20b8c59f1f5b...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: ca3376ab8efc...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 78a8403b0e3a...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: b25db1fd787e...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1ce212ffb49b... (85%)
+
+Product: dac49d50371b...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 454f44f2f611...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 0c0e6fb81004...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: ec3ef3a64434...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 50506390d6dd...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: d8d3600c08e9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 36df1a31efcb... (75%)
+
+Product: da611387f778...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → aa7fd793b66c... (95%)
+
+Product: ea0615849d04...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 97e33ffe326c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → bb86e8cbfb39... (90%)
+
+Product: 4c972d9a101a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a28cbd482f28... (95%)
+
+Product: 27d6a279b2c4...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0dfe6bff9e88... (85%)
+
+Product: 95ad285b8dce...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 546ac7f686d8...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: edb4919d521f...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 4bc092aa37e3...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → b90d48f7c7b3... (95%)
+
+Product: 646cc8c8ca40...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 5d4c4aaa6bed...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 6076000fe1a4... (95%)
+
+Product: 3a81a972d2ce...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → eaad9b40f78b... (85%)
+
+Product: 0b8b999e48b8...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: a86398aabf63...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → bebc6e6aa46d... (80%)
+
+Product: 91659a10ba40...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f6ca5cb05942... (75%)
+
+Product: 49cf45b6570d...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 094ab2daa938... (85%)
+
+Product: b63d49aba022...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 33e46e13bffd... (90%)
+
+Product: 271b377537c6...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 490411647cc8... (88%)
+
+Product: d0113a9448a1...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f147f271c898... (92%)
+
+Product: f5e1251b2e9a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 2f97ab4d4706... (95%)
+
+Product: e0fe9c87d2b6...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 241258ce3d4b...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 2ddb0c77cf85...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: a3f9a8938ca1...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+======================================================================
+  METRICS SUMMARY
+======================================================================
+
+📊 VERIFIED METRICS (products with ground truth):
+  Total with ground truth: 574
+  ✅ Correct matches: 433
+  ✅ Correct no-matches: 0
+  ❌ Missed matches: 141
+  ❌ Wrong matches: 0
+
+  Recall: 75.4%
+  Precision: 100.0%
+
+🎯 ADJUSTED METRICS (including high-confidence probable matches):
+  Likely correct matches: 433
+  Adjusted Precision: 100.0%
+
+======================================================================
+  CONCLUSION
+======================================================================
+📊 Achieved 75.4% recall on verified ground truth.
+✅ High adjusted precision (100.0%) indicates accurate matching.
+
+
+Manual Steps (if needed):
+  1. Convert results: python3 adws/convert_e2e_results.py
+  2. View detailed metrics: uv run adws/adw_show_progress.py
+  3. Resume workflow: uv run adws/adw_e2e_auto_matcher.py --resume
+
+✓ Complete E2E workflow finished!
+  Phases: Fuzzy Matching → Auto-Validation → Batching → LLM Validation → 
+Analysis → Automated Reporting
+
+🎯 Optimization Features:
+  • Size-aware matching (handles 40mm vs 50mm variants)
+  • Model family matching (ISON 877 series detection)
+  • Token-based name matching (handles word reordering)
+  • Lowered threshold: 40% → 30% (better recall)
+  • Increased candidates: 20 → 30 (more variants)
+  • Automated result conversion and reporting

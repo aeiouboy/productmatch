@@ -1,0 +1,4 @@
+Usage: adw_e2e_auto_matcher.py [OPTIONS]
+Try 'adw_e2e_auto_matcher.py --help' for help.
+
+Error: Got unexpected extra arguments (DoHome Boonthavorn GlobalHouse MegaHome)

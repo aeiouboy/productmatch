@@ -8,7 +8,7 @@ import logging
 import time
 from typing import List, Dict, Optional, Any
 from supabase import create_client, Client
-from database_config import DatabaseConfig
+from .database_config import DatabaseConfig
 
 # Set up logging
 logging.basicConfig(
@@ -323,6 +323,34 @@ class SupabaseClient:
         except Exception as e:
             logger.error(f"Database connection test failed: {e}")
             return False
+
+    def get_statistics(self) -> Dict[str, Any]:
+        """
+        Get database statistics
+
+        Returns:
+            Dictionary with product statistics
+        """
+        try:
+            # Try to use RPC function first (fastest)
+            try:
+                result = self.client.rpc('get_product_statistics').execute()
+                if result.data and len(result.data) > 0:
+                    return result.data[0]
+            except:
+                pass  # Fall back to direct query
+
+            # Direct query fallback
+            result = self.client.table('products').select('*', count='exact').execute()
+
+            return {
+                'total_products': result.count if hasattr(result, 'count') else len(result.data),
+                'products_with_embeddings': 0,  # Would need separate query
+                'products_with_image_embeddings': 0,  # Would need separate query
+            }
+        except Exception as e:
+            logger.error(f"Error getting statistics: {e}")
+            return {'total_products': 0}
 
 
 # Example usage and testing

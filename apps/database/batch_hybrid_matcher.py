@@ -63,9 +63,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 # Set project root for file paths
 project_root = Path(__file__).parent.parent.parent
 
-from hybrid_matcher import HybridMatcher
+from .hybrid_matcher import HybridMatcher
 from matching_config import MINIMUM_CONFIDENCE_THRESHOLD
-from database_config import DatabaseConfig
+from .database_config import DatabaseConfig
 from matching_state import StateManager, MatchingState
 from database.incremental_tracker import (
     detect_changed_products,

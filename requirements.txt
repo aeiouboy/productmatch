@@ -6,6 +6,7 @@ rapidfuzz>=3.0.0
 # LLM / Gemini integration (new)
 requests>=2.31.0
 python-dotenv>=1.0.0
+scikit-learn>=1.3.0  # For TF-IDF vectorization in ensemble similarity
 
 # Supabase and pgvector integration
 supabase>=2.0.0

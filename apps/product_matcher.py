@@ -47,6 +47,14 @@ except ImportError:
 # Import configuration
 import matching_config as config
 from matching_state import StateManager, MatchingState
+from text_normalizer import (
+    normalize_product_name,
+    extract_brand_model_specs,
+    extract_model_number_patterns,
+    extract_dimensions,
+    normalize_brand_name,
+    extract_tokens,
+)
 
 
 def _process_single_product_worker(args: Tuple) -> Optional[Tuple[Optional[Dict], str]]:
@@ -70,6 +78,7 @@ def _process_single_product_worker(args: Tuple) -> Optional[Tuple[Optional[Dict]
     # Import here to avoid pickling issues
     import matching_config as config
     from rapidfuzz import fuzz
+    from text_normalizer import normalize_product_name, extract_model_number_patterns, extract_dimensions, normalize_brand_name
 
     # Create a minimal matcher-like object with just the methods we need
     class MinimalMatcher:
@@ -81,6 +90,13 @@ def _process_single_product_worker(args: Tuple) -> Optional[Tuple[Optional[Dict]
             if text is None:
                 return ""
             text = str(text)
+
+            # Use advanced normalization if enabled
+            if config.NORMALIZATION_CONFIG.get('use_advanced_normalization', False):
+                mode = config.NORMALIZATION_CONFIG.get('normalization_mode', 'fuzzy')
+                return normalize_product_name(text, mode=mode)
+
+            # Fallback to basic normalization
             if config.NORMALIZATION['trim_whitespace']:
                 text = text.strip()
             if config.NORMALIZATION['case_sensitive'] is False:
@@ -347,6 +363,8 @@ class ProductMatcher:
         """
         Normalize text for comparison with enhanced Thai language support.
 
+        Uses advanced normalization via text_normalizer.py if enabled in config.
+
         Args:
             text: Text to normalize (can be None, str, or other types)
 
@@ -358,6 +376,12 @@ class ProductMatcher:
 
         text = str(text)
 
+        # Use advanced normalization if enabled
+        if config.NORMALIZATION_CONFIG.get('use_advanced_normalization', False):
+            mode = config.NORMALIZATION_CONFIG.get('normalization_mode', 'fuzzy')
+            return normalize_product_name(text, mode=mode)
+
+        # Fallback to basic normalization
         if config.NORMALIZATION['trim_whitespace']:
             text = text.strip()
 
@@ -639,6 +663,44 @@ class ProductMatcher:
                             overall_score *= 0.85
                             self._log(f"Dimension penalty applied: {dim1} vs {dim2} (diff: {diff_percent*100:.1f}%)", "DEBUG")
                             break
+
+        # ENHANCEMENT: Apply bonus scoring for exact matches when advanced normalization is enabled
+        if config.NORMALIZATION_CONFIG.get('use_advanced_normalization', False):
+            # Extract model numbers from product names
+            if config.NORMALIZATION_CONFIG.get('use_model_extraction', False):
+                models1 = extract_model_number_patterns(product1.get('name', ''))
+                models2 = extract_model_number_patterns(product2.get('name', ''))
+                # Check for exact model match
+                if models1 and models2:
+                    for m1 in models1:
+                        if m1 in models2:
+                            bonus = config.NORMALIZATION_CONFIG.get('model_match_bonus', 15)
+                            overall_score = min(100.0, overall_score + bonus)
+                            self._log(f"Model match bonus applied: {m1} (+{bonus})", "DEBUG")
+                            break
+
+            # Check for exact dimension matches
+            if config.NORMALIZATION_CONFIG.get('use_dimension_matching', False):
+                dims1 = extract_dimensions(product1.get('name', ''))
+                dims2 = extract_dimensions(product2.get('name', ''))
+                if dims1 and dims2:
+                    # Check if any dimension matches exactly
+                    for val1, unit1 in dims1:
+                        for val2, unit2 in dims2:
+                            if abs(val1 - val2) < 0.01 and unit1.lower() == unit2.lower():
+                                bonus = config.NORMALIZATION_CONFIG.get('dimension_match_bonus', 10)
+                                overall_score = min(100.0, overall_score + bonus)
+                                self._log(f"Dimension match bonus applied: {val1}{unit1} (+{bonus})", "DEBUG")
+                                break
+
+            # Check for normalized brand match
+            if config.NORMALIZATION_CONFIG.get('use_brand_normalization', False):
+                brand1_norm = normalize_brand_name(product1.get('brand', ''))
+                brand2_norm = normalize_brand_name(product2.get('brand', ''))
+                if brand1_norm and brand2_norm and brand1_norm == brand2_norm:
+                    bonus = config.NORMALIZATION_CONFIG.get('brand_match_bonus', 5)
+                    overall_score = min(100.0, overall_score + bonus)
+                    self._log(f"Brand match bonus applied: {brand1_norm} (+{bonus})", "DEBUG")
 
         return overall_score, field_scores
 

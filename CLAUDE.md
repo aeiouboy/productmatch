@@ -165,6 +165,72 @@ pytest tests/unit/test_matcher.py -v
 pytest tests/ -x
 ```
 
+### E2E Auto Matcher (NEW - Hybrid Matching)
+
+```bash
+# Basic run with text-only matching (baseline)
+./adws/adw_e2e_auto_matcher.py --max-products 50
+
+# Enable attribute-based matching (20% weight)
+./adws/adw_e2e_auto_matcher.py --max-products 50 --use-attributes
+
+# Enable image-based matching with CLIP (20% weight)
+./adws/adw_e2e_auto_matcher.py --max-products 50 --use-images
+
+# Full hybrid matching: text (60%) + attributes (20%) + images (20%)
+./adws/adw_e2e_auto_matcher.py --max-products 50 --use-images --use-attributes
+
+# Smart image matching (only for uncertain 20-80% matches - faster)
+./adws/adw_e2e_auto_matcher.py --max-products 50 --use-images --use-attributes --smart-image-matching
+
+# Custom weights
+./adws/adw_e2e_auto_matcher.py --use-images --image-weight 0.3 --use-attributes --attribute-weight 0.1
+
+# Production run with all optimizations
+./adws/adw_e2e_auto_matcher.py --use-images --use-attributes --smart-image-matching --validation-model haiku --max-candidates 8
+
+# Resume from checkpoint
+./adws/adw_e2e_auto_matcher.py --resume --use-images --use-attributes
+
+# Expected Performance:
+# - Text-only baseline: 65% recall
+# - Text + attributes: 75-80% recall (+10-15pp)
+# - Text + images: 80-85% recall (+15-20pp)
+# - Full hybrid: 90%+ recall (+25pp target)
+
+# Enable auto-validation for cost savings (balanced thresholds: 30-50% auto-accept)
+# Auto-validation thresholds optimized for Thai retail price variance:
+# - Price threshold: 150% (was 70%) to accommodate cross-retailer variance
+# - Brand threshold: 60%/75%/85% tiered rules (was 80% single rule)
+# - Expected: 30-50% auto-acceptance rate for high-quality matches
+./adws/adw_e2e_auto_matcher.py --max-products 50 --enable-auto-validation
+```
+
+**Troubleshooting E2E Matcher:**
+
+If you see "Tier 2 (Vector): Skipped" with 100% fallback to Tier 3 (fuzzy matching):
+
+1. **Check error message** - The script now shows detailed reasons:
+   - "missing Supabase credentials" → Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to `.env`
+   - "vector search module not available" → Check if `apps/database/vector_search.py` exists
+   - "missing dependencies" → Install: `pip install supabase sentence-transformers`
+   - "invalid database configuration" → Verify Supabase credentials in `.env` are correct
+
+2. **Verify environment variables are loaded:**
+   ```bash
+   python3 -c "from dotenv import load_dotenv; load_dotenv(); import os; print('URL:', os.getenv('NEXT_PUBLIC_SUPABASE_URL')[:30] + '...'); print('KEY:', os.getenv('NEXT_PUBLIC_SUPABASE_ANON_KEY')[:30] + '...')"
+   ```
+
+3. **Test vector search independently:**
+   ```bash
+   python3 apps/database/vector_search.py --query "test" --limit 5
+   ```
+
+Expected Tier Distribution (when working correctly):
+- Tier 1 (Exact): 5-10% of products
+- Tier 2 (Vector): 85-90% of products (main matching path)
+- Tier 3 (Fuzzy): 5-10% of products (fallback only)
+
 ### AI Developer Workflows (ADWs)
 
 ```bash
@@ -365,6 +431,51 @@ Custom markers:
 - Configurable retry attempts and delays
 - Timeout protection (default: 5 minutes)
 - Filtered environment variables for security
+
+### Text Normalization: Exact Match vs Fuzzy Match
+
+The codebase uses **two different normalization strategies** depending on the matching context:
+
+**Exact Match Normalization** (`apps/exact_match_normalizer.py`)
+- Used for Tier 1 exact matching in tiered strategy
+- Minimal, field-specific normalization to preserve discriminative features
+- Functions:
+  - `normalize_sku()` - Alphanumeric only, case-insensitive
+  - `normalize_barcode()` - Digits only
+  - `normalize_model_exact()` - Preserve structure, minimal changes
+  - `normalize_brand()` - Case-insensitive, remove trademarks
+  - `create_composite_key()` - Multi-field matching (brand+model)
+- Purpose: High-precision field matching, catch exact product matches
+
+**Fuzzy Match Normalization** (`apps/text_normalizer.py`)
+- Used for Tier 3 fuzzy matching and similarity scoring
+- Aggressive normalization to catch variations
+- Transformations:
+  - Remove promotional text ("BUY1GET1", "(1แถม1)")
+  - Normalize units ("เมตร→ม", "กิโลกรัม→กก")
+  - Remove color descriptors (when not critical)
+  - Standardize model numbers
+  - Unicode normalization for Thai characters
+- Purpose: High-recall fuzzy matching, catch product variants
+
+**Key Principle:** Don't use fuzzy normalization for exact matching! The aggressive transformations destroy the discriminative information needed for precise field-level comparisons.
+
+**Example:**
+```python
+# Fuzzy normalization (for similarity)
+normalize_product_name("กุญแจลูกปืน (1แถม1) ISON รุ่น 877 CP 40MM")
+# → "กุญแจลูกปืน ISON รุ่น 877CP40MM"  (promotional text removed)
+
+# Exact normalization (for field matching)
+normalize_model_exact("877 CP 40MM")
+# → "877 CP 40MM"  (structure preserved)
+```
+
+**Troubleshooting Tier 1 Matching:**
+- If Tier 1 match rate is 0%, check field availability with `apps/analyze_tier_distribution.py`
+- If field coverage is low (< 50%), Tier 1 cannot match effectively
+- Enable composite matching: `tier1_composite_matching: True` in `matching_config.py`
+- Check data quality: Do products have populated SKU/barcode/model fields?
 
 ## Observability
 

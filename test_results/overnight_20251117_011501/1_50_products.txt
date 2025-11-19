@@ -1,0 +1,643 @@
+╭────────────────────────────── Configuration ───────────────────────────────╮
+│ E2E Auto Matcher Workflow                                                  │
+│                                                                            │
+│ Workflow ID: 46652555                                                      │
+│ Validation Model: haiku                                                    │
+│ Max Candidates: 15                                                         │
+│ Mega Batch Size: 5                                                         │
+│ Auto-validation: Enabled                                                   │
+│ Force Revalidate: No                                                       │
+│                                                                            │
+│ Hybrid Matching Enabled                                                    │
+│   • Attribute similarity: 15%                                              │
+│   • Text similarity: 85%                                                   │
+│                                                                            │
+╰────────────────────────────────────────────────────────────────────────────╯
+
+✓ Workflow configuration saved to 
+apps/output/e2e_results/workflow_46652555_config.json
+
+Phase 1: Loading Products
+→ Loaded 3254 products with ground truth for metrics
+→ Selected 50 products: 50 with ground truth, 0 without
+✓ Loaded 50 Thai Watsadu products
+
+Phase 2: Fuzzy Matching
+✓ Loaded 3743 products from HomePro
+
+Total competitor products: 3743
+
+Auto-Optimization: Testing thresholds on 5 products...
+  Threshold 25%: Avg 50.0 candidates/product
+  Threshold 30%: Avg 41.4 candidates/product
+  Threshold 35%: Avg 29.0 candidates/product
+  Threshold 40%: Avg 17.2 candidates/product
+✓ Selected optimal threshold: 30% (avg 0.0 candidates)
+→ Increased max candidates to 50 due to low match rate
+
+Matching 50 products with optimized settings...
+Fuzzy matching ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:51
+✓ Generated fuzzy candidates for 50 products
+→ Avg candidates per product: 14.8
+
+Phase 3: Auto-Validation
+✓ Auto-accepted: 0 matches
+✗ Auto-rejected: 574 matches
+? Needs review: 168 matches
+
+Phase 4: Batch Preparation
+→ 36 products need LLM review
+✓ Created 8 batches (batch size: 5)
+
+Phase 5: LLM Validation via Claude Code
+→ Model: haiku
+→ Batches to validate: 8
+  Batch 1: Using cached result
+  Batch 2: Using cached result
+  Batch 3: Using cached result
+  Batch 4: Using cached result
+  Batch 5: Using cached result
+  Batch 6: Using cached result
+  Batch 7: Using cached result
+  Batch 8: Calling Claude Code (haiku)...
+  Batch 8: ✓ Validated successfully
+  Validating batches ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:11
+
+✓ Validated 8 batches
+
+Phase 6: Results Analysis
+→ Total products processed: 50
+→ Auto-accepted matches: 0
+→ Auto-rejected matches: 574
+→ LLM validated batches: 8
+✓ Validation results saved to apps/output/.auto_validated.json
+
+Phase 7: Checkpoint
+✓ Checkpoint saved to apps/output/.e2e_checkpoint.json
+✓ Results saved to apps/output/e2e_results/workflow_46652555_results.json
+✓ Auto-validation audit saved to apps/output/.auto_validation_audit.json
+
+============================================================
+Workflow Complete
+============================================================
+         Results Summary          
+┏━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Metric                 ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ Products Processed     │    50 │
+│ Total Candidates Found │     0 │
+│ Auto-Accepted          │     0 │
+│ Auto-Rejected          │   574 │
+│ Needs LLM Review       │   168 │
+└────────────────────────┴───────┘
+
+Output Files:
+  • Configuration: apps/output/e2e_results/workflow_46652555_config.json
+  • Fuzzy results: apps/output/e2e_results/workflow_46652555_results.json
+  • Validation results: apps/output/.auto_validated.json
+  • Checkpoint: apps/output/.e2e_checkpoint.json
+  • Auto-validation audit: apps/output/.auto_validation_audit.json
+
+Phase 8: Automated Reporting
+
+→ Converting results to progress format...
+✓ Results converted successfully
+
+→ Generating progress report...
+
+📊 PROGRESS REPORT:
+Loading validation batches to include products with no candidates...
+Loading product URLs from Supabase (batch fetch)...
+Fetching 162 products in batch...
+  • Products being validated: 36
+  • Products with no candidates: 0
+  • Candidate products: 168
+  Fetching batch 1/1 (162 keys)...
+✓ Loaded 157 product URLs
+
+
+═══════════════════════════════════════════════════
+  Claude Validation Progress
+═══════════════════════════════════════════════════
+
+Total Test Size: 36 products
+  • Products with candidates (validated): 36
+  • Products with NO candidates (auto-classified): 0
+    └─ Correct No-Match: 0 | Missed Match: 0 (only from no candidates)
+
+Total Missed Matches Breakdown:
+  • From products WITH candidates: 8 (had candidates but didn't match)
+  • From products with NO candidates: 0 (no candidates found)
+  • Total Missed (in table below): 8
+
+                  Ground Truth Comparison (All 36 Products)                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Result Type                   ┃ Cou… ┃ Meaning                             ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ ✓ Correct Matches             │   28 │ Found match (ground truth has       │
+│                               │      │ HomePro)                            │
+│ ✓ Correct No-Match            │    0 │ No match (ground truth has NO       │
+│                               │      │ HomePro)                            │
+│ ✗ Wrong Matches               │    1 │ Found match (ground truth has NO    │
+│                               │      │ HomePro)                            │
+│ ✗ Missed Matches              │    8 │ No match (ground truth HAS HomePro) │
+└───────────────────────────────┴──────┴─────────────────────────────────────┘
+
+Metrics:
+  Accuracy:  77.8% (correct decisions / total)
+  Precision: 96.6% (correct matches / all matches found)
+  Recall:    77.8% (correct matches / all expected matches)
+  F1-Score:  86.2% (balance of precision & recall)
+
+Recent Matches (last 10 products):
+
+  Product: 019e53652f25...
+    → Match: 8de1e6febbe0... (95%)
+      Exact match: same brand (HYUNDAI), same model (HD-209), same wattage 
+(135W), sam...
+    → Match: 6a4f9bace313... (95%)
+      Different model (HD-209 vs HD707-45S), different specifications (135W vs
+650W), ...
+    → Match: 0be034e483d3... (95%)
+      Different model (HD-209 vs HD-707), different product type (die grinder 
+vs impac...
+    → Match: 2b30101b751a... (95%)
+      Different model (HD-209 vs HD-250), completely different product type 
+(die grind...
+    → Match: 38907b320989... (95%)
+      Different model (HD-209 vs HD-847), different product type (die grinder 
+vs sande...
+    → Match: 52a72bac42e0... (95%)
+      Different model (HD-209 vs HD-165), different product type (die grinder 
+vs angle...
+    → Match: fc601074a1f5... (95%)
+      Different model (HD-209 vs HD160), different product type (die grinder 
+vs angle ...
+    → Match: ea49f5cd3b93... (95%)
+      Different model (HD-209 vs HD-801), different product type (die grinder 
+vs plane...
+    → Match: aa9d66f1ec88... (95%)
+      Different model (HD-209 vs HD-325), different product type (die grinder 
+vs circu...
+    → Match: e91d0dc13d06... (95%)
+      Different model (HD-209 vs HD-503), different product type (die grinder 
+vs elect...
+    → Match: 31ba825a7589... (95%)
+      Different model (HD-209 vs HD-311), different product type (die grinder 
+vs marbl...
+    → Match: 568680de1f00... (95%)
+      Different model (HD-209 vs HD-PT-HD-207R), different product type (die 
+grinder v...
+    → Match: e11943d5a6de... (95%)
+      Different model (HD-209 vs HD 252), different product type (die grinder 
+vs heat ...
+
+  Product: 6fc02fbedbcc...
+    → Match: f1c6ba207ecf... (90%)
+      Same brand (LANKO), same model (731), same size (5 kg), same product 
+type (struc...
+    → Match: 23d9f75d7b10... (95%)
+      Different model (Lanko 731 vs 110), different size (5 kg vs 20 kg), 
+different pr...
+    → Match: e0a505aeb4ae... (95%)
+      Different model (731 vs 226), different product type (structural repair 
+vs water...
+    → Match: fb732fa0959a... (95%)
+      Different model (731 vs 701), different size (5 kg vs 25 kg), different 
+product ...
+    → Match: 00a96c10601f... (95%)
+      Different model (731 vs 110 EXTRA), different size (5 kg vs 20 kg), 
+different co...
+    → Match: e7c795053050... (95%)
+      Different model (731 vs 603), completely different product type (cement 
+vs polyu...
+
+  Product: c58aa56379a9...
+    → Match: 5744b93acba8... (95%)
+      Exact match: same brand (LANKO), same model (731), same size (25 kg), 
+same price...
+    → Match: ef7e87d8a0a7... (90%)
+      Different model (LANKO 731 vs 732), same size but different product 
+specificatio...
+    → Match: caea4f6df97f... (95%)
+      Different model (731 vs 226), different product type (structural repair 
+vs water...
+    → Match: cc641dd110b6... (95%)
+      Different model (731 vs 534), completely different product type (cement 
+vs epoxy...
+    → Match: 29d9ab62b01b... (95%)
+      Different model (731 vs 173), different product type (structural repair 
+vs self-...
+    → Match: 5971a39fe9d5... (95%)
+      Different model (731 vs 751), completely different product type (cement 
+vs bondi...
+
+  Product: ba616deb2bb3...
+    → Match: 0dcbae612714... (85%)
+      Same brand (NEOBOND), same size (300ml), same color (black), same 
+product type (...
+    → Match: 7ad8df456fe2... (85%)
+      Different color (black vs gray). Same brand and size but not the exact 
+same prod...
+    → Match: 9d16f4347551... (85%)
+      Different color (black vs clear). Same brand and size but not the exact 
+same pro...
+    → Match: 227e7610c833... (95%)
+      Different brand (NEOBOND vs BESBOND), different product type. Not a 
+match....
+    → Match: 35a6c1ef80db... (95%)
+      Different brand (NEOBOND vs BESBOND). Not a match....
+    → Match: cc0de7699ede... (95%)
+      Different brand (NEOBOND vs BESBOND), completely different product type.
+Not a m...
+    → Match: 3a88199962e8... (95%)
+      Different brand (NEOBOND vs BESBOND). Not a match....
+    → Match: 379566032d5b... (95%)
+      Different brand (NEOBOND vs BESBOND), different product type. Not a 
+match....
+    → Match: 7f6a3ff307f8... (95%)
+      Different brand (NEOBOND vs BESBOND). Not a match....
+    → Match: 4439278d3f14... (95%)
+      Different brand (NEOBOND vs BESBOND). Not a match....
+
+  Product: 066b772aeef2...
+    → Match: 9317555cab35... (95%)
+      Different product type - measuring tape vs screwdriver set. Model GLOBAL
+TAPE 5M...
+    → Match: 803166d09f2a... (85%)
+      Model 65-200 could be the Thai market SKU for STMT66670. Both are 
+STANLEY 2-piec...
+    → Match: e5c9b90a3431... (95%)
+      Different product - measuring tape (GLOBAL TAPE 8M) vs screwdriver set. 
+Wrong ca...
+    → Match: 57f81d53e9c8... (98%)
+      Completely different product - wrench (ประแจแหวน) vs screwdriver set. 
+Different ...
+    → Match: 6954e7ef9ba3... (98%)
+      Different product - wrench 27mm vs screwdriver set. Wrong category....
+    → Match: 1eee5d2f21e3... (98%)
+      Different product - wrench 26mm vs screwdriver set. Wrong category....
+    → Match: 41458b907ffe... (98%)
+      Different product - wrench 25mm vs screwdriver set. Wrong category....
+    → Match: 1cae563d7420... (98%)
+      Different product - wrench 32mm vs screwdriver set. Wrong category....
+    → Match: 1ff1c087d92a... (98%)
+      Different product - wrench 24mm vs screwdriver set. Price too different 
+(155 vs ...
+    → Match: da78435ef30a... (98%)
+      Different product - wrench 23mm vs screwdriver set. Price too different 
+(45.6% d...
+
+  Product: 4e93cbb8837a...
+    → Match: 28e5ea225f98... (90%)
+      Same brand (TOA), same model (FLOOR SEAL = Floorseal), same size (4kg), 
+same col...
+    → Match: edb89b5021f9... (92%)
+      Different model - ROOFSEAL PU HYBRID vs Floorseal. Different product 
+line (roof ...
+    → Match: edb89b5021f9... (92%)
+      Duplicate of candidate 2 - different model (ROOFSEAL vs Floorseal). 
+Wrong produc...
+    → Match: 046527ecd528... (95%)
+      Different product - model 110 smoothing cement vs Floorseal 
+waterproofing. Diffe...
+
+  Product: 95891ffb1ec0...
+    → Match: 23279d33dff3... (88%)
+      Different product type - floor leveling cement (ปรับระดับพื้น) vs structural
+rep...
+    → Match: a1ab814b9921... (90%)
+      Different product - FLEX SHIELD waterproofing (กันซึม) vs structural 
+repair ceme...
+    → Match: 93aaf479518e... (90%)
+      Different product - FLEX 2K waterproofing system vs structural repair 
+cement. Di...
+    → Match: 0a6b6dfcf231... (92%)
+      Different product - cement plug (ปลั๊ก model 1090) vs structural repair 
+cement. ...
+    → Match: 5b66ba0a34cb... (95%)
+      Completely different product - acrylic filler (อะคริลิกอุดโป๊ว) vs 
+structural re...
+
+  Product: 19ec09f832d4...
+    → Match: 23279d33dff3... (88%)
+      Different product - floor leveling (ปรับระดับพื้น) vs thin concrete repair
+(ปรับ...
+    → Match: 34427ba9d05c... (75%)
+      Model FLOOR PATCHING MORTAR is English for 'ฟลอร์ แพทซ์' (floor patch). 
+Same bra...
+    → Match: 93aaf479518e... (90%)
+      Different product - FLEX 2K waterproofing vs floor repair mortar. 
+Different size...
+    → Match: e3ff1be31c75... (95%)
+      Exact match - FLOOR SMOOTH PATCH is English for 'ฟลอร์ สมูท แพทซ์'. Same
+brand, ...
+    → Match: 0a6b6dfcf231... (92%)
+      Different product - cement plug (ปลั๊ก 1090) vs floor repair mortar. Much
+smalle...
+
+  Product: 3e1ce8513456...
+    → Match: 9d16f4347551... (80%)
+      Same brand and size (NEOBOND 300ml), but different model (no GN0002AF00F
+specifi...
+    → Match: 7ad8df456fe2... (82%)
+      Same brand and size (NEOBOND 300ml), but wrong color (grey vs aluminum) 
+and no m...
+    → Match: 0dcbae612714... (82%)
+      Same brand and size (NEOBOND 300ml), but wrong color (black vs aluminum)
+and no ...
+    → Match: 7f6a3ff307f8... (95%)
+      Different brand - BESBOND vs NEOBOND. Different product type (acrylic 
+sealant vs...
+    → Match: 227e7610c833... (95%)
+      Different brand - BESBOND vs NEOBOND. Acrylic vs silicone, wrong color 
+(cherry v...
+    → Match: 3a88199962e8... (95%)
+      Different brand - BESBOND vs NEOBOND. Acrylic sealant vs silicone, wrong
+color (...
+    → Match: 4439278d3f14... (95%)
+      Different brand - BESBOND vs NEOBOND. Different product (HIGH ELAST 
+acrylic), wr...
+    → Match: 35a6c1ef80db... (95%)
+      Different brand - BESBOND vs NEOBOND. Acrylic sealant vs silicone, wrong
+color (...
+    → Match: cc0de7699ede... (95%)
+      Different brand and product - BESBOND water-based glue vs NEOBOND 
+silicone. Wron...
+    → Match: 379566032d5b... (95%)
+      Different brand - BESBOND vs NEOBOND. Polymer sealant vs silicone, wrong
+color (...
+
+  Product: 7d25a8abdcbb...
+    → Match: 5c7aa511086d... (95%)
+      Different products: Thai Watsadu product is a 'ชุดเชื่อมสนาม' (welding 
+field kit...
+
+Wrong Matches (1 products):
+  Found 1 products with wrong matches (URLs don't match ground truth)
+
+  Product: 19ec09f832d4...
+    → Wrong Match: 34427ba9d05c... (75%)
+      Model FLOOR PATCHING MORTAR is English for 'ฟลอร์ แพทซ์' (floor patch). 
+Same bra...
+
+Results file: apps/output/.auto_validated.json
+
+
+
+→ Generating evaluation report...
+
+📊 EVALUATION REPORT:
+======================================================================
+  E2E MATCHER EVALUATION - WITH INCOMPLETE GROUND TRUTH HANDLING
+======================================================================
+
+Product: 198ae7bee322...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 022ec6b42d35... (95%)
+
+Product: d9fbf25feaf6...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 4b69f6b4762d... (92%)
+
+Product: c7722b8d63fe...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d5955b61eb3a... (93%)
+
+Product: 1e341b13c293...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → c8be805c5d73... (90%)
+
+Product: 6770827f5769...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 3509843c4cdc... (88%)
+
+Product: 5b0b3f833a31...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1154fcb5b62f... (95%)
+
+Product: c1086d26f274...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 80c8daae7735... (85%)
+
+Product: 68d0237f8835...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 1dbb513a5a12...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5f5b3a28e546... (70%)
+
+Product: 3b4aef0b764c...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 6db52dbcd549...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 72f301a5a6d3... (95%)
+
+Product: 519f85084ccd...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 7009ba438212... (85%)
+
+Product: df81935b0122...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 1ba2d1b6c420... (98%)
+
+Product: 11d4bc429dfc...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: e05a97d16db0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0bd20294840c... (95%)
+
+Product: 91f3b1732d5f...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0ace31e98969... (95%)
+
+Product: 4577eaad9d0b...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 113f61b2a20d... (95%)
+
+Product: 15fbb6242b32...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 367fa99ff188...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 02725c1336fe... (90%)
+
+Product: 55bfeb7fc79c...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8aff9aa026c9... (92%)
+
+Product: f6280f4e1473...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → aa34afda5b9c... (95%)
+
+Product: 663df0ffa334...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 23c0f4d2a35d... (90%)
+
+Product: 7c87c5689326...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 7b0b878c2135... (85%)
+
+Product: 64ec2d62ccc0...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 9e74d643a9da... (92%)
+
+Product: bff2031894db...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → d3fbd118aa95... (95%)
+
+Product: ecaed9fb30b4...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 019e53652f25...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 8de1e6febbe0... (95%)
+
+Product: 6fc02fbedbcc...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → f1c6ba207ecf... (90%)
+
+Product: c58aa56379a9...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 5744b93acba8... (95%)
+
+Product: ba616deb2bb3...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 0dcbae612714... (85%)
+
+Product: 066b772aeef2...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 803166d09f2a... (85%)
+
+Product: 4e93cbb8837a...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → 28e5ea225f98... (90%)
+
+Product: 95891ffb1ec0...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 19ec09f832d4...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → e3ff1be31c75... (95%)
+
+Product: 3e1ce8513456...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 7d25a8abdcbb...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+======================================================================
+  METRICS SUMMARY
+======================================================================
+
+📊 VERIFIED METRICS (products with ground truth):
+  Total with ground truth: 36
+  ✅ Correct matches: 28
+  ✅ Correct no-matches: 0
+  ❌ Missed matches: 8
+  ❌ Wrong matches: 0
+
+  Recall: 77.8%
+  Precision: 100.0%
+
+🎯 ADJUSTED METRICS (including high-confidence probable matches):
+  Likely correct matches: 28
+  Adjusted Precision: 100.0%
+
+======================================================================
+  CONCLUSION
+======================================================================
+📊 Achieved 77.8% recall on verified ground truth.
+✅ High adjusted precision (100.0%) indicates accurate matching.
+
+
+Manual Steps (if needed):
+  1. Convert results: python3 adws/convert_e2e_results.py
+  2. View detailed metrics: uv run adws/adw_show_progress.py
+  3. Resume workflow: uv run adws/adw_e2e_auto_matcher.py --resume
+
+✓ Complete E2E workflow finished!
+  Phases: Fuzzy Matching → Auto-Validation → Batching → LLM Validation → 
+Analysis → Automated Reporting
+
+🎯 Optimization Features:
+  • Size-aware matching (handles 40mm vs 50mm variants)
+  • Model family matching (ISON 877 series detection)
+  • Token-based name matching (handles word reordering)
+  • Lowered threshold: 40% → 30% (better recall)
+  • Increased candidates: 20 → 30 (more variants)
+  • Automated result conversion and reporting

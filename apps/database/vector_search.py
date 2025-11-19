@@ -11,9 +11,9 @@ import json
 import logging
 import argparse
 from typing import List, Dict, Any, Optional, Union
-from supabase_client import SupabaseClient
-from embedding_generator import EmbeddingGenerator
-from database_config import DatabaseConfig
+from .supabase_client import SupabaseClient
+from .embedding_generator import EmbeddingGenerator
+from .database_config import DatabaseConfig
 
 # Set up logging
 logging.basicConfig(

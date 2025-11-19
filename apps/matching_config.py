@@ -46,6 +46,35 @@ NORMALIZATION = {
     'trim_whitespace': True,          # Remove leading/trailing whitespace
 }
 
+# Advanced Text Normalization Configuration
+# Enables comprehensive normalization via text_normalizer.py to improve matching accuracy from 60-75% to 90%+ recall
+# This addresses: promotional text (1แถม1, BUY1GET1), unit variations (มม vs mm), model number formatting,
+# descriptive text variations, and color/finish descriptors
+NORMALIZATION_CONFIG = {
+    # Master switches
+    'use_advanced_normalization': True,   # Enable advanced normalization pipeline (set False for baseline)
+    'normalization_mode': 'fuzzy',        # Mode: 'fuzzy' (aggressive), 'extract' (preserve structure), 'minimal' (units only)
+
+    # Feature toggles
+    'normalize_thai_chars': True,         # Normalize Thai character variations (ล๊อค → ล็อก, Unicode NFC)
+    'remove_promotional_text': True,      # Strip promotional keywords (1แถม1, BUY1GET1, โปรโมชั่น, ของแท้, ส่งไว, ฟรี, etc.)
+    'normalize_model_numbers': True,      # Standardize model formatting (877 CP 40MM → 877CP40MM, 877- → 877)
+    'normalize_units': True,              # Normalize Thai/English units (มม → mm, นิ้ว → inch, 5 กก. → 5kg)
+    'remove_colors': 'non_critical',      # Color removal: 'none' (keep all), 'non_critical' (remove finishes like สีโครม), 'all' (remove all)
+    'standardize_formatting': True,       # Normalize whitespace, punctuation, parentheses
+
+    # Matching enhancements
+    'use_token_matching': True,           # Enable token-based matching for word reordering
+    'use_model_extraction': True,         # Extract and compare model numbers separately
+    'use_dimension_matching': True,       # Dimension-aware matching (40mm strongly matches 40 มม)
+    'use_brand_normalization': True,      # Normalize brand names (NIPPON PAINT → NIPPON)
+
+    # Bonus scoring for exact matches (added to overall score)
+    'model_match_bonus': 15,              # Bonus points for exact model number match
+    'dimension_match_bonus': 10,          # Bonus points for exact dimension match
+    'brand_match_bonus': 5,               # Bonus points for normalized brand match
+}
+
 # Dimension matching settings
 # OPTIMIZED: Reduced tolerance to be stricter on dimension matching
 DIMENSION_MATCHING = {
@@ -492,6 +521,41 @@ IMAGE_EMBEDDINGS = {
     'batch_size': 16,                             # Batch size for image processing
 }
 
+# Attribute Matching Configuration
+# Enables structured attribute extraction and normalization for improved matching
+# Extracts: color, size, dimensions, voltage, material, capacity, model number
+ATTRIBUTE_MATCHING_CONFIG = {
+    'enabled': True,                          # Enable attribute-based matching
+    'use_category_weights': True,             # Use category-specific attribute weights
+    'default_weight': 0.2,                    # Default attribute weight in hybrid scoring (20%)
+
+    # Attribute extraction patterns (see attribute_extractor.py for details)
+    # These are imported from attribute_extractor.py, documented here for reference
+    'extracted_attributes': [
+        'voltage',      # Voltage specifications (e.g., 220V, 110-240V)
+        'power',        # Power ratings (e.g., 500W, 1.5HP)
+        'dimensions',   # Physical dimensions (e.g., 10x20x30 cm)
+        'capacity',     # Volume capacity (e.g., 5L, 500ml)
+        'model',        # Model numbers (e.g., ABC-123)
+        'color',        # Color attributes
+        'material',     # Material composition
+        'size',         # Size classifications (S, M, L, etc.)
+    ],
+
+    # Minimum attribute similarity thresholds
+    'min_attribute_score': 50,                # Minimum overall attribute score (0-100)
+    'strict_mode': False,                     # Require exact matches for critical attributes
+
+    # Category-specific attribute importance (imported from attribute_extractor.py)
+    # Defines which attributes matter most for each product category
+    'category_weights': {
+        'electronics': ['voltage', 'power', 'model', 'dimensions'],
+        'construction': ['dimensions', 'material', 'capacity'],
+        'tools': ['dimensions', 'material', 'power', 'voltage'],
+        'furniture': ['dimensions', 'material', 'color', 'size'],
+    },
+}
+
 
 def get_multimodal_config():
     """
@@ -511,6 +575,127 @@ def get_image_embedding_config():
         dict: Image embedding configuration settings
     """
     return IMAGE_EMBEDDINGS.copy()
+
+
+def get_attribute_config():
+    """
+    Get attribute matching configuration.
+
+    Returns:
+        dict: Attribute matching configuration settings
+    """
+    return ATTRIBUTE_MATCHING_CONFIG.copy()
+
+
+# Ensemble Similarity Configuration
+# Enables multi-algorithm similarity scoring for improved precision and recall
+# Combines TF-IDF cosine similarity, Jaccard similarity, and sequence matching
+# Expected impact: Precision 30% → 60%, Recall 80% → 90%, F1 43.6% → 72%
+ENSEMBLE_SIMILARITY = {
+    'enabled': True,                    # Enable ensemble similarity scoring
+    'weights': {
+        'cosine': 0.4,                 # TF-IDF cosine similarity (semantic matching)
+        'jaccard': 0.3,                # Token-based Jaccard similarity (word reordering)
+        'sequence': 0.3,               # Character-level sequence matching (typos/variations)
+    },
+    'use_for_fields': ['product_name', 'description', 'category'],  # Fields to apply ensemble to
+    'fallback_to_fuzzy': True,         # Fall back to rapidfuzz if ensemble fails
+
+    # Model number bonus scoring
+    'model_match_bonus': 10,           # Bonus percentage when model numbers match exactly
+    'apply_model_bonus': True,         # Enable model number bonus feature
+}
+
+
+def get_ensemble_config():
+    """
+    Get ensemble similarity configuration.
+
+    Returns:
+        dict: Ensemble similarity configuration settings
+
+    Examples:
+        >>> config = get_ensemble_config()
+        >>> weights = config['weights']
+        >>> # weights = {'cosine': 0.4, 'jaccard': 0.3, 'sequence': 0.3}
+    """
+    return ENSEMBLE_SIMILARITY.copy()
+
+
+def get_ensemble_weights():
+    """
+    Get ensemble similarity algorithm weights.
+
+    Returns:
+        dict: Weights for cosine, jaccard, and sequence algorithms
+    """
+    return ENSEMBLE_SIMILARITY['weights'].copy()
+
+
+# =============================================================================
+# TIERED MATCHING STRATEGY CONFIGURATION
+# =============================================================================
+# Configuration for tiered matching strategy that prioritizes fast, high-confidence
+# matches before falling back to slower methods.
+#
+# Tier 1 (Exact Match): Check SKU, product code, barcode for exact matches
+# Tier 2 (Vector Search): Use pgvector semantic similarity for fast, accurate matching
+# Tier 3 (Fuzzy Fallback): Traditional fuzzy matching for edge cases
+#
+# Expected performance: <30 seconds for 20 products (vs 3+ minutes with fuzzy-first)
+# Expected tier distribution: Tier 1 (30%), Tier 2 (60%), Tier 3 (10%)
+# =============================================================================
+
+TIERED_MATCHING_CONFIG = {
+    # Enable tiered matching strategy (default: True)
+    'enabled': True,
+
+    # Enable/disable individual tiers
+    'tier1_enabled': True,  # Exact match tier
+    'tier2_enabled': True,  # Vector search tier
+    'tier3_enabled': True,  # Fuzzy fallback tier
+
+    # Early exit: stop processing once a tier finds matches (default: True)
+    'early_exit': True,
+
+    # Tier 1: Exact Match Configuration
+    # Fields to check for exact matches after field-specific normalization
+    # Note: Uses exact_match_normalizer.py (field-specific) instead of
+    #       text_normalizer.py (fuzzy matching) for better precision
+    'tier1_exact_fields': ['sku', 'product_code', 'barcode', 'model'],
+
+    # Enable composite matching (brand + model combination)
+    # This helps catch products with same brand+model but different SKUs
+    'tier1_composite_matching': True,
+
+    # Include dimensions in composite matching (brand + model + dimension)
+    # More precise but may miss valid matches with minor size differences
+    'tier1_include_dimensions': False,
+
+    # Tier 2: Vector Search Configuration
+    'tier2_vector_limit': 10,        # Max vector search results
+    'tier2_vector_threshold': 0.80,  # Min similarity for vector matches (0-1 scale)
+
+    # Tier 3: Fuzzy Fallback Configuration
+    # Reuses MINIMUM_CONFIDENCE_THRESHOLD for fuzzy matches (0-100 scale)
+    'tier3_fuzzy_threshold': 30,  # Min similarity for fuzzy matches (0-100 scale)
+}
+
+
+def get_tiered_config():
+    """
+    Get tiered matching strategy configuration.
+
+    Returns:
+        dict: Tiered matching configuration with tier settings and thresholds
+
+    Example:
+        >>> config = get_tiered_config()
+        >>> if config['enabled'] and config['tier2_enabled']:
+        ...     # Use vector search tier
+        ...     threshold = config['tier2_vector_threshold']
+    """
+    return TIERED_MATCHING_CONFIG.copy()
 
 
 def validate_config():
@@ -547,6 +732,37 @@ def validate_config():
             for key, value in config['fuzzy_matching'].items():
                 if key.startswith('min_') and key.endswith('_similarity'):
                     assert 0 <= value <= 100, f"{retailer} {key} must be 0-100"
+
+    # Validate ensemble similarity weights sum to 1.0
+    if ENSEMBLE_SIMILARITY['enabled']:
+        ensemble_weights = ENSEMBLE_SIMILARITY['weights']
+        weight_sum = sum(ensemble_weights.values())
+        assert abs(weight_sum - 1.0) < 0.01, \
+            f"Ensemble weights must sum to 1.0 (got {weight_sum}). " \
+            f"Weights: {ensemble_weights}"
+        assert 0 <= ENSEMBLE_SIMILARITY['model_match_bonus'] <= 20, \
+            "Model match bonus must be 0-20%"
+
+    # Validate tiered matching configuration
+    if TIERED_MATCHING_CONFIG['enabled']:
+        # Validate vector threshold (0-1 scale)
+        tier2_threshold = TIERED_MATCHING_CONFIG['tier2_vector_threshold']
+        assert 0 <= tier2_threshold <= 1.0, \
+            f"tier2_vector_threshold must be 0-1 (got {tier2_threshold})"
+
+        # Validate fuzzy threshold (0-100 scale)
+        tier3_threshold = TIERED_MATCHING_CONFIG['tier3_fuzzy_threshold']
+        assert 0 <= tier3_threshold <= 100, \
+            f"tier3_fuzzy_threshold must be 0-100 (got {tier3_threshold})"
+
+        # Validate vector limit is positive
+        tier2_limit = TIERED_MATCHING_CONFIG['tier2_vector_limit']
+        assert tier2_limit > 0, \
+            f"tier2_vector_limit must be positive (got {tier2_limit})"
+
+        # Validate exact match fields are not empty
+        tier1_fields = TIERED_MATCHING_CONFIG['tier1_exact_fields']
+        assert len(tier1_fields) > 0, "tier1_exact_fields cannot be empty"
 
     print("Configuration validation passed ✓")
     print(f"Retailer-specific configs validated for: {', '.join(RETAILER_SPECIFIC_CONFIG.keys())}")

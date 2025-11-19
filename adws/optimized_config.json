@@ -1,0 +1,49 @@
+{
+  "description": "Optimized configuration for 90% recall target",
+  "date": "2024-11-13",
+  "changes": [
+    {
+      "parameter": "fuzzy_threshold",
+      "old_value": 30,
+      "new_value": 25,
+      "reason": "Lower threshold captures more candidates, improving recall"
+    },
+    {
+      "parameter": "max_candidates",
+      "old_value": 8,
+      "new_value": 15,
+      "reason": "More candidates increases chance of finding correct match"
+    },
+    {
+      "parameter": "category_similarity_threshold",
+      "old_value": 60,
+      "new_value": 50,
+      "reason": "More lenient category matching reduces auto-rejection of valid matches"
+    },
+    {
+      "parameter": "use_attributes",
+      "old_value": false,
+      "new_value": true,
+      "reason": "Structured attribute matching helps distinguish size/model variants"
+    },
+    {
+      "parameter": "attribute_weight",
+      "old_value": 0.2,
+      "new_value": 0.15,
+      "reason": "Moderate weight for attribute contribution to overall score"
+    }
+  ],
+  "recommended_command": "uv run adws/adw_e2e_auto_matcher.py --max-products 100 --retailers HomePro --validation-model haiku",
+  "expected_impact": {
+    "recall": "Target 75-85% (up from 64.6%)",
+    "precision": "May decrease slightly from 100% due to more lenient matching",
+    "f1_score": "Target 80-85%"
+  },
+  "notes": [
+    "Attributes are now enabled by default",
+    "Fuzzy threshold lowered to 25% by default",
+    "Max candidates increased to 15 by default",
+    "Category similarity more lenient (50% threshold)",
+    "Image matching still optional (use --use-images to enable)"
+  ]
+}

@@ -10,7 +10,7 @@ import logging
 import argparse
 from pathlib import Path
 import psycopg2
-from database_config import DatabaseConfig
+from .database_config import DatabaseConfig
 
 # Set up logging
 logging.basicConfig(

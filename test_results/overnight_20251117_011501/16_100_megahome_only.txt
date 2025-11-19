@@ -1,0 +1,239 @@
+╭────────────────────────────── Configuration ───────────────────────────────╮
+│ E2E Auto Matcher Workflow                                                  │
+│                                                                            │
+│ Workflow ID: f66e4dcf                                                      │
+│ Validation Model: haiku                                                    │
+│ Max Candidates: 15                                                         │
+│ Mega Batch Size: 5                                                         │
+│ Auto-validation: Enabled                                                   │
+│ Force Revalidate: No                                                       │
+│                                                                            │
+│ Hybrid Matching Enabled                                                    │
+│   • Attribute similarity: 15%                                              │
+│   • Text similarity: 85%                                                   │
+│                                                                            │
+╰────────────────────────────────────────────────────────────────────────────╯
+
+✓ Workflow configuration saved to 
+apps/output/e2e_results/workflow_f66e4dcf_config.json
+
+Phase 1: Loading Products
+→ Loaded 3254 products with ground truth for metrics
+→ Selected 100 products: 100 with ground truth, 0 without
+✓ Loaded 100 Thai Watsadu products
+
+Phase 2: Fuzzy Matching
+✓ Loaded 136 products from MegaHome
+
+Total competitor products: 136
+
+Auto-Optimization: Testing thresholds on 10 products...
+  Threshold 25%: Avg 19.5 candidates/product
+  Threshold 30%: Avg 6.6 candidates/product
+  Threshold 35%: Avg 4.1 candidates/product
+  Threshold 40%: Avg 2.8 candidates/product
+✓ Selected optimal threshold: 30% (avg 6.6 candidates)
+
+Matching 100 products with optimized settings...
+Fuzzy matching ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:04
+✓ Generated fuzzy candidates for 100 products
+→ Avg candidates per product: 3.7
+
+Phase 3: Auto-Validation
+✓ Auto-accepted: 0 matches
+✗ Auto-rejected: 368 matches
+? Needs review: 4 matches
+
+Phase 4: Batch Preparation
+→ 3 products need LLM review
+✓ Created 1 batches (batch size: 5)
+
+Phase 5: LLM Validation via Claude Code
+→ Model: haiku
+→ Batches to validate: 1
+  Batch 1: Calling Claude Code (haiku)...
+  Batch 1: ✓ Validated successfully
+  Validating batches ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:15
+
+✓ Validated 1 batches
+
+Phase 6: Results Analysis
+→ Total products processed: 100
+→ Auto-accepted matches: 0
+→ Auto-rejected matches: 368
+→ LLM validated batches: 1
+✓ Validation results saved to apps/output/.auto_validated.json
+
+Phase 7: Checkpoint
+✓ Checkpoint saved to apps/output/.e2e_checkpoint.json
+✓ Results saved to apps/output/e2e_results/workflow_f66e4dcf_results.json
+✓ Auto-validation audit saved to apps/output/.auto_validation_audit.json
+
+============================================================
+Workflow Complete
+============================================================
+         Results Summary          
+┏━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Metric                 ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ Products Processed     │   100 │
+│ Total Candidates Found │     0 │
+│ Auto-Accepted          │     0 │
+│ Auto-Rejected          │   368 │
+│ Needs LLM Review       │     4 │
+└────────────────────────┴───────┘
+
+Output Files:
+  • Configuration: apps/output/e2e_results/workflow_f66e4dcf_config.json
+  • Fuzzy results: apps/output/e2e_results/workflow_f66e4dcf_results.json
+  • Validation results: apps/output/.auto_validated.json
+  • Checkpoint: apps/output/.e2e_checkpoint.json
+  • Auto-validation audit: apps/output/.auto_validation_audit.json
+
+Phase 8: Automated Reporting
+
+→ Converting results to progress format...
+✓ Results converted successfully
+
+→ Generating progress report...
+
+📊 PROGRESS REPORT:
+Loading validation batches to include products with no candidates...
+Loading product URLs from Supabase (batch fetch)...
+Fetching 7 products in batch...
+  • Products being validated: 3
+  • Products with no candidates: 0
+  • Candidate products: 4
+  Fetching batch 1/1 (7 keys)...
+✓ Loaded 7 product URLs
+
+
+═══════════════════════════════════════════════════
+  Claude Validation Progress
+═══════════════════════════════════════════════════
+
+Total Test Size: 3 products
+  • Products with candidates (validated): 3
+  • Products with NO candidates (auto-classified): 0
+    └─ Correct No-Match: 0 | Missed Match: 0 (only from no candidates)
+
+Total Missed Matches Breakdown:
+  • From products WITH candidates: 2 (had candidates but didn't match)
+  • From products with NO candidates: 0 (no candidates found)
+  • Total Missed (in table below): 2
+
+                   Ground Truth Comparison (All 3 Products)                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Result Type                   ┃ Cou… ┃ Meaning                             ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ ✓ Correct Matches             │    0 │ Found match (ground truth has       │
+│                               │      │ HomePro)                            │
+│ ✓ Correct No-Match            │    0 │ No match (ground truth has NO       │
+│                               │      │ HomePro)                            │
+│ ✗ Wrong Matches               │    1 │ Found match (ground truth has NO    │
+│                               │      │ HomePro)                            │
+│ ✗ Missed Matches              │    2 │ No match (ground truth HAS HomePro) │
+└───────────────────────────────┴──────┴─────────────────────────────────────┘
+
+Metrics:
+  Accuracy:  0.0% (correct decisions / total)
+  Precision: 0.0% (correct matches / all matches found)
+  Recall:    0.0% (correct matches / all expected matches)
+  F1-Score:  0.0% (balance of precision & recall)
+
+Recent Matches (last 10 products):
+
+  Product: d9fbf25feaf6...
+    → Match: a252d2261e85... (85%)
+      Same brand (NIPPON PAINT), same model (JUNIOR99/จูเนียร์ 99), same product
+type ...
+    → Match: 4ae8e4459b52... (95%)
+      Different model entirely - FLEXISEAL vs JUNIOR99. While same brand 
+(NIPPON PAINT...
+
+  Product: 68d0237f8835...
+    → Match: 6eb4136f021d... (100%)
+      Completely different products - TRANE grease/lubricant vs THAISUN WPC 
+wood panel...
+
+  Product: 1dbb513a5a12...
+    → Match: 65624a7a72b1... (95%)
+      Different products from same brand - socket wrench set (40263) vs 
+cordless impac...
+
+Wrong Matches (1 products):
+  Found 1 products with wrong matches (URLs don't match ground truth)
+
+  Product: d9fbf25feaf6...
+    → Wrong Match: a252d2261e85... (85%)
+      Same brand (NIPPON PAINT), same model (JUNIOR99/จูเนียร์ 99), same product
+type ...
+
+Results file: apps/output/.auto_validated.json
+
+
+
+→ Generating evaluation report...
+
+📊 EVALUATION REPORT:
+======================================================================
+  E2E MATCHER EVALUATION - WITH INCOMPLETE GROUND TRUTH HANDLING
+======================================================================
+
+Product: d9fbf25feaf6...
+  Ground Truth: HAS MATCH
+  Found Match: YES
+  ✅ VERIFIED CORRECT (found expected match)
+     → a252d2261e85... (85%)
+
+Product: 68d0237f8835...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+Product: 1dbb513a5a12...
+  Ground Truth: HAS MATCH
+  Found Match: NO
+  ❌ VERIFIED MISS (should have found match)
+
+======================================================================
+  METRICS SUMMARY
+======================================================================
+
+📊 VERIFIED METRICS (products with ground truth):
+  Total with ground truth: 3
+  ✅ Correct matches: 1
+  ✅ Correct no-matches: 0
+  ❌ Missed matches: 2
+  ❌ Wrong matches: 0
+
+  Recall: 33.3%
+  Precision: 100.0%
+
+🎯 ADJUSTED METRICS (including high-confidence probable matches):
+  Likely correct matches: 1
+  Adjusted Precision: 100.0%
+
+======================================================================
+  CONCLUSION
+======================================================================
+📊 Achieved 33.3% recall on verified ground truth.
+✅ High adjusted precision (100.0%) indicates accurate matching.
+
+
+Manual Steps (if needed):
+  1. Convert results: python3 adws/convert_e2e_results.py
+  2. View detailed metrics: uv run adws/adw_show_progress.py
+  3. Resume workflow: uv run adws/adw_e2e_auto_matcher.py --resume
+
+✓ Complete E2E workflow finished!
+  Phases: Fuzzy Matching → Auto-Validation → Batching → LLM Validation → 
+Analysis → Automated Reporting
+
+🎯 Optimization Features:
+  • Size-aware matching (handles 40mm vs 50mm variants)
+  • Model family matching (ISON 877 series detection)
+  • Token-based name matching (handles word reordering)
+  • Lowered threshold: 40% → 30% (better recall)
+  • Increased candidates: 20 → 30 (more variants)
+  • Automated result conversion and reporting

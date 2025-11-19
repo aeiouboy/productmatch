@@ -11,7 +11,7 @@ import os
 import sys
 from typing import List, Dict, Any, Optional
 from sentence_transformers import SentenceTransformer
-from database_config import DatabaseConfig
+from .database_config import DatabaseConfig
 
 # Add parent directory to path to import image_matcher
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
