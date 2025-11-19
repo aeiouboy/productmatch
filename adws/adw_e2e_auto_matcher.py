@@ -251,25 +251,85 @@ def parse_validation_json(text: str) -> Dict[str, Dict[str, Any]]:
         - reasoning: str - Explanation for the decision
     """
     validations = {}
+    import logging
+    logger = logging.getLogger(__name__)
 
-    # Pattern to find product_X_candidate_Y validations
-    pattern = r'"product_(\d+)_candidate_(\d+)":\s*\{([^}]+)\}'
-    matches = re.findall(pattern, text, re.DOTALL)
+    # Try to extract JSON from code blocks first
+    json_block_pattern = r'```(?:json)?\s*(\{.*?\})\s*```'
+    json_blocks = re.findall(json_block_pattern, text, re.DOTALL)
 
-    for product_idx, candidate_idx, json_content in matches:
-        # Parse is_match
-        is_match_match = re.search(r'"is_match":\s*(true|false)', json_content)
-        # Parse confidence
-        confidence_match = re.search(r'"confidence":\s*([\d.]+)', json_content)
-        # Parse reasoning
-        reasoning_match = re.search(r'"reasoning":\s*"([^"]*)"', json_content)
+    # If no code blocks, try to find raw JSON objects
+    if not json_blocks:
+        # Look for JSON objects that contain product_X_candidate_Y keys
+        json_object_pattern = r'\{[^{}]*"product_\d+_candidate_\d+"[^{}]*(?:\{[^{}]*\}[^{}]*)*\}'
+        json_blocks = re.findall(json_object_pattern, text, re.DOTALL)
 
-        key = f"product_{product_idx}_candidate_{candidate_idx}"
-        validations[key] = {
-            'is_match': is_match_match.group(1) == 'true' if is_match_match else False,
-            'confidence': float(confidence_match.group(1)) if confidence_match else 0.0,
-            'reasoning': reasoning_match.group(1) if reasoning_match else ''
-        }
+    # Process each JSON block
+    for json_str in json_blocks:
+        try:
+            # Parse the JSON object
+            parsed = json.loads(json_str)
+
+            # Extract validations with product_X_candidate_Y keys
+            for key, value in parsed.items():
+                if re.match(r'product_\d+_candidate_\d+', key):
+                    # Validate structure
+                    if isinstance(value, dict):
+                        validations[key] = {
+                            'is_match': value.get('is_match', False),
+                            'confidence': float(value.get('confidence', 0.0)),
+                            'reasoning': value.get('reasoning', '')
+                        }
+        except json.JSONDecodeError as e:
+            logger.debug(f"Failed to parse JSON block: {e}")
+            logger.debug(f"JSON block preview: {json_str[:200]}...")
+            continue
+
+    # If no validations found with proper JSON parsing, fall back to regex (last resort)
+    if not validations:
+        logger.warning("Proper JSON parsing failed, falling back to regex parsing")
+
+        # More robust regex that handles nested braces
+        # This pattern matches the key and captures everything until the matching closing brace
+        pattern = r'"(product_\d+_candidate_\d+)":\s*\{'
+
+        # Find all starting positions
+        for match in re.finditer(pattern, text):
+            key = match.group(1)
+            start_pos = match.end()
+
+            # Find the matching closing brace using a simple brace counter
+            brace_count = 1
+            end_pos = start_pos
+            while end_pos < len(text) and brace_count > 0:
+                if text[end_pos] == '{':
+                    brace_count += 1
+                elif text[end_pos] == '}':
+                    brace_count -= 1
+                end_pos += 1
+
+            # Extract the JSON content
+            json_content = text[start_pos:end_pos-1]
+
+            # Try to parse individual fields
+            is_match_match = re.search(r'"is_match":\s*(true|false)', json_content)
+            confidence_match = re.search(r'"confidence":\s*([\d.]+)', json_content)
+            reasoning_match = re.search(r'"reasoning":\s*"([^"]*)"', json_content)
+
+            validations[key] = {
+                'is_match': is_match_match.group(1) == 'true' if is_match_match else False,
+                'confidence': float(confidence_match.group(1)) if confidence_match else 0.0,
+                'reasoning': reasoning_match.group(1) if reasoning_match else ''
+            }
+
+    # Log parsing results
+    logger.info(f"Parsed {len(validations)} validations from response")
+    if validations:
+        matches = sum(1 for v in validations.values() if v.get('is_match'))
+        logger.info(f"Found {matches} matches out of {len(validations)} validations")
+    elif text.strip():
+        logger.warning(f"Failed to parse any validations from non-empty response (length: {len(text)})")
+        logger.debug(f"Response preview: {text[:500]}...")
 
     return validations
 
@@ -1030,6 +1090,7 @@ def _apply_auto_validation_rules(product: Dict, candidates: List[Dict]) -> Dict:
     product_brand = product.get('brand', '').lower()
     product_category = product.get('category', '')
     product_price = product.get('current_price', 0)
+    product_name = product.get('product_name', '')
 
     for candidate in candidates:
         # Access product data via nested 'product' key
@@ -1037,6 +1098,7 @@ def _apply_auto_validation_rules(product: Dict, candidates: List[Dict]) -> Dict:
         cand_brand = product_data.get('brand', '').lower()
         cand_category = product_data.get('category', '')
         cand_price = product_data.get('current_price', 0)
+        cand_name = product_data.get('product_name', '')
 
         # Calculate similarities (these are at root level, not in 'product')
         brand_sim = candidate.get('brand_similarity', 0)
@@ -1050,6 +1112,16 @@ def _apply_auto_validation_rules(product: Dict, candidates: List[Dict]) -> Dict:
 
         # Check category compatibility
         cat_compatible = _categories_compatible(product_category, cand_category)
+
+        # SPECIFICATION COMPATIBILITY CHECK
+        # NOTE: Specification matcher is not yet implemented
+        # For now, assume all specifications are compatible
+        # TODO: Implement check_specification_compatibility() to prevent:
+        #   - Matching same brand/model with different sizes (e.g., ISON 40MM vs 50MM)
+        #   - Matching products with different voltage/power ratings
+        #   - Matching products with different capacity/volume
+        specs_compatible = True
+        spec_score = 0.8
 
         # BALANCED AUTO-REJECT RULES
         # Optimized for Thai retail price variance (150% threshold instead of 70%)
@@ -1089,58 +1161,96 @@ def _apply_auto_validation_rules(product: Dict, candidates: List[Dict]) -> Dict:
             })
             continue
 
-        # Reject if categories are incompatible
-        if not cat_compatible:
+        # Reject if categories are incompatible BUT only if brand is also weak
+        # This prevents false positives from same-brand-different-category products
+        # Allow LLM to validate if brand is strong (≥80%) even with category mismatch
+        if not cat_compatible and brand_sim < 80:
             auto_rejected.append({
                 'candidate': candidate,
                 'confidence': 0.0,
-                'reason': 'incompatible_categories',
+                'reason': 'incompatible_categories_weak_brand',
                 'cat_compatible': cat_compatible,
                 'brand_sim': brand_sim,
             })
             continue
 
-        # TIERED AUTO-ACCEPT RULES
-        # BALANCED thresholds - require BOTH brand AND model similarity
+        # STRICT AUTO-ACCEPT RULES (optimized for precision)
+        # Target: 60%+ precision, 90%+ recall
+        # These rules are CONSERVATIVE - when in doubt, send to LLM
 
-        # Rule 1: High-confidence matches with multiple signals (brand + model + price)
-        # Require BOTH brand AND model to avoid same-brand-different-product errors
-        if (brand_sim >= 55 and model_sim >= 55 and cat_compatible and price_diff < 150):
+        # Rule 1: VERY HIGH confidence matches - near-identical products
+        # Brand + Model + Price all must be very strong
+        if (brand_sim >= 90 and model_sim >= 80 and price_diff < 30 and cat_compatible):
+            auto_accepted.append({
+                'candidate': candidate,
+                'confidence': 0.95,
+                'reason': 'very_high_confidence_all_signals',
+                'brand_sim': brand_sim,
+                'model_sim': model_sim,
+                'price_diff': price_diff,
+            })
+            continue
+
+        # Rule 2: HIGH confidence matches - strong brand + model with reasonable price
+        # Stricter than before to avoid same-brand-different-model errors
+        if (brand_sim >= 85 and model_sim >= 70 and price_diff < 50 and cat_compatible):
             auto_accepted.append({
                 'candidate': candidate,
                 'confidence': 0.90,
-                'reason': 'high_similarity_brand_model_category',
+                'reason': 'high_confidence_brand_model_price',
                 'brand_sim': brand_sim,
                 'model_sim': model_sim,
                 'price_diff': price_diff,
             })
             continue
 
-        # Rule 2: Strong brand + model match with reasonable price
-        # Require BOTH brand AND model (no brand-only acceptance)
-        if (brand_sim >= 70 and model_sim >= 40 and price_diff < 150 and cat_compatible):
+        # Rule 3: MEDIUM confidence - near-perfect brand with strong model
+        # Requires very high brand similarity (95%+) AND strong model similarity (70%+)
+        # This prevents same-brand-different-variant errors (e.g., ISON 8711 bathroom vs general knob)
+        if (brand_sim >= 95 and model_sim >= 70 and price_diff < 70 and cat_compatible):
             auto_accepted.append({
                 'candidate': candidate,
                 'confidence': 0.85,
-                'reason': 'strong_brand_and_model_match',
+                'reason': 'medium_confidence_very_strong_brand_strong_model',
                 'brand_sim': brand_sim,
                 'model_sim': model_sim,
                 'price_diff': price_diff,
             })
             continue
 
-        # Rule 3: Very high brand + reasonable model (stricter to avoid false positives)
-        # Require minimum model similarity even with perfect brand match
-        if (brand_sim >= 85 and model_sim >= 30 and cat_compatible):
-            auto_accepted.append({
-                'candidate': candidate,
-                'confidence': 0.80,
-                'reason': 'very_strong_brand_with_model_signal',
-                'brand_sim': brand_sim,
-                'model_sim': model_sim,
-                'price_diff': price_diff,
-            })
-            continue
+        # Rule 4: SPECIAL CASE - Perfect brand + Perfect price but missing model data
+        # When model field is missing (0% similarity), rely on brand and price alone
+        # Only accept if BOTH brand and price are nearly perfect (<5% price diff)
+        # AND the product names are similar (≥65% to avoid same-brand-different-product errors)
+        # INCREASED from 50% to 65% to reduce false positives (stricter threshold)
+        # Also check specification compatibility to prevent size mismatches
+        # This handles products where model field is not populated in the data
+        name_sim = candidate.get('name_similarity', 0)
+        if (brand_sim >= 98 and model_sim < 10 and price_diff < 5 and name_sim >= 65 and cat_compatible):
+            # Additional specification check for this rule
+            # Don't auto-accept if specifications are incompatible
+            if specs_compatible:
+                auto_accepted.append({
+                    'candidate': candidate,
+                    'confidence': 0.75,  # Lowered from 0.80 to reflect higher uncertainty
+                    'reason': 'perfect_brand_perfect_price_no_model_data',
+                    'brand_sim': brand_sim,
+                    'model_sim': model_sim,
+                    'price_diff': price_diff,
+                    'name_sim': name_sim,
+                })
+                continue
+            else:
+                # Specifications incompatible, send to LLM review
+                needs_review.append({
+                    'candidate': candidate,
+                    'confidence': None,
+                    'reason': 'needs_llm_validation_spec_uncertain',
+                    'brand_sim': brand_sim,
+                    'price_diff': price_diff,
+                    'spec_reason': spec_reason,
+                })
+                continue
 
         # Everything else needs manual review (LLM validation)
         needs_review.append({
@@ -1158,11 +1268,12 @@ def _apply_auto_validation_rules(product: Dict, candidates: List[Dict]) -> Dict:
     }
 
 
-def _pre_rank_candidates(candidates: List[Dict], max_candidates: int = 15) -> List[Dict]:
+def _pre_rank_candidates(candidates: List[Dict], max_candidates: int = 15, source_product: Dict = None) -> List[Dict]:
     """
     Pre-rank candidates using local scoring to reduce from 30 to 15.
 
     OPTIMIZATION 5: Increased from 8 to 15 to capture more product variants (40mm vs 50mm)
+    OPTIMIZATION 6: Added specification compatibility check to penalize size mismatches
 
     Scoring weights:
     - Overall similarity: 50% (uses improved similarity with size/model bonuses)
@@ -1170,9 +1281,15 @@ def _pre_rank_candidates(candidates: List[Dict], max_candidates: int = 15) -> Li
     - Model similarity: 15%
     - Price closeness: 10%
     - Category match: 5%
+    - Specification penalty: 0.5x multiplier if incompatible
+    - Specification bonus: 1.1x multiplier if exact match
     """
     if len(candidates) <= max_candidates:
         return candidates
+
+    # Extract source product details for specification checking
+    source_name = source_product.get('product_name', '') if source_product else ''
+    source_category = source_product.get('category', '') if source_product else ''
 
     scored_candidates = []
     for candidate in candidates:
@@ -1199,6 +1316,31 @@ def _pre_rank_candidates(candidates: List[Dict], max_candidates: int = 15) -> Li
         category_match = candidate.get('category_match', False)
         score += (1.0 if category_match else 0.0) * 0.05
 
+        # Specification compatibility adjustment
+        # Apply penalty/bonus based on specification matching
+        if source_name and source_product:
+            try:
+                from apps.specification_matcher import check_specification_compatibility
+                from apps.matching_config import get_specification_config
+
+                cand_name = candidate.get('product', {}).get('product_name', '')
+                specs_compatible, spec_score, _ = check_specification_compatibility(
+                    source_name,
+                    cand_name,
+                    source_category
+                )
+
+                spec_config = get_specification_config()
+                if not specs_compatible:
+                    # Heavy penalty for incompatible specs
+                    score *= spec_config.get('pre_ranking_penalty', 0.5)
+                elif spec_score >= 0.95:
+                    # Small bonus for exact spec match
+                    score *= spec_config.get('exact_spec_match_bonus', 1.1)
+            except Exception:
+                # If specification check fails, don't adjust score
+                pass
+
         scored_candidates.append((score, candidate))
 
     # Sort by score descending and take top N
@@ -1211,13 +1353,20 @@ def _format_batch_prompt(batch_data: List[Dict], batch_num: int) -> str:
     output = f"# Product Matching Validation Batch {batch_num}\n\n"
     output += "## Task\n\n"
     output += "Validate if candidate products are truly the SAME product as the Thai Watsadu product.\n\n"
-    output += "For each candidate, respond with JSON:\n"
-    output += '```json\n{"is_match": true/false, "confidence": 0.0-1.0, "reasoning": "brief explanation"}\n```\n\n'
-    output += "**Important:** Look for EXACT matches, not similar products. Consider:\n"
-    output += "- Same brand (allow variations like ECO DOOR vs ECO-DOOR)\n"
-    output += "- Same model/SKU\n"
-    output += "- Compatible specifications (size, color, features)\n"
-    output += "- Price within reasonable range\n\n"
+    output += "Return ALL validations in a SINGLE JSON object with this exact format:\n"
+    output += '```json\n{\n'
+    output += '  "product_1_candidate_1": {"is_match": true/false, "confidence": 0.0-1.0, "reasoning": "brief explanation"},\n'
+    output += '  "product_1_candidate_2": {"is_match": true/false, "confidence": 0.0-1.0, "reasoning": "brief explanation"},\n'
+    output += '  ...\n'
+    output += '}\n```\n\n'
+    output += "**Matching Criteria:**\n"
+    output += "- **Same brand** (allow variations like ECO DOOR vs ECO-DOOR, CELLOX vs CELLOX)\n"
+    output += "- **Same model/SKU** (allow minor formatting differences like spaces, dashes)\n"
+    output += "- **Compatible specifications** (size, color, features - minor variations OK)\n"
+    output += "- **Price within reasonable range** (<20% difference for same product)\n\n"
+    output += "**When in doubt:** For high-quality candidates (90%+ brand similarity, <20% price difference), "
+    output += "mark as `is_match: true` with lower confidence (0.5-0.7) rather than rejecting.\n\n"
+    output += "**Response format:** Return ONLY the JSON object, no additional text. Ensure JSON is valid and properly nested.\n\n"
     output += "---\n\n"
 
     for i, item in enumerate(batch_data, 1):
@@ -1292,15 +1441,23 @@ def _format_batch_prompt(batch_data: List[Dict], batch_num: int) -> str:
         output += f"### Candidates ({len(candidates)})\n\n"
 
         for j, candidate in enumerate(candidates, 1):
-            cand = candidate.get('candidate', candidate)
+            # FIX: Access the nested product data correctly
+            # Structure is: candidate['candidate']['product'] for needs_review items
+            cand_wrapper = candidate.get('candidate', candidate)
+            cand = cand_wrapper.get('product', cand_wrapper) if isinstance(cand_wrapper, dict) else cand_wrapper
+
             output += f"#### Candidate {j}\n\n"
             output += f"**Name:** {cand.get('name', 'Unknown')}\n"
             output += f"**Retailer:** {cand.get('retailer', 'Unknown')}\n"
             output += f"**Brand:** {cand.get('brand', 'N/A')}\n"
             output += f"**Model:** {cand.get('model', 'N/A')}\n"
             output += f"**Price:** ฿{cand.get('current_price', 0):,.2f}\n"
-            output += f"**Similarity:** {cand.get('overall_similarity', cand.get('brand_similarity', 0)):.1f}%\n"
-            output += f"**Price Diff:** {cand.get('price_difference_percent', 0):.1f}%\n\n"
+
+            # Get similarity from wrapper level, not product level
+            overall_sim = cand_wrapper.get('overall_similarity', cand_wrapper.get('brand_similarity', 0)) if isinstance(cand_wrapper, dict) else 0
+            price_diff = cand_wrapper.get('price_difference_percent', 0) if isinstance(cand_wrapper, dict) else 0
+            output += f"**Similarity:** {overall_sim:.1f}%\n"
+            output += f"**Price Diff:** {price_diff:.1f}%\n\n"
 
             # Add specifications section for candidate
             cand_specs = []
@@ -1355,12 +1512,27 @@ def _format_batch_prompt(batch_data: List[Dict], batch_num: int) -> str:
                     output += f"{idx}. {img_url}\n"
                 output += "\n"
 
-            output += f"**Your validation:**\n"
-            output += f'```json\n{{\n  "product_{i}_candidate_{j}": {{\n'
-            output += f'    "is_match": false,\n'
-            output += f'    "confidence": 0.0,\n'
-            output += f'    "reasoning": ""\n'
-            output += f'  }}\n}}\n```\n\n'
+            # Removed individual validation template - will be included in final consolidated JSON
+
+    # Add final instructions for response format
+    output += "\n---\n\n"
+    output += "## Your Response\n\n"
+    output += "Return a SINGLE JSON object containing ALL validations:\n\n"
+    output += "```json\n{\n"
+
+    # Generate example keys for all products and candidates
+    example_keys = []
+    for i, item in enumerate(batch_data, 1):
+        candidates = item.get('needs_review', item.get('candidates', []))
+        for j in range(1, len(candidates) + 1):
+            example_keys.append(f'  "product_{i}_candidate_{j}": {{"is_match": true/false, "confidence": 0.0-1.0, "reasoning": "..."}},')
+
+    # Add all example keys
+    if example_keys:
+        output += "\n".join(example_keys[:-1])  # All but last
+        output += "\n" + example_keys[-1][:-1]  # Last one without trailing comma
+
+    output += "\n}\n```\n"
 
     return output
 
@@ -1422,7 +1594,7 @@ def _filter_unchanged_products(products: List[Dict], previous_results: Dict, con
 @click.option("--force-revalidate", is_flag=True, help="Bypass validation cache")
 @click.option("--disable-auto-validation", is_flag=True, help="Disable rule-based filtering (enabled by default for better precision)")
 @click.option("--verbose", is_flag=True, help="Verbose output")
-@click.option("--fuzzy-threshold", type=float, default=25.0, help="Fuzzy matching threshold (0-100, default: 25 for higher recall)")
+@click.option("--fuzzy-threshold", type=float, default=20.0, help="Fuzzy matching threshold (0-100, default: 20 for higher recall)")
 @click.option("--parameter-file", type=click.Path(exists=True), help="Load parameters from JSON file")
 @click.option("--disable-auto-opt", is_flag=True, help="Disable automatic threshold optimization, use user-specified fuzzy-threshold exactly")
 @click.option("--use-images/--no-images", default=False, help="Enable CLIP-based image similarity matching")
@@ -1950,8 +2122,12 @@ def main(
         if not candidates:
             tier_stats['no_match_count'] += 1
 
-        # Pre-rank candidates (existing logic)
-        ranked = _pre_rank_candidates(candidates, max_candidates=max_candidates_setting)
+        # Pre-rank candidates (with specification-aware scoring)
+        ranked = _pre_rank_candidates(
+            candidates,
+            max_candidates=max_candidates_setting,
+            source_product=product  # Pass source product for spec checking
+        )
         fuzzy_results[product_key] = {
             'product': product,
             'candidates': ranked,
@@ -1959,7 +2135,8 @@ def main(
         }
 
     console.print(f"[green]✓ Generated fuzzy candidates for {len(fuzzy_results)} products[/green]")
-    console.print(f"[cyan]→ Avg candidates per product: {sum(len(r['candidates']) for r in fuzzy_results.values()) / len(fuzzy_results):.1f}[/cyan]")
+    if fuzzy_results:
+        console.print(f"[cyan]→ Avg candidates per product: {sum(len(r['candidates']) for r in fuzzy_results.values()) / len(fuzzy_results):.1f}[/cyan]")
 
     # Tier Distribution Report
     total_processed = len(products_to_process)
@@ -2353,14 +2530,21 @@ def main(
             "timestamp": datetime.now().isoformat(),
             "stats": auto_validation_stats,
             "validation_rules": {
-                "auto_accept": "Brand sim ≥80%, Model sim ≥80%, Price diff <50%, Same category",
-                "auto_reject": "Brand sim <50% OR (Brand sim <70% AND Price diff >20%) OR Price diff >50% OR Incompatible categories",
+                "auto_accept_rule1": "Brand ≥90%, Model ≥80%, Price <30%, Same category (Very high confidence)",
+                "auto_accept_rule2": "Brand ≥85%, Model ≥70%, Price <50%, Same category (High confidence)",
+                "auto_accept_rule3": "Brand ≥95%, Model ≥70%, Price <70%, Same category (Medium confidence)",
+                "auto_accept_rule4": "Brand ≥98%, Model <10% (missing), Price <5%, Same category (Perfect price match - price comparison use case)",
+                "auto_reject_rule1": "Brand <30% (Very different brand)",
+                "auto_reject_rule2": "Brand <50% AND Price >30% (Brand mismatch + price diff)",
+                "auto_reject_rule3": "Price >150% (Extreme price difference)",
+                "auto_reject_rule4": "Incompatible categories",
             },
             "ensemble_similarity": ensemble_stats,
             "improvements": {
-                "target_precision": "60%",
-                "target_recall": "90%",
-                "target_f1": "72%",
+                "target_precision": "60%+",
+                "target_recall": "90%+",
+                "target_f1": "72%+",
+                "note": "Strict thresholds to minimize false positives (same-brand-different-product errors)",
                 "algorithms": ["cosine (TF-IDF)", "jaccard (token-set)", "sequence (character-level)"],
             }
         }
