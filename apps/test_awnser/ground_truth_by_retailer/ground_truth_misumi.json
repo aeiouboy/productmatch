@@ -1,0 +1,40 @@
+[
+  {
+    "url": "https://th.misumi-ec.com/th/vona2/detail/223000794850/?KWSearch=%E0%B8%9A%E0%B8%B1%E0%B8%99%E0%B9%84%E0%B8%94%2012%20%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99&searchFlow=results2products&list=PageSearchResult",
+    "product_key": "บันไดอลูมิเนียมทรง A ขึ้นลง 2 ทาง GIANT KINGKONG PRO LDGA2012DR 12 ขั้น เงิน",
+    "retailer": "Misumi",
+    "category": "hardware_tools",
+    "current_price": 18017.81,
+    "original_price": 18017.81,
+    "promotion_price": null,
+    "availability": "in_stock",
+    "promotion_text": null,
+    "scraped_at": "2025-11-05T14:34:18.241582",
+    "error": null,
+    "price_change": null,
+    "price_change_percent": null,
+    "extraction_method": "p2spy_csv_import",
+    "product_name": "บันไดอลูมิเนียมทรง A ขึ้นลง 2 ทาง GIANT KINGKONG PRO LDGA2012DR 12 ขั้น เงิน",
+    "brand": "GIANT KINGKONG PRO",
+    "sku": "60346044"
+  },
+  {
+    "url": "https://th.misumi-ec.com/th/vona2/detail/110610643859",
+    "product_key": "เศษผ้าเช็ดทำความสะอาด SUN A4 x1 กก.",
+    "retailer": "Misumi",
+    "category": "hardware_tools",
+    "current_price": 0.0,
+    "original_price": 0.0,
+    "promotion_price": null,
+    "availability": "in_stock",
+    "promotion_text": null,
+    "scraped_at": "2025-11-05T14:34:18.252553",
+    "error": null,
+    "price_change": null,
+    "price_change_percent": null,
+    "extraction_method": "p2spy_csv_import",
+    "product_name": "เศษผ้าเช็ดทำความสะอาด SUN A4 x1 กก.",
+    "brand": "SUN",
+    "sku": "60291628"
+  }
+]

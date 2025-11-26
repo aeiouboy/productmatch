@@ -204,6 +204,22 @@ pytest tests/ -x
 # - Brand threshold: 60%/75%/85% tiered rules (was 80% single rule)
 # - Expected: 30-50% auto-acceptance rate for high-quality matches
 ./adws/adw_e2e_auto_matcher.py --max-products 50 --enable-auto-validation
+
+# Full catalog mode - test on entire TW catalog (all 5,179 products)
+# Instead of only GT-filtered products (~800), this tests real-world coverage
+./adws/adw_e2e_auto_matcher.py --full-catalog --max-products 100
+
+# Compare GT-filtered vs full catalog mode
+./adws/adw_e2e_auto_matcher.py --max-products 50  # GT-filtered (default, ~800 products)
+./adws/adw_e2e_auto_matcher.py --full-catalog --max-products 50  # Full catalog (5,179 products)
+
+# Full catalog with optimizations
+./adws/adw_e2e_auto_matcher.py --full-catalog --use-images --use-attributes --max-products 200
+
+# Expected behavior in full catalog mode:
+# - GT coverage: ~15-20% (800/5,179 products have known answers)
+# - Metrics calculated only for products with GT answers
+# - Products without GT show "[yellow]Product has no GT answer[/yellow]" (with --verbose)
 ```
 
 **Troubleshooting E2E Matcher:**
@@ -476,6 +492,85 @@ normalize_model_exact("877 CP 40MM")
 - If field coverage is low (< 50%), Tier 1 cannot match effectively
 - Enable composite matching: `tier1_composite_matching: True` in `matching_config.py`
 - Check data quality: Do products have populated SKU/barcode/model fields?
+
+### Specification-Aware Matching
+
+**Purpose:** Prevent matching products with same brand/model but different critical specifications (size, dimensions, voltage, class/grade).
+
+**Module:** `apps/specification_matcher.py`
+
+**Configuration:** `SPECIFICATION_MATCHING_CONFIG` in `apps/matching_config.py`
+
+**Categories Requiring Exact Specification Match:**
+- Tools, hand tools, power tools (size/dimensions must match exactly)
+- Pipes, fittings, plumbing (class/grade must match exactly)
+- Locks, fasteners, hardware (size must match exactly)
+- Electrical components (voltage/power must match exactly)
+
+**Tolerance Categories:**
+- Furniture: ±5% tolerance for dimensions (20cm vs 21cm acceptable)
+- Paint: ±10% tolerance for volume (5L vs 5.5L may be acceptable)
+- Construction: ±3% tolerance for materials
+
+**Examples of Prevented False Positives:**
+
+```python
+# Before specification matching (FALSE POSITIVE):
+Thai Watsadu: "ISON 877 CP 40MM" (40mm lock)
+HomePro:      "ISON 877 CP 50MM" (50mm lock)
+Result: ✗ INCORRECTLY MATCHED (brand=ISON, model=877, sizes ignored)
+
+# After specification matching (CORRECT REJECTION):
+Specification check: 40mm vs 50mm → INCOMPATIBLE
+Auto-rejected with reason: "specification_mismatch: Different dimensions: 40.0mm vs 50.0mm"
+
+# Valid match still works:
+Thai Watsadu: "คีมล๊อคปากตรง SOLO รุ่น 2000 ขนาด 10 นิ้ว"
+HomePro:      "คีมล็อกปากตรง SOLO NO.2000 10 INCH"
+Specification check: 10นิ้ว vs 10 INCH → COMPATIBLE (same size, different language)
+Result: ✓ Proceeds to normal matching rules
+```
+
+**Integration Points:**
+
+1. **Auto-Validation Rules** (`adw_e2e_auto_matcher.py`):
+   - Checks specifications BEFORE other auto-accept/reject rules
+   - Auto-rejects candidates with incompatible specifications
+   - Adds specification check to Rule 4 (perfect brand, no model data)
+   - Raised name_sim threshold from 50% to 65% for Rule 4
+
+2. **Pre-Ranking** (`_pre_rank_candidates()`):
+   - Applies 0.5x penalty to candidates with incompatible specs
+   - Applies 1.1x bonus to candidates with exact spec match
+   - Helps filter out size mismatches before LLM validation
+
+3. **Impact:**
+   - Expected reduction: 60-80% fewer false positives from size mismatches
+   - Target precision improvement: 30% → 45%+
+   - Maintains recall at 80%+ (fail-safe design: missing specs = compatible)
+
+**Testing:**
+
+```bash
+# Unit tests
+pytest tests/unit/test_specification_matcher.py -v
+
+# Integration tests
+pytest tests/integration/test_e2e_specification_validation.py -v
+
+# E2E test with specification matching
+./adws/adw_e2e_auto_matcher.py --max-products 20 --enable-auto-validation --verbose
+
+# Check for specification mismatch rejections
+grep -r "specification_mismatch" apps/output/e2e_results/ | head -20
+```
+
+**Key Design Principles:**
+
+1. **Specification Extraction vs Normalization**: Uses exact comparison (not fuzzy normalization) to preserve discriminative information
+2. **Category-Aware Tolerance**: Different product categories have different requirements (tools=exact, furniture=±5%)
+3. **Fail-Safe Behavior**: If specs are missing or extraction fails, assume compatible (no mismatch)
+4. **Conservative Auto-Validation**: When model data is missing, be MORE conservative (higher thresholds) to avoid false positives
 
 ## Observability
 

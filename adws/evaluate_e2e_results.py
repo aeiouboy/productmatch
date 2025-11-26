@@ -14,59 +14,37 @@ from typing import Dict, List, Tuple
 
 
 def load_ground_truth() -> Dict[str, bool]:
-    """Load ground truth from test_awnser.json and ground_truth_master.json"""
+    """Load ground truth from ground_truth_cleaned.json"""
+    from collections import defaultdict
+
     ground_truth = {}
     loaded_count = 0
 
-    # Load test answer file if it exists
-    test_awnser_path = 'apps/test_awnser/test_awnser.json'
-    if os.path.exists(test_awnser_path):
-        try:
-            with open(test_awnser_path, 'r', encoding='utf-8') as f:
-                data = json.load(f)
-
-            # Build map of Thai Watsadu products that have HomePro matches
-            tw_with_hp = set()
-            by_product = {}
-
-            for item in data:
-                product_name = item.get('product_name')
-                if product_name:
-                    if product_name not in by_product:
-                        by_product[product_name] = []
-                    by_product[product_name].append(item.get('retailer'))
-
-            # Find products that have both Thai Watsadu and HomePro
-            for product_name, retailers in by_product.items():
-                if 'ThaiWatsadu' in retailers and 'HomePro' in retailers:
-                    # Find Thai Watsadu URL for this product
-                    for item in data:
-                        if (item.get('product_name') == product_name and
-                            item.get('retailer') == 'ThaiWatsadu'):
-                            url = item.get('url', '')
-                            # Extract product key from URL or use URL as key
-                            if url:
-                                ground_truth[url] = True
-                                loaded_count += 1
-        except Exception as e:
-            print(f"⚠️  Warning: Could not load ground truth from {test_awnser_path}: {e}")
-    else:
-        print(f"⚠️  Warning: Ground truth file not found: {test_awnser_path}. Evaluation will be limited.")
-
-    # Also check the ground truth master file
-    gt_path = 'apps/product_master/ground_truth_master.json'
+    # Load ground truth cleaned file - contains all verified matches
+    gt_path = 'apps/test_awnser/ground_truth_cleaned.json'
     if os.path.exists(gt_path):
         try:
             with open(gt_path, 'r', encoding='utf-8') as f:
-                products = json.load(f)
+                data = json.load(f)
 
-            for product in products:
-                hash_key = product.get('thaiwatsadu_hash_key')
-                has_match = product.get('has_homepro_match', False)
-                if hash_key:
-                    # Map hash key to whether this product has a HomePro match
-                    ground_truth[hash_key] = has_match
-                    loaded_count += 1
+            # Group entries by product_key (product name) to identify matches
+            match_groups = defaultdict(list)
+            for entry in data:
+                match_groups[entry['product_key']].append(entry)
+
+            # Process each match group to build ground truth
+            for product_key, entries in match_groups.items():
+                tw_entries = [e for e in entries if e['retailer'] == 'ThaiWatsadu']
+                competitor_entries = [e for e in entries if e['retailer'] != 'ThaiWatsadu']
+
+                # For each ThaiWatsadu product, record whether it has matches
+                for tw_entry in tw_entries:
+                    tw_url = tw_entry.get('url', '')
+                    if tw_url:
+                        # Map URL to whether this product has matches
+                        has_match = len(competitor_entries) > 0
+                        ground_truth[tw_url] = has_match
+                        loaded_count += 1
         except Exception as e:
             print(f"⚠️  Warning: Could not load ground truth from {gt_path}: {e}")
     else:

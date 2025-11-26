@@ -151,9 +151,11 @@ class MatchingParameters:
             console.print(f"  • Increased description weight: {old_desc:.2f} → {self.weight_description:.2f}")
 
 
-def load_ground_truth() -> Dict[str, str]:
-    """Load ground truth data and build mapping from thaiwatsadu_hash_key to homepro_url."""
-    ground_truth_file = Path("apps/product_master/ground_truth_master.json")
+def load_ground_truth() -> Dict[str, List[str]]:
+    """Load ground truth data and build mapping from thaiwatsadu_url to competitor_urls."""
+    from collections import defaultdict
+
+    ground_truth_file = Path("apps/test_awnser/ground_truth_cleaned.json")
 
     if not ground_truth_file.exists():
         console.print(f"[red]✗ Ground truth file not found: {ground_truth_file}[/red]")
@@ -163,14 +165,26 @@ def load_ground_truth() -> Dict[str, str]:
         with open(ground_truth_file) as f:
             gt_data = json.load(f)
 
-        # Build ground truth map
-        gt_map = {}
+        # Group by product_key to identify matches
+        match_groups = defaultdict(list)
         for entry in gt_data:
-            tw_key = entry.get('thaiwatsadu_hash_key')
-            if tw_key and entry.get('has_homepro_match'):
-                gt_map[tw_key] = entry.get('homepro_url')
+            match_groups[entry['product_key']].append(entry)
 
-        console.print(f"[dim]Loaded {len(gt_map)} ground truth matches[/dim]")
+        # Build ground truth map: thaiwatsadu_url -> list of competitor URLs
+        gt_map = {}
+        for product_key, entries in match_groups.items():
+            tw_entries = [e for e in entries if e['retailer'] == 'ThaiWatsadu']
+            competitor_entries = [e for e in entries if e['retailer'] != 'ThaiWatsadu']
+
+            # Map each ThaiWatsadu URL to list of competitor URLs
+            for tw_entry in tw_entries:
+                tw_url = tw_entry.get('url', '')
+                if tw_url and competitor_entries:
+                    competitor_urls = [e.get('url') for e in competitor_entries if e.get('url')]
+                    if competitor_urls:
+                        gt_map[tw_url] = competitor_urls
+
+        console.print(f"[dim]Loaded {len(gt_map)} ground truth matches across all retailers[/dim]")
         return gt_map
 
     except Exception as e:

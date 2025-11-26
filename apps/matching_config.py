@@ -587,6 +587,116 @@ def get_attribute_config():
     return ATTRIBUTE_MATCHING_CONFIG.copy()
 
 
+# Specification Matching Configuration
+# Enables specification-aware matching to prevent matching products with same brand/model
+# but different critical specifications (size, dimensions, voltage, class/grade)
+#
+# Examples of prevented false positives:
+# - STANLEY 40mm wrench vs STANLEY 50mm wrench
+# - SCG Class 5 pipe vs SCG Class 13.5 pipe
+# - ISON 40MM lock vs ISON 50MM lock
+# - Paint 5L vs Paint 17.5L
+#
+# Design: Uses specification_matcher.py for exact comparison (not fuzzy normalization)
+# to preserve discriminative information needed to distinguish different specifications
+SPECIFICATION_MATCHING_CONFIG = {
+    'enabled': True,                      # Enable specification matching validation
+
+    # Categories requiring EXACT specification match (0% tolerance)
+    # These products have critical size/spec differences that should prevent matching
+    'strict_categories': [
+        'tools',
+        'hand_tools',
+        'power_tools',
+        'pipes',
+        'fittings',
+        'locks',
+        'fasteners',
+        'electrical_components',
+        'plumbing',
+        'hardware',
+    ],
+
+    # Categories allowing tolerance in specifications
+    'tolerant_categories': [
+        'furniture',           # ±5% tolerance (20cm vs 21cm acceptable)
+        'paint',              # ±10% volume tolerance
+        'construction',       # ±3% material tolerance
+        'decoration',         # Looser tolerances
+    ],
+
+    # Critical attributes to check per category
+    # These determine which specs must match for each product type
+    'critical_attributes': {
+        'tools': ['dimensions', 'size', 'voltage', 'power'],
+        'hand_tools': ['dimensions', 'size'],
+        'power_tools': ['voltage', 'power', 'dimensions'],
+        'pipes': ['dimensions', 'class', 'grade'],
+        'fittings': ['dimensions', 'size', 'class'],
+        'locks': ['dimensions', 'size'],
+        'fasteners': ['dimensions', 'size'],
+        'electronics': ['voltage', 'power'],
+        'electrical_components': ['voltage', 'power', 'dimensions'],
+        'paint': ['capacity', 'volume'],
+        'furniture': ['dimensions'],
+        'construction': ['dimensions', 'material'],
+    },
+
+    # Tolerance percentages by category type
+    # strict: 0% tolerance (exact match required)
+    # moderate: ±5% tolerance (furniture dimensions)
+    # lenient: ±10% tolerance (paint volumes)
+    'tolerance_percent': {
+        'strict': 0,      # Tools, pipes, locks - exact match
+        'moderate': 5,    # Furniture - small tolerance
+        'lenient': 10,    # Paint, construction materials
+    },
+
+    # Pre-ranking score adjustment
+    # Apply penalty/bonus to candidate scores based on spec compatibility
+    'pre_ranking_penalty': 0.5,           # Multiply score by 0.5 if specs incompatible
+    'exact_spec_match_bonus': 1.1,        # Multiply score by 1.1 if specs exact match
+
+    # Auto-validation integration
+    'auto_reject_on_mismatch': True,      # Auto-reject if specs incompatible
+    'skip_llm_on_mismatch': True,         # Skip LLM validation if specs clearly incompatible
+}
+
+
+def get_specification_config():
+    """
+    Get specification matching configuration.
+
+    Returns:
+        dict: Specification matching configuration settings
+
+    Examples:
+        >>> config = get_specification_config()
+        >>> strict_cats = config['strict_categories']
+        >>> # strict_cats = ['tools', 'pipes', 'locks', ...]
+    """
+    return SPECIFICATION_MATCHING_CONFIG.copy()
+
+
+def is_strict_category(category: str) -> bool:
+    """
+    Check if a category requires strict specification matching.
+
+    Args:
+        category: Product category name
+
+    Returns:
+        bool: True if category requires exact spec match
+
+    Examples:
+        >>> is_strict_category('tools')
+        True
+        >>> is_strict_category('furniture')
+        False
+    """
+    return category in SPECIFICATION_MATCHING_CONFIG['strict_categories']
+
+
 # Ensemble Similarity Configuration
 # Enables multi-algorithm similarity scoring for improved precision and recall
 # Combines TF-IDF cosine similarity, Jaccard similarity, and sequence matching
@@ -657,6 +767,18 @@ TIERED_MATCHING_CONFIG = {
 
     # Early exit: stop processing once a tier finds matches (default: True)
     'early_exit': True,
+
+    # Union approach: combine candidates from all tiers instead of early exit
+    # When True, runs all tiers and merges candidates by product_key
+    # NOTE: Testing showed union HURT recall (52% vs 84%) - likely due to merge logic issues
+    # The issue may be that tier2 vector candidates replace better tier3 fuzzy candidates
+    # TODO: Investigate and fix union implementation before re-enabling
+    'use_union': False,  # DISABLED - early exit works better currently
+
+    # Tier boost multipliers for union approach (higher tier = higher precision)
+    'tier1_boost': 1.20,  # 20% boost for exact matches
+    'tier2_boost': 1.10,  # 10% boost for vector matches
+    'tier3_boost': 1.00,  # No boost for fuzzy matches (baseline)
 
     # Tier 1: Exact Match Configuration
     # Fields to check for exact matches after field-specific normalization
@@ -763,6 +885,24 @@ def validate_config():
         # Validate exact match fields are not empty
         tier1_fields = TIERED_MATCHING_CONFIG['tier1_exact_fields']
         assert len(tier1_fields) > 0, "tier1_exact_fields cannot be empty"
+
+    # Validate specification matching configuration
+    if SPECIFICATION_MATCHING_CONFIG['enabled']:
+        # Validate strict categories list is not empty
+        strict_cats = SPECIFICATION_MATCHING_CONFIG['strict_categories']
+        assert len(strict_cats) > 0, "strict_categories cannot be empty"
+
+        # Validate tolerance percentages
+        tolerances = SPECIFICATION_MATCHING_CONFIG['tolerance_percent']
+        for key, value in tolerances.items():
+            assert 0 <= value <= 20, f"tolerance_percent[{key}] must be 0-20% (got {value})"
+
+        # Validate pre-ranking penalty/bonus multipliers
+        penalty = SPECIFICATION_MATCHING_CONFIG['pre_ranking_penalty']
+        assert 0 <= penalty <= 1.0, f"pre_ranking_penalty must be 0-1.0 (got {penalty})"
+
+        bonus = SPECIFICATION_MATCHING_CONFIG['exact_spec_match_bonus']
+        assert 1.0 <= bonus <= 2.0, f"exact_spec_match_bonus must be 1.0-2.0 (got {bonus})"
 
     print("Configuration validation passed ✓")
     print(f"Retailer-specific configs validated for: {', '.join(RETAILER_SPECIFIC_CONFIG.keys())}")

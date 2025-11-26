@@ -25,15 +25,37 @@ def load_workflow_results(workflow_id: str) -> Dict:
 
 
 def load_ground_truth() -> Dict:
-    """Load ground truth master and convert to dict indexed by URL."""
-    gt_path = PROJECT_ROOT / "apps/product_master/ground_truth_master.json"
+    """Load ground truth cleaned and convert to dict indexed by URL."""
+    from collections import defaultdict
+
+    gt_path = PROJECT_ROOT / "apps/test_awnser/ground_truth_cleaned.json"
     with open(gt_path) as f:
         gt_list = json.load(f)
 
-    # Convert list to dict indexed by thaiwatsadu_url
-    gt_dict = {}
+    # Group by product_key to identify matches
+    match_groups = defaultdict(list)
     for entry in gt_list:
-        gt_dict[entry["thaiwatsadu_url"]] = entry
+        match_groups[entry['product_key']].append(entry)
+
+    # Convert to dict indexed by thaiwatsadu_url
+    gt_dict = {}
+    for product_key, entries in match_groups.items():
+        tw_entries = [e for e in entries if e['retailer'] == 'ThaiWatsadu']
+        competitor_entries = [e for e in entries if e['retailer'] != 'ThaiWatsadu']
+
+        for tw_entry in tw_entries:
+            tw_url = tw_entry.get('url', '')
+            if tw_url:
+                # Build ground truth entry with match information
+                gt_dict[tw_url] = {
+                    'thaiwatsadu_url': tw_url,
+                    'thaiwatsadu_name': tw_entry.get('product_name', ''),
+                    'has_match': len(competitor_entries) > 0,
+                    'match_verified': True,
+                    'competitor_urls': [e.get('url') for e in competitor_entries if e.get('url')],
+                    'retailer_matches': {e['retailer']: e.get('url') for e in competitor_entries}
+                }
+
     return gt_dict
 
 

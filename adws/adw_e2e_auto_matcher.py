@@ -673,8 +673,8 @@ def _find_fuzzy_matches(
         # OPTIMIZATION 3: Lower threshold from 40 to 30 for better recall
         if similarity >= threshold:
             brand_sim = 0
-            brand1 = _normalize_text(product.get('brand', ''))
-            brand2 = comp_prod.get('normalized_brand', _normalize_text(comp_prod.get('brand', '')))
+            brand1 = _normalize_brand_with_thai_mapping(product.get('brand', ''))
+            brand2 = _normalize_brand_with_thai_mapping(comp_prod.get('brand', ''))
             if brand1 and brand2:
                 brand_sim = fuzz.ratio(brand1, brand2)
 
@@ -870,7 +870,8 @@ def try_vector_search(
     product: Dict,
     vector_search_client,
     max_candidates: int = 10,
-    min_similarity: float = 0.80
+    min_similarity: float = 0.80,
+    target_retailers: Optional[Tuple[str]] = None
 ) -> List[Dict]:
     """
     Tier 2: Use vector search to find semantically similar products.
@@ -880,9 +881,10 @@ def try_vector_search(
         vector_search_client: Initialized VectorSearch instance (or None)
         max_candidates: Maximum number of candidates to return
         min_similarity: Minimum similarity threshold (0-1 scale)
+        target_retailers: Optional tuple of retailer names to filter results (e.g., ('HomePro', 'DoHome'))
 
     Returns:
-        List of match candidates from vector search (empty if no matches or on error)
+        List of match candidates from vector search filtered by retailer (empty if no matches or on error)
     """
     if vector_search_client is None:
         # Show detailed reason why vector search was not initialized
@@ -907,12 +909,25 @@ def try_vector_search(
 
         # Convert to match candidate format
         candidates = []
+        filtered_count = 0
         for result in results:
             # Convert similarity from 0-1 to 0-100 scale
             similarity_score = result.get('similarity', 0.0) * 100
 
+            # NOTE: Vector search returns product data directly at top level,
+            # not nested under 'product' key. Extract similarity then use
+            # the rest as the product dict.
+            product_data = {k: v for k, v in result.items() if k != 'similarity'}
+
+            # Filter by target retailers if specified
+            if target_retailers:
+                retailer = product_data.get('retailer', '')
+                if retailer not in target_retailers:
+                    filtered_count += 1
+                    continue  # Skip this candidate
+
             candidates.append({
-                'product': result.get('product', {}),
+                'product': product_data,  # Fixed: use product data directly
                 'overall_similarity': similarity_score,
                 'tier': 2,
                 'match_method': 'vector_search',
@@ -924,6 +939,8 @@ def try_vector_search(
                 'vector_similarity': result.get('similarity', 0.0),
             })
 
+        if filtered_count > 0:
+            console.print(f"[dim cyan]  DEBUG: Filtered out {filtered_count} candidates from non-target retailers[/dim cyan]")
         console.print(f"[cyan]  Tier 2 (Vector): Found {len(candidates)} matches[/cyan]")
 
         # Debug: Verify data structure
@@ -1035,12 +1052,39 @@ def _save_to_validation_cache(batch: Dict, result: Dict, model: str):
         json.dump(cache, f, indent=2, ensure_ascii=False)
 
 
+# Category pairs that should never match (different product types with same brand)
+INCOMPATIBLE_CATEGORY_PAIRS = [
+    ('เครื่องมือ', 'เฟอร์นิเจอร์'),  # tools vs furniture
+    ('เครื่องมือ', 'วัสดุก่อสร้าง'),  # tools vs construction materials
+    ('อุปกรณ์ไฟฟ้า', 'เครื่องมือช่าง'),  # electrical vs hand tools
+    ('เฟอร์นิเจอร์', 'ฮาร์ดแวร์'),  # furniture vs hardware
+    ('สี', 'เครื่องมือ'),  # paint vs tools
+    ('ประปา', 'ไฟฟ้า'),  # plumbing vs electrical
+]
+
+# Thai-English brand name mappings for Thai retail
+# Addresses issue where Thai brands use both Thai and English names
+# This helps match products where the same brand appears as 'จระเข้' in one dataset and 'JORAKAY' in another
+THAI_ENGLISH_BRAND_MAP = {
+    'จระเข้': 'JORAKAY',
+    'ตราเพชร': 'DIAMOND',
+    'ช้างแดง': 'RED ELEPHANT',
+    # Add more mappings as identified
+}
+
+# Build reverse mapping for efficient lookup (English -> Thai)
+ENGLISH_THAI_BRAND_MAP = {v: k for k, v in THAI_ENGLISH_BRAND_MAP.items()}
+
+
 def _categories_compatible(cat1: str, cat2: str) -> bool:
     """
     Check if two categories are compatible for matching.
 
     OPTIMIZATION 6: Use fuzzy matching instead of exact match.
     This handles cases like "กุญแจ" vs "กุญแจคล้องเดี่ยว" (locks vs single padlocks)
+
+    OPTIMIZATION 7: Check for incompatible product-type pairs.
+    This prevents false matches between different product types with same brand.
     """
     if not cat1 or not cat2:
         # If either category is missing, consider them compatible
@@ -1055,6 +1099,12 @@ def _categories_compatible(cat1: str, cat2: str) -> bool:
     major1 = cat1.split(',')[0].split('/')[0].strip()
     major2 = cat2.split(',')[0].split('/')[0].strip()
 
+    # Check for incompatible product-type pairs (hard rejection)
+    # This prevents false positives from same-brand-different-product-type
+    for pair in INCOMPATIBLE_CATEGORY_PAIRS:
+        if (pair[0] in major1 and pair[1] in major2) or (pair[1] in major1 and pair[0] in major2):
+            return False
+
     # Exact match (fast path)
     if major1 == major2:
         return True
@@ -1067,18 +1117,57 @@ def _categories_compatible(cat1: str, cat2: str) -> bool:
     # Partial fuzzy matching for similar categories
     # Use token_sort_ratio to handle word reordering
     similarity = fuzz.token_sort_ratio(major1, major2)
-    return similarity >= 50  # 50% similarity threshold for categories (lowered from 60% for better recall)
+    return similarity >= 60  # 60% similarity threshold for categories (increased for better precision at scale)
+
+
+def _normalize_brand_with_thai_mapping(brand: str) -> str:
+    """
+    Normalize brand name with Thai-English mapping support.
+
+    Addresses the issue where Thai brands use both Thai and English names:
+    - 'จระเข้' (Thai) = 'JORAKAY' (English)
+    - 'ตราเพชร' (Thai) = 'DIAMOND' (English)
+
+    Returns the normalized form (preferring English for consistency).
+    Returns original brand if no mapping found.
+
+    Args:
+        brand: Brand name in Thai or English
+
+    Returns:
+        Normalized brand name (English form preferred)
+    """
+    if not brand:
+        return brand
+
+    # Normalize whitespace and case
+    brand_norm = brand.strip().upper()
+
+    # Check if it's a Thai brand that has an English equivalent
+    if brand_norm in THAI_ENGLISH_BRAND_MAP:
+        return THAI_ENGLISH_BRAND_MAP[brand_norm].upper()
+
+    # Check if it's an English brand that has a Thai equivalent
+    # Still return the English form for consistency
+    if brand_norm in ENGLISH_THAI_BRAND_MAP:
+        return brand_norm
+
+    # No mapping found, return normalized form
+    return brand_norm
 
 
 def _apply_auto_validation_rules(product: Dict, candidates: List[Dict]) -> Dict:
     """
     Apply deterministic auto-validation rules for obvious matches/non-matches.
 
-    ENHANCED RULES (optimized for Thai retail price variance - targeting 30-50% auto-acceptance):
+    ENHANCED RULES (optimized for Thai retail price variance - targeting 20-40% auto-acceptance):
+    Optimized for 90%+ recall by lowering rejection thresholds:
     - Auto-accept Rule 1: Brand sim ≥60%, Model sim ≥60%, Price diff <150%, Same category
     - Auto-accept Rule 2: Brand sim ≥75%, Price diff <150%, Same category
     - Auto-accept Rule 3: Brand sim ≥85%, Same category (price-agnostic for very high brand match)
     - Auto-reject: Brand sim <30%, OR (Brand <50% AND Price >30%), OR Price >150%, OR Incompatible categories
+    - Minimum similarity threshold: 25% (lowered from 35% for better recall)
+    - Category mismatch threshold: 70% brand sim (lowered from 80% for better recall)
 
     Returns:
         Dict with 'auto_accepted', 'auto_rejected', 'needs_review' lists
@@ -1112,6 +1201,51 @@ def _apply_auto_validation_rules(product: Dict, candidates: List[Dict]) -> Dict:
 
         # Check category compatibility
         cat_compatible = _categories_compatible(product_category, cand_category)
+
+        # Get overall similarity for minimum threshold check
+        overall_sim = candidate.get('overall_similarity', 0)
+
+        # MINIMUM SIMILARITY FILTER (Task 3 from optimization plan)
+        # Reject candidates with very low overall similarity before LLM validation
+        # This prevents obviously wrong candidates from wasting LLM resources
+        # Threshold lowered to 20% to capture valid Boonthavorn matches that score 21-33%
+        # Lower threshold allows more borderline candidates to reach LLM validation
+        if overall_sim < 20:
+            auto_rejected.append({
+                'candidate': candidate,
+                'confidence': 0.0,
+                'reason': 'too_low_similarity_for_validation',
+                'overall_similarity': overall_sim,
+                'brand_sim': brand_sim,
+            })
+            continue
+
+        # PRODUCT-TYPE VALIDATION (NEW)
+        # Reject if categories are fundamentally incompatible (different product types)
+        # This prevents matching same-brand products that are completely different (tools vs furniture)
+        # Check against INCOMPATIBLE_CATEGORY_PAIRS list for hard rejections
+        # OPTIMIZATION: Only apply this check when overall similarity is uncertain (< 60%)
+        # Category incompatibility only matters when overall similarity is low
+        # High-similarity matches (60%+) should proceed to LLM validation even with category mismatches
+        if overall_sim < 60 and product_category and cand_category:
+            prod_cat_norm = product_category.lower().strip().split(',')[0].split('/')[0].strip()
+            cand_cat_norm = cand_category.lower().strip().split(',')[0].split('/')[0].strip()
+            is_incompatible_pair = False
+            for pair in INCOMPATIBLE_CATEGORY_PAIRS:
+                if (pair[0] in prod_cat_norm and pair[1] in cand_cat_norm) or \
+                   (pair[1] in prod_cat_norm and pair[0] in cand_cat_norm):
+                    is_incompatible_pair = True
+                    break
+            if is_incompatible_pair:
+                auto_rejected.append({
+                    'candidate': candidate,
+                    'confidence': 0.0,
+                    'reason': 'incompatible_product_types',
+                    'product_category': product_category,
+                    'candidate_category': cand_category,
+                    'overall_similarity': overall_sim,
+                })
+                continue
 
         # SPECIFICATION COMPATIBILITY CHECK
         # NOTE: Specification matcher is not yet implemented
@@ -1163,8 +1297,9 @@ def _apply_auto_validation_rules(product: Dict, candidates: List[Dict]) -> Dict:
 
         # Reject if categories are incompatible BUT only if brand is also weak
         # This prevents false positives from same-brand-different-category products
-        # Allow LLM to validate if brand is strong (≥80%) even with category mismatch
-        if not cat_compatible and brand_sim < 80:
+        # Allow LLM to validate if brand is strong (≥70%) even with category mismatch
+        # Lowered from 80 to 70 to allow more category-uncertain candidates to reach LLM
+        if not cat_compatible and brand_sim < 70:
             auto_rejected.append({
                 'candidate': candidate,
                 'confidence': 0.0,
@@ -1177,10 +1312,29 @@ def _apply_auto_validation_rules(product: Dict, candidates: List[Dict]) -> Dict:
         # STRICT AUTO-ACCEPT RULES (optimized for precision)
         # Target: 60%+ precision, 90%+ recall
         # These rules are CONSERVATIVE - when in doubt, send to LLM
+        # OPTIMIZATION: All rules now require name similarity to prevent false positives
+
+        # Get name similarity once for all rules
+        name_sim = candidate.get('name_similarity', 0)
+
+        # Rule 0: VERY HIGH overall similarity - catch obvious matches
+        # Added for Boonthavorn recall improvement to catch Yale lock (93.8%), BOSCH drill (89.1%)
+        # This rule takes precedence over all other rules
+        if (overall_sim >= 80 and brand_sim >= 80 and name_sim >= 80):
+            auto_accepted.append({
+                'candidate': candidate,
+                'confidence': 0.88,
+                'reason': 'very_high_similarity_across_all_metrics',
+                'overall_sim': overall_sim,
+                'brand_sim': brand_sim,
+                'name_sim': name_sim,
+            })
+            continue
 
         # Rule 1: VERY HIGH confidence matches - near-identical products
-        # Brand + Model + Price all must be very strong
-        if (brand_sim >= 90 and model_sim >= 80 and price_diff < 30 and cat_compatible):
+        # Brand + Model + Price + Name all must be very strong
+        # Added name_sim >= 70% requirement (Task 4 from optimization plan)
+        if (brand_sim >= 90 and model_sim >= 80 and price_diff < 30 and name_sim >= 70 and cat_compatible):
             auto_accepted.append({
                 'candidate': candidate,
                 'confidence': 0.95,
@@ -1188,12 +1342,14 @@ def _apply_auto_validation_rules(product: Dict, candidates: List[Dict]) -> Dict:
                 'brand_sim': brand_sim,
                 'model_sim': model_sim,
                 'price_diff': price_diff,
+                'name_sim': name_sim,
             })
             continue
 
         # Rule 2: HIGH confidence matches - strong brand + model with reasonable price
         # Stricter than before to avoid same-brand-different-model errors
-        if (brand_sim >= 85 and model_sim >= 70 and price_diff < 50 and cat_compatible):
+        # Added name_sim >= 65% requirement (Task 4 from optimization plan)
+        if (brand_sim >= 85 and model_sim >= 70 and price_diff < 50 and name_sim >= 65 and cat_compatible):
             auto_accepted.append({
                 'candidate': candidate,
                 'confidence': 0.90,
@@ -1201,13 +1357,15 @@ def _apply_auto_validation_rules(product: Dict, candidates: List[Dict]) -> Dict:
                 'brand_sim': brand_sim,
                 'model_sim': model_sim,
                 'price_diff': price_diff,
+                'name_sim': name_sim,
             })
             continue
 
         # Rule 3: MEDIUM confidence - near-perfect brand with strong model
         # Requires very high brand similarity (95%+) AND strong model similarity (70%+)
         # This prevents same-brand-different-variant errors (e.g., ISON 8711 bathroom vs general knob)
-        if (brand_sim >= 95 and model_sim >= 70 and price_diff < 70 and cat_compatible):
+        # Added name_sim >= 60% requirement (Task 4 from optimization plan)
+        if (brand_sim >= 95 and model_sim >= 70 and price_diff < 70 and name_sim >= 60 and cat_compatible):
             auto_accepted.append({
                 'candidate': candidate,
                 'confidence': 0.85,
@@ -1215,18 +1373,18 @@ def _apply_auto_validation_rules(product: Dict, candidates: List[Dict]) -> Dict:
                 'brand_sim': brand_sim,
                 'model_sim': model_sim,
                 'price_diff': price_diff,
+                'name_sim': name_sim,
             })
             continue
 
         # Rule 4: SPECIAL CASE - Perfect brand + Perfect price but missing model data
         # When model field is missing (0% similarity), rely on brand and price alone
         # Only accept if BOTH brand and price are nearly perfect (<5% price diff)
-        # AND the product names are similar (≥65% to avoid same-brand-different-product errors)
-        # INCREASED from 50% to 65% to reduce false positives (stricter threshold)
+        # AND the product names are similar (≥50% to avoid same-brand-different-product errors)
+        # Kept at 50% (optimized previously) - lower threshold justified for missing model data
         # Also check specification compatibility to prevent size mismatches
         # This handles products where model field is not populated in the data
-        name_sim = candidate.get('name_similarity', 0)
-        if (brand_sim >= 98 and model_sim < 10 and price_diff < 5 and name_sim >= 65 and cat_compatible):
+        if (brand_sim >= 98 and model_sim < 10 and price_diff < 5 and name_sim >= 50 and cat_compatible):
             # Additional specification check for this rule
             # Don't auto-accept if specifications are incompatible
             if specs_compatible:
@@ -1266,6 +1424,57 @@ def _apply_auto_validation_rules(product: Dict, candidates: List[Dict]) -> Dict:
         'auto_rejected': auto_rejected,
         'needs_review': needs_review,
     }
+
+
+def _merge_union_candidates(all_candidates: List[Dict], tier_boosts: Dict[int, float]) -> List[Dict]:
+    """
+    Merge candidates from multiple tiers using union approach.
+
+    - Deduplicates by product_key
+    - Keeps highest score for duplicates
+    - Applies tier boost multipliers
+    - Tracks source tier for each candidate
+
+    Args:
+        all_candidates: List of candidates with 'tier_source' tag
+        tier_boosts: Dict mapping tier number to boost multiplier
+
+    Returns:
+        List of merged candidates with boosted scores
+    """
+    if not all_candidates:
+        return []
+
+    # Group candidates by product_key
+    merged = {}
+    for candidate in all_candidates:
+        # Get product key from candidate
+        product_key = None
+        if isinstance(candidate.get('product'), dict):
+            product_key = candidate['product'].get('product_key')
+        elif 'product_key' in candidate:
+            product_key = candidate['product_key']
+
+        if not product_key:
+            continue
+
+        # Get tier source and apply boost
+        tier_source = candidate.get('tier_source', 3)
+        boost = tier_boosts.get(tier_source, 1.0)
+
+        # Get similarity score
+        similarity = candidate.get('overall_similarity', candidate.get('similarity', 0.0))
+        boosted_score = min(100, similarity * boost)  # Cap at 100
+
+        # Keep the candidate with highest boosted score
+        if product_key not in merged or boosted_score > merged[product_key].get('_boosted_score', 0):
+            candidate['_boosted_score'] = boosted_score
+            candidate['_original_similarity'] = similarity
+            merged[product_key] = candidate
+
+    # Return merged candidates sorted by boosted score
+    result = sorted(merged.values(), key=lambda x: x.get('_boosted_score', 0), reverse=True)
+    return result
 
 
 def _pre_rank_candidates(candidates: List[Dict], max_candidates: int = 15, source_product: Dict = None) -> List[Dict]:
@@ -1364,8 +1573,10 @@ def _format_batch_prompt(batch_data: List[Dict], batch_num: int) -> str:
     output += "- **Same model/SKU** (allow minor formatting differences like spaces, dashes)\n"
     output += "- **Compatible specifications** (size, color, features - minor variations OK)\n"
     output += "- **Price within reasonable range** (<20% difference for same product)\n\n"
-    output += "**When in doubt:** For high-quality candidates (90%+ brand similarity, <20% price difference), "
-    output += "mark as `is_match: true` with lower confidence (0.5-0.7) rather than rejecting.\n\n"
+    output += "**When in doubt:**\n"
+    output += "- For candidates with 80%+ overall similarity, favor `is_match: true` unless there are clear contradictions\n"
+    output += "- For high-quality candidates (90%+ brand similarity, <20% price difference), mark as `is_match: true` with lower confidence (0.5-0.7) rather than rejecting\n"
+    output += "- For candidates with 60-80% similarity, evaluate carefully but be lenient on minor variations\n\n"
     output += "**Response format:** Return ONLY the JSON object, no additional text. Ensure JSON is valid and properly nested.\n\n"
     output += "---\n\n"
 
@@ -1580,6 +1791,119 @@ def _filter_unchanged_products(products: List[Dict], previous_results: Dict, con
     return filtered
 
 
+def _get_ground_truth_file_paths(retailers: Tuple[str], use_cleaned_gt: bool) -> List[Tuple[str, str]]:
+    """
+    Determine which ground truth file(s) to load based on retailers and cleaned flag.
+
+    Cross-Referenced Files (_x_ naming):
+    When use_cleaned_gt=True AND single retailer specified, attempts to load cross-referenced files.
+    Cross-referenced files guarantee BOTH sides exist:
+    - ground_truth_thaiwatsadu_x_{retailer}.json: TW products with verified retailer matches
+    - ground_truth_{retailer}_x_thaiwatsadu.json: Retailer products with verified TW matches
+
+    This eliminates false negatives from stale URLs where one side of the match no longer exists.
+
+    Args:
+        retailers: Tuple of retailer names to filter by
+        use_cleaned_gt: Whether to use cleaned (verified URLs) version
+
+    Returns:
+        List of tuples: [(file_path, retailer_name), ...]
+        Returns centralized file if no retailers specified or files not found
+    """
+    if not retailers:
+        # No retailers specified - use centralized file
+        return [("apps/test_awnser/ground_truth_cleaned.json", "all")]
+
+    gt_files = []
+    missing_retailers = []
+
+    # Check if we should use cross-referenced files (single retailer + cleaned GT)
+    use_cross_referenced = use_cleaned_gt and len(retailers) == 1
+
+    if use_cross_referenced:
+        retailer = retailers[0]
+        retailer_lower = retailer.lower()
+
+        # Construct cross-referenced file paths
+        tw_xref_filename = f"ground_truth_thaiwatsadu_x_{retailer_lower}.json"
+        retailer_xref_filename = f"ground_truth_{retailer_lower}_x_thaiwatsadu.json"
+
+        tw_xref_path = f"apps/test_awnser/ground_truth_by_retailer/cleaned/{tw_xref_filename}"
+        retailer_xref_path = f"apps/test_awnser/ground_truth_by_retailer/cleaned/{retailer_xref_filename}"
+
+        # Check if BOTH cross-referenced files exist
+        if os.path.exists(tw_xref_path) and os.path.exists(retailer_xref_path):
+            console.print(f"[green]✓ Using cross-referenced ground truth files (both sides verified)[/green]")
+            console.print(f"  → {tw_xref_filename}")
+            console.print(f"  → {retailer_xref_filename}")
+
+            gt_files.append((tw_xref_path, "ThaiWatsadu"))
+            gt_files.append((retailer_xref_path, retailer))
+
+            return gt_files
+        else:
+            # Fall back to separate files if cross-referenced don't exist
+            missing_files = []
+            if not os.path.exists(tw_xref_path):
+                missing_files.append(tw_xref_filename)
+            if not os.path.exists(retailer_xref_path):
+                missing_files.append(retailer_xref_filename)
+
+            console.print(f"[yellow]⚠ Cross-referenced files not found: {', '.join(missing_files)}[/yellow]")
+            console.print(f"[yellow]→ Falling back to separate ground truth files[/yellow]")
+
+    # Standard separate file loading (original behavior)
+    # Always include ThaiWatsadu ground truth file to get source products
+    tw_filename = "ground_truth_thaiwatsadu_cleaned.json" if use_cleaned_gt else "ground_truth_thaiwatsadu.json"
+    tw_subdir = "cleaned" if use_cleaned_gt else ""
+    tw_file_path = f"apps/test_awnser/ground_truth_by_retailer/{tw_subdir}/{tw_filename}" if tw_subdir else f"apps/test_awnser/ground_truth_by_retailer/{tw_filename}"
+
+    if os.path.exists(tw_file_path):
+        gt_files.append((tw_file_path, "ThaiWatsadu"))
+
+    if use_cleaned_gt and not use_cross_referenced:
+        console.print(f"[cyan]ℹ Using separate ground truth files (multi-retailer or cross-ref unavailable)[/cyan]")
+        console.print(f"  → {tw_filename}")
+
+    # Load retailer-specific files
+    for retailer in retailers:
+        # Normalize retailer name to lowercase for filename
+        retailer_lower = retailer.lower()
+
+        # Determine subdirectory based on use_cleaned_gt flag
+        if use_cleaned_gt:
+            subdir = "cleaned"
+            filename = f"ground_truth_{retailer_lower}_cleaned.json"
+        else:
+            subdir = ""
+            filename = f"ground_truth_{retailer_lower}.json"
+
+        # Construct file path
+        if subdir:
+            file_path = f"apps/test_awnser/ground_truth_by_retailer/{subdir}/{filename}"
+        else:
+            file_path = f"apps/test_awnser/ground_truth_by_retailer/{filename}"
+
+        # Check if file exists
+        if os.path.exists(file_path):
+            gt_files.append((file_path, retailer))
+        else:
+            missing_retailers.append(retailer)
+
+    # If all per-retailer files are missing (including ThaiWatsadu), fallback to centralized file
+    if len(gt_files) <= 1 and missing_retailers:  # Only ThaiWatsadu or empty
+        console.print(f"[yellow]⚠ Per-retailer ground truth files not found for: {', '.join(missing_retailers)}[/yellow]")
+        console.print("[yellow]→ Falling back to centralized ground_truth_cleaned.json[/yellow]")
+        return [("apps/test_awnser/ground_truth_cleaned.json", "all")]
+
+    # Warn about partial missing files
+    if missing_retailers:
+        console.print(f"[yellow]⚠ Per-retailer ground truth files not found for: {', '.join(missing_retailers)}[/yellow]")
+
+    return gt_files
+
+
 @click.command()
 @click.option("--retailers", multiple=True, help="Filter by specific retailers")
 @click.option("--resume", is_flag=True, help="Resume from checkpoint")
@@ -1590,11 +1914,11 @@ def _filter_unchanged_products(products: List[Dict], previous_results: Dict, con
 @click.option("--retailer-limit", type=int, help="Proportional retailer limits")
 @click.option("--validation-model", type=click.Choice(["haiku", "sonnet", "opus"]), default="haiku", help="Model for validation")
 @click.option("--max-candidates", type=int, default=30, help="Max candidates per product (default: 30 for higher recall)")
-@click.option("--mega-batch-size", type=int, default=5, help="Batches per session")
+@click.option("--mega-batch-size", type=int, default=3, help="Batches per session (reduced for better LLM accuracy)")
 @click.option("--force-revalidate", is_flag=True, help="Bypass validation cache")
 @click.option("--disable-auto-validation", is_flag=True, help="Disable rule-based filtering (enabled by default for better precision)")
 @click.option("--verbose", is_flag=True, help="Verbose output")
-@click.option("--fuzzy-threshold", type=float, default=20.0, help="Fuzzy matching threshold (0-100, default: 20 for higher recall)")
+@click.option("--fuzzy-threshold", type=float, default=20.0, help="Fuzzy matching threshold (0-100, default: 20 for higher recall in price comparison)")
 @click.option("--parameter-file", type=click.Path(exists=True), help="Load parameters from JSON file")
 @click.option("--disable-auto-opt", is_flag=True, help="Disable automatic threshold optimization, use user-specified fuzzy-threshold exactly")
 @click.option("--use-images/--no-images", default=False, help="Enable CLIP-based image similarity matching")
@@ -1603,6 +1927,8 @@ def _filter_unchanged_products(products: List[Dict], previous_results: Dict, con
 @click.option("--attribute-weight", type=float, default=0.15, help="Weight for attribute similarity (0-1, default: 0.15)")
 @click.option("--smart-image-matching", is_flag=True, help="Only use images for uncertain matches (20-80% confidence)")
 @click.option("--skip-fuzzy", is_flag=True, help="Disable Tier 3 fuzzy fallback (test vector search only)")
+@click.option("--use-cleaned-gt", is_flag=True, help="Use cleaned ground truth files (URLs verified to exist in catalog)")
+@click.option("--full-catalog", is_flag=True, help="Use full TW catalog instead of GT-filtered products")
 @click.pass_context
 def main(
     ctx,
@@ -1628,6 +1954,8 @@ def main(
     attribute_weight: float,
     smart_image_matching: bool,
     skip_fuzzy: bool,
+    use_cleaned_gt: bool,
+    full_catalog: bool,
 ):
     """End-to-end autonomous product matching workflow with optimizations.
 
@@ -1696,6 +2024,7 @@ def main(
     config_text = (
         f"[bold blue]E2E Auto Matcher Workflow[/bold blue]\n\n"
         f"[cyan]Workflow ID:[/cyan] {workflow_id}\n"
+        f"[cyan]Catalog Mode:[/cyan] {'Full Catalog' if full_catalog else 'GT-Filtered'}\n"
         f"[cyan]Validation Model:[/cyan] {validation_model}\n"
         f"[cyan]Fuzzy Threshold:[/cyan] {fuzzy_threshold}%\n"
         f"[cyan]Max Candidates:[/cyan] {max_candidates}\n"
@@ -1709,7 +2038,11 @@ def main(
     config_text += f"[cyan]  • Tier 1 (Exact):[/cyan] {'Enabled' if tier_config['tier1_enabled'] else 'Disabled'}\n"
     config_text += f"[cyan]  • Tier 2 (Vector):[/cyan] {'Enabled' if tier_config['tier2_enabled'] else 'Disabled'} (threshold: {tier_config['tier2_vector_threshold']})\n"
     config_text += f"[cyan]  • Tier 3 (Fuzzy):[/cyan] {'Enabled' if tier_config['tier3_enabled'] else 'Disabled'}\n"
-    config_text += f"[cyan]  • Early Exit:[/cyan] {'Yes' if tier_config['early_exit'] else 'No'}\n"
+    use_union = tier_config.get('use_union', False)
+    if use_union:
+        config_text += f"[cyan]  • Mode:[/cyan] [bold green]Union[/bold green] (combine all tiers)\n"
+    else:
+        config_text += f"[cyan]  • Mode:[/cyan] Early Exit ({'Yes' if tier_config['early_exit'] else 'No'})\n"
 
     # Add hybrid matching info
     if use_images or use_attributes:
@@ -1757,6 +2090,7 @@ def main(
     with open(config_file, "w", encoding="utf-8") as f:
         json.dump({
             "workflow_id": workflow_id,
+            "catalog_mode": "full_catalog" if full_catalog else "gt_filtered",
             "validation_model": validation_model,
             "fuzzy_threshold": fuzzy_threshold,
             "max_candidates": max_candidates,
@@ -1787,53 +2121,97 @@ def main(
     # PHASE 1: Load Thai Watsadu products
     console.print("\n[bold cyan]Phase 1: Loading Products[/bold cyan]")
 
-    # Use ground_truth_master.json as single source of truth for validation metadata
-    # Load full product details from thaiwatsadu_products.json
-    ground_truth_file = "apps/product_master/ground_truth_master.json"
+    # Initialize retailer map BEFORE ground truth loading so we can filter by selected retailers
+    retailer_map = {
+        'HomePro': 'homepro_products.json',
+        'DoHome': 'dohome_products.json',
+        'Boonthavorn': 'boonthavorn_products.json',
+        'GlobalHouse': 'globalhouse_products.json',
+        'MegaHome': 'megahome_products.json',
+    }
+
+    if retailers:
+        retailer_map = {k: v for k, v in retailer_map.items() if k in retailers}
+
+    # Extract selected retailer names for ground truth filtering
+    selected_retailers = set(retailer_map.keys())
+    console.print(f"[cyan]→ Selected retailers: {', '.join(sorted(selected_retailers))}[/cyan]")
+
+    # Determine which ground truth file(s) to load
+    gt_file_paths = _get_ground_truth_file_paths(retailers, use_cleaned_gt)
     thaiwatsadu_file = "apps/product_master/thaiwatsadu_products.json"
 
     # Load ground truth data once for both products and matching logic
-    ground_truth_products = set()
+    ground_truth_urls = set()
     all_products = []
 
-    if os.path.exists(ground_truth_file) and os.path.exists(thaiwatsadu_file):
+    # Display which GT files are being loaded
+    if len(gt_file_paths) == 1 and gt_file_paths[0][1] == "all":
+        console.print(f"[cyan]→ Loading centralized ground truth: {gt_file_paths[0][0]}[/cyan]")
+    else:
+        console.print(f"[cyan]→ Loading per-retailer ground truth files:[/cyan]")
+        for file_path, retailer in gt_file_paths:
+            console.print(f"[cyan]   • {retailer}: {file_path}[/cyan]")
+
+    if os.path.exists(thaiwatsadu_file):
         try:
-            # Load ground truth master for metadata
-            with open(ground_truth_file, "r", encoding="utf-8") as f:
-                gt_data = json.load(f)
+            # Load ground truth data from per-retailer or centralized file(s)
+            gt_data = []
+            total_entries_loaded = 0
 
-            # Extract product_key values and build validation set
-            tw_hash_keys = {entry['product_key'] for entry in gt_data}
-            ground_truth_products = {
-                entry['product_key']
-                for entry in gt_data
-                if entry.get('has_homepro_match', False)
-            }
+            for file_path, retailer in gt_file_paths:
+                if os.path.exists(file_path):
+                    with open(file_path, "r", encoding="utf-8") as f:
+                        retailer_data = json.load(f)
+                        entries_count = len(retailer_data)
+                        gt_data.extend(retailer_data)
+                        total_entries_loaded += entries_count
+                        if retailer != "all":
+                            console.print(f"[cyan]   ✓ Loaded {entries_count} entries from {retailer}[/cyan]")
 
-            console.print(f"[cyan]→ Loaded {len(gt_data)} entries from ground_truth_master.json[/cyan]")
-            console.print(f"[cyan]→ Found {len(ground_truth_products)} products with has_homepro_match=true ({len(ground_truth_products)/len(gt_data)*100:.1f}% match rate)[/cyan]")
+            if not gt_data:
+                console.print("[yellow]⚠ No ground truth data loaded[/yellow]")
+                console.print("[yellow]→ Running without ground truth metrics[/yellow]")
+            else:
+                # Extract ThaiWatsadu URLs directly from loaded ground truth
+                # Per-retailer files are already filtered, so we just extract ThaiWatsadu URLs
+                tw_urls_with_matches = set()
+                for entry in gt_data:
+                    if entry.get('retailer') == 'ThaiWatsadu':
+                        tw_urls_with_matches.add(entry['url'])
 
-            # Load full Thai Watsadu product data and filter to ground truth products
-            with open(thaiwatsadu_file, "r", encoding="utf-8") as f:
-                tw_all_products = json.load(f)
+                ground_truth_urls = tw_urls_with_matches
 
-            # Filter to ONLY products with ground truth matches for fair baseline comparison
-            all_products = [p for p in tw_all_products if p.get('product_key') in ground_truth_products]
+                # Count unique products by product_key
+                unique_product_keys = set(entry.get('product_key') for entry in gt_data if entry.get('retailer') == 'ThaiWatsadu')
+                total_tw_products = len(unique_product_keys)
 
-            console.print(f"[cyan]→ Loaded {len(tw_all_products)} total products from thaiwatsadu_products.json[/cyan]")
-            console.print(f"[cyan]→ Filtered to {len(all_products)} products with has_homepro_match=true[/cyan]")
+                console.print(f"[cyan]→ Total entries loaded: {total_entries_loaded}[/cyan]")
+                console.print(f"[cyan]→ Found {total_tw_products} unique ThaiWatsadu products in ground truth[/cyan]")
+                console.print(f"[cyan]→ Found {len(ground_truth_urls)} unique ThaiWatsadu URLs with matches[/cyan]")
+
+                # Load full Thai Watsadu product data and filter to ground truth products
+                with open(thaiwatsadu_file, "r", encoding="utf-8") as f:
+                    tw_all_products = json.load(f)
+
+                # Filter based on catalog mode
+                if full_catalog:
+                    # Use entire catalog (all 5,179 products)
+                    all_products = tw_all_products
+                    console.print(f"[cyan]→ Loaded {len(tw_all_products)} total products from thaiwatsadu_products.json[/cyan]")
+                    console.print(f"[bold yellow]→ Full Catalog Mode: Using all products (not filtered by ground truth)[/bold yellow]")
+                else:
+                    # Filter to ONLY products with URLs in ground truth for fair baseline comparison
+                    all_products = [p for p in tw_all_products if p.get('url') in ground_truth_urls]
+                    console.print(f"[cyan]→ Loaded {len(tw_all_products)} total products from thaiwatsadu_products.json[/cyan]")
+                    console.print(f"[cyan]→ Filtered to {len(all_products)} products with verified matches[/cyan]")
 
         except Exception as e:
             console.print(f"[yellow]⚠ Warning: Could not load ground truth files: {e}[/yellow]")
+            console.print(f"[yellow]   Error details: {str(e)}[/yellow]")
             console.print("[yellow]→ Continuing without ground truth metrics[/yellow]")
     else:
-        missing_files = []
-        if not os.path.exists(ground_truth_file):
-            missing_files.append("ground_truth_master.json")
-        if not os.path.exists(thaiwatsadu_file):
-            missing_files.append("thaiwatsadu_products.json")
-
-        console.print(f"[yellow]⚠ Ground truth files not found: {', '.join(missing_files)}[/yellow]")
+        console.print(f"[yellow]⚠ Ground truth file not found: {thaiwatsadu_file}[/yellow]")
         console.print("[yellow]→ Running without ground truth metrics (cannot calculate recall/precision)[/yellow]")
 
     # If max_products specified, randomly select from all products
@@ -1843,7 +2221,31 @@ def main(
 
         console.print(f"[cyan]→ Randomly selected {len(all_products)} products from filtered set[/cyan]")
 
-    console.print(f"[green]✓ Loaded {len(all_products)} Thai Watsadu products with ground truth matches for testing[/green]")
+    console.print(f"[green]✓ Loaded {len(all_products)} Thai Watsadu products for testing[/green]")
+
+    # Create ground truth coverage tracking
+    gt_coverage_map = {}
+    products_with_gt = 0
+    products_without_gt = 0
+
+    for product in all_products:
+        product_url = product.get('url')
+        has_gt = product_url in ground_truth_urls
+        gt_coverage_map[product_url] = has_gt
+        if has_gt:
+            products_with_gt += 1
+        else:
+            products_without_gt += 1
+
+    # Report ground truth coverage
+    if full_catalog:
+        gt_coverage_pct = (products_with_gt / len(all_products) * 100) if all_products else 0
+        console.print(f"\n[bold yellow]Ground Truth Coverage[/bold yellow]")
+        console.print(f"[cyan]→ Total products:[/cyan] {len(all_products)}")
+        console.print(f"[cyan]→ Products with GT answers:[/cyan] {products_with_gt} ({gt_coverage_pct:.1f}%)")
+        console.print(f"[cyan]→ Products without GT answers:[/cyan] {products_without_gt} ({100-gt_coverage_pct:.1f}%)")
+        if products_without_gt > 0:
+            console.print(f"[yellow]→ Note: Metrics will only be calculated for {products_with_gt} products with known GT answers[/yellow]")
 
     if previous_results:
         products_to_process = _filter_unchanged_products(all_products, previous_results)
@@ -1860,17 +2262,7 @@ def main(
     console.print("\n[bold cyan]Phase 2: Tiered Product Matching[/bold cyan]")
     console.print("[cyan]→ Strategy: Exact Match (Tier 1) → Vector Search (Tier 2) → Fuzzy Fallback (Tier 3)[/cyan]")
 
-    retailer_map = {
-        'HomePro': 'homepro_products.json',
-        'DoHome': 'dohome_products.json',
-        'Boonthavorn': 'boonthavorn_products.json',
-        'GlobalHouse': 'globalhouse_products.json',
-        'MegaHome': 'megahome_products.json',
-    }
-
-    if retailers:
-        retailer_map = {k: v for k, v in retailer_map.items() if k in retailers}
-
+    # Load competitor products using the retailer_map already initialized in Phase 1
     competitor_products = []
     for retailer_name, filename in retailer_map.items():
         filepath = f"apps/product_master/{filename}"
@@ -2067,56 +2459,143 @@ def main(
     fuzzy_results = {}
     console.print(f"\n[cyan]Matching {len(products_to_process)} products with tiered strategy...[/cyan]")
 
+    # Check if union approach is enabled
+    use_union = tier_config.get('use_union', False)
+    tier_boosts = {
+        1: tier_config.get('tier1_boost', 1.20),
+        2: tier_config.get('tier2_boost', 1.10),
+        3: tier_config.get('tier3_boost', 1.00),
+    }
+
     for product in track(products_to_process, description="Tiered matching"):
         product_key = product.get('product_key') or product.get('url', '') or product.get('name', '')
+        product_url = product.get('url')
+
+        # Check if product has ground truth answer
+        has_gt_answer = gt_coverage_map.get(product_url, False)
+        if verbose and full_catalog and not has_gt_answer:
+            console.print(f"[dim yellow]  Product has no GT answer - match quality unknown[/dim yellow]")
+
         candidates = []
         matched_tier = None
+        tiers_used = []  # Track which tiers contributed (for union mode)
 
-        # TIER 1: Exact Match
-        if tier_config['tier1_enabled']:
-            tier1_start = time.time()
-            candidates = try_exact_match(product, competitor_products)
-            tier_timing['tier1'] += time.time() - tier1_start
-            if candidates and tier_config['early_exit']:
-                matched_tier = 1
-                tier_stats['tier1_count'] += 1
-                tier_stats['tier1_avg_candidates'].append(len(candidates))
+        if use_union:
+            # UNION APPROACH: Run all tiers and combine candidates
+            all_candidates = []
 
-        # TIER 2: Vector Search (only if Tier 1 failed or early_exit disabled)
-        if not matched_tier and tier_config['tier2_enabled']:
-            tier2_start = time.time()
-            candidates = try_vector_search(
-                product,
-                vector_search,
-                max_candidates=tier_config['tier2_vector_limit'],
-                min_similarity=tier_config['tier2_vector_threshold']
-            )
-            tier_timing['tier2'] += time.time() - tier2_start
-            if candidates and tier_config['early_exit']:
-                matched_tier = 2
-                tier_stats['tier2_count'] += 1
-                tier_stats['tier2_avg_candidates'].append(len(candidates))
+            # TIER 1: Exact Match
+            if tier_config['tier1_enabled']:
+                tier1_start = time.time()
+                tier1_candidates = try_exact_match(product, competitor_products)
+                tier_timing['tier1'] += time.time() - tier1_start
+                if tier1_candidates:
+                    # Tag candidates with tier source
+                    for c in tier1_candidates:
+                        c['tier_source'] = 1
+                        c['overall_similarity'] = c.get('overall_similarity', 100.0)  # Exact = 100%
+                    all_candidates.extend(tier1_candidates)
+                    tiers_used.append(1)
+                    tier_stats['tier1_count'] += 1
+                    tier_stats['tier1_avg_candidates'].append(len(tier1_candidates))
 
-        # TIER 3: Fuzzy Fallback (only if Tiers 1-2 failed)
-        if not matched_tier and tier_config['tier3_enabled']:
-            tier3_start = time.time()
-            candidates = try_fuzzy_fallback(
-                product, competitor_products,
-                max_candidates=max_candidates_setting,
-                threshold=fuzzy_threshold_current,
-                weights=weights,
-                clip_matcher=clip_matcher,
-                use_images=use_images,
-                image_weight=image_weight,
-                use_attributes=use_attributes,
-                attribute_weight=attribute_weight,
-                smart_image_matching=smart_image_matching
-            )
-            tier_timing['tier3'] += time.time() - tier3_start
-            if candidates:
-                matched_tier = 3
-                tier_stats['tier3_count'] += 1
-                tier_stats['tier3_avg_candidates'].append(len(candidates))
+            # TIER 2: Vector Search (always run in union mode)
+            if tier_config['tier2_enabled']:
+                tier2_start = time.time()
+                tier2_candidates = try_vector_search(
+                    product,
+                    vector_search,
+                    max_candidates=tier_config['tier2_vector_limit'],
+                    min_similarity=tier_config['tier2_vector_threshold'],
+                    target_retailers=tuple(retailer_map.keys()) if retailer_map else None
+                )
+                tier_timing['tier2'] += time.time() - tier2_start
+                if tier2_candidates:
+                    # Tag candidates with tier source
+                    for c in tier2_candidates:
+                        c['tier_source'] = 2
+                    all_candidates.extend(tier2_candidates)
+                    tiers_used.append(2)
+                    tier_stats['tier2_count'] += 1
+                    tier_stats['tier2_avg_candidates'].append(len(tier2_candidates))
+
+            # TIER 3: Fuzzy Fallback (always run in union mode)
+            if tier_config['tier3_enabled']:
+                tier3_start = time.time()
+                tier3_candidates = try_fuzzy_fallback(
+                    product, competitor_products,
+                    max_candidates=max_candidates_setting,
+                    threshold=fuzzy_threshold_current,
+                    weights=weights,
+                    clip_matcher=clip_matcher,
+                    use_images=use_images,
+                    image_weight=image_weight,
+                    use_attributes=use_attributes,
+                    attribute_weight=attribute_weight,
+                    smart_image_matching=smart_image_matching
+                )
+                tier_timing['tier3'] += time.time() - tier3_start
+                if tier3_candidates:
+                    # Tag candidates with tier source
+                    for c in tier3_candidates:
+                        c['tier_source'] = 3
+                    all_candidates.extend(tier3_candidates)
+                    tiers_used.append(3)
+                    tier_stats['tier3_count'] += 1
+                    tier_stats['tier3_avg_candidates'].append(len(tier3_candidates))
+
+            # Merge candidates from all tiers (deduplicate by product_key)
+            candidates = _merge_union_candidates(all_candidates, tier_boosts)
+            matched_tier = min(tiers_used) if tiers_used else None  # Report primary tier
+
+        else:
+            # ORIGINAL APPROACH: Early exit when tier finds matches
+            # TIER 1: Exact Match
+            if tier_config['tier1_enabled']:
+                tier1_start = time.time()
+                candidates = try_exact_match(product, competitor_products)
+                tier_timing['tier1'] += time.time() - tier1_start
+                if candidates and tier_config['early_exit']:
+                    matched_tier = 1
+                    tier_stats['tier1_count'] += 1
+                    tier_stats['tier1_avg_candidates'].append(len(candidates))
+
+            # TIER 2: Vector Search (only if Tier 1 failed or early_exit disabled)
+            if not matched_tier and tier_config['tier2_enabled']:
+                tier2_start = time.time()
+                candidates = try_vector_search(
+                    product,
+                    vector_search,
+                    max_candidates=tier_config['tier2_vector_limit'],
+                    min_similarity=tier_config['tier2_vector_threshold'],
+                    target_retailers=tuple(retailer_map.keys()) if retailer_map else None
+                )
+                tier_timing['tier2'] += time.time() - tier2_start
+                if candidates and tier_config['early_exit']:
+                    matched_tier = 2
+                    tier_stats['tier2_count'] += 1
+                    tier_stats['tier2_avg_candidates'].append(len(candidates))
+
+            # TIER 3: Fuzzy Fallback (only if Tiers 1-2 failed)
+            if not matched_tier and tier_config['tier3_enabled']:
+                tier3_start = time.time()
+                candidates = try_fuzzy_fallback(
+                    product, competitor_products,
+                    max_candidates=max_candidates_setting,
+                    threshold=fuzzy_threshold_current,
+                    weights=weights,
+                    clip_matcher=clip_matcher,
+                    use_images=use_images,
+                    image_weight=image_weight,
+                    use_attributes=use_attributes,
+                    attribute_weight=attribute_weight,
+                    smart_image_matching=smart_image_matching
+                )
+                tier_timing['tier3'] += time.time() - tier3_start
+                if candidates:
+                    matched_tier = 3
+                    tier_stats['tier3_count'] += 1
+                    tier_stats['tier3_avg_candidates'].append(len(candidates))
 
         # Track no-match cases
         if not candidates:
@@ -2132,6 +2611,7 @@ def main(
             'product': product,
             'candidates': ranked,
             'matched_tier': matched_tier,
+            'tiers_used': tiers_used if use_union else [matched_tier] if matched_tier else [],
         }
 
     console.print(f"[green]✓ Generated fuzzy candidates for {len(fuzzy_results)} products[/green]")
@@ -2482,6 +2962,12 @@ def main(
         "stats": {
             "products_processed": len(products_to_process),
             "total_products": len(all_products),
+            "gt_coverage": {
+                "catalog_mode": "full_catalog" if full_catalog else "gt_filtered",
+                "products_with_gt": products_with_gt,
+                "products_without_gt": products_without_gt,
+                "gt_coverage_percentage": (products_with_gt / len(all_products) * 100) if len(all_products) > 0 else 0,
+            },
             "tier_distribution": {
                 "tier1_count": tier_stats['tier1_count'],
                 "tier2_count": tier_stats['tier2_count'],

@@ -36,7 +36,7 @@ console = Console()
 
 # Fallback file if no E2E workflow results exist
 RESULTS_FILE = "apps/output/.auto_validated.json"
-GROUND_TRUTH_FILE = "apps/product_master/ground_truth_master.json"  # Uses URLs for matching
+GROUND_TRUTH_FILE = "apps/test_awnser/ground_truth_cleaned.json"  # Full ground truth with all retailers
 
 def load_checkpoint():
     """Load validation results - ALWAYS prefers E2E workflow results when available.
@@ -137,42 +137,82 @@ def build_ground_truth_lookup(ground_truth):
     """
     Build dual lookup dicts: hash_lookup and url_lookup for Thai Watsadu products.
 
-    Ground truth master has direct Thai Watsadu → HomePro mapping structure where
-    each entry contains: {product_key, thaiwatsadu_url, has_homepro_match,
-    homepro_hash_key, homepro_url}.
+    Ground truth cleaned has flat structure where all products from all retailers are
+    listed, grouped by product_key (product name). Each entry contains: {url, product_key,
+    retailer, product_name, brand, sku, category, price, ...}.
 
     Returns two dicts (hash_lookup, url_lookup), each mapping to:
-    - has_homepro_match: bool
-    - expected_urls: set of HomePro URLs (empty if no match, else {homepro_url})
+    - has_match: bool (True if product has matches from other retailers)
+    - expected_urls: set of competitor URLs (URLs from all retailers except ThaiWatsadu)
+    - expected_hash_keys: set of competitor hash keys (extracted from URLs)
     - tw_url: Thai Watsadu URL
+    - retailer_matches: dict of {retailer: [urls]} for all matching retailers
 
     The dual lookup strategy provides:
-    1. hash_lookup: Fast lookup by product_key (preferred)
-    2. url_lookup: Fallback lookup by thaiwatsadu_url
+    1. hash_lookup: Fast lookup by product_key (hash from thaiwatsadu_products.json)
+    2. url_lookup: Lookup by thaiwatsadu_url
     """
+    from collections import defaultdict
+
+    # First, group all entries by product_key (product name)
+    match_groups = defaultdict(list)
+    for entry in ground_truth:
+        match_groups[entry['product_key']].append(entry)
+
     hash_lookup = {}
     url_lookup = {}
 
-    for entry in ground_truth:
-        tw_hash_key = entry.get('product_key', '')
-        tw_url = entry.get('thaiwatsadu_url', '')
-        has_match = entry.get('has_homepro_match', False)
-        homepro_url = entry.get('homepro_url', '')
+    # Process each match group
+    for product_key, entries in match_groups.items():
+        # Find ThaiWatsadu entries
+        tw_entries = [e for e in entries if e['retailer'] == 'ThaiWatsadu']
 
-        # Skip entries without Thai Watsadu identifiers
-        if not tw_hash_key or not tw_url:
-            continue
+        # Find competitor entries (all non-ThaiWatsadu retailers)
+        competitor_entries = [e for e in entries if e['retailer'] != 'ThaiWatsadu']
 
-        # Build lookup dict with expected structure
-        lookup_data = {
-            'has_homepro_match': has_match,
-            'expected_urls': set([homepro_url]) if has_match and homepro_url else set(),
-            'tw_url': tw_url
-        }
+        # Process each ThaiWatsadu product
+        for tw_entry in tw_entries:
+            tw_url = tw_entry.get('url', '')
+            tw_hash_key = tw_entry.get('product_key', '')  # Note: In thaiwatsadu_products.json, this is a hash
 
-        # Store in both lookups for dual-lookup strategy
-        hash_lookup[tw_hash_key] = lookup_data
-        url_lookup[tw_url] = lookup_data
+            if not tw_url:
+                continue
+
+            # Build expected URLs and hash keys from competitors
+            expected_urls = set()
+            expected_hash_keys = set()
+            retailer_matches = defaultdict(list)
+
+            for comp_entry in competitor_entries:
+                comp_url = comp_entry.get('url', '')
+                comp_retailer = comp_entry.get('retailer', '')
+
+                if comp_url:
+                    expected_urls.add(comp_url)
+                    retailer_matches[comp_retailer].append(comp_url)
+
+                    # Try to extract hash key from URL (if product is from master files)
+                    # Hash keys are typically the last part of URLs or in product_key field
+                    comp_hash = comp_entry.get('product_key', '')
+                    if comp_hash:
+                        expected_hash_keys.add(comp_hash)
+
+            # Build lookup data
+            lookup_data = {
+                'has_match': len(competitor_entries) > 0,
+                'expected_urls': expected_urls,
+                'expected_hash_keys': expected_hash_keys,
+                'tw_url': tw_url,
+                'retailer_matches': dict(retailer_matches)
+            }
+
+            # Store in URL lookup (always available)
+            url_lookup[tw_url] = lookup_data
+
+            # Also store by hash key if available (from thaiwatsadu_products.json during runtime)
+            # This will be populated when we load the actual products
+            if tw_hash_key:
+                hash_lookup[tw_hash_key] = lookup_data
 
     return hash_lookup, url_lookup
 
@@ -297,14 +337,14 @@ def main():
     total_products_no_candidates = len(products_without_candidates)
     total_products_in_test = total_products_validated + total_products_no_candidates
 
-    # True positives: Found match and ground truth has HomePro match
-    # False positives: Found match but ground truth has NO HomePro match
-    # True negatives: No match and ground truth has NO HomePro match (CORRECT!)
-    # False negatives: No match but ground truth HAS HomePro match (MISSED!)
+    # True positives: Found match and ground truth has competitor matches
+    # False positives: Found match but ground truth has NO competitor matches
+    # True negatives: No match and ground truth has NO competitor matches (CORRECT!)
+    # False negatives: No match but ground truth HAS competitor matches (MISSED!)
 
     true_positives = 0  # Correct matches
     false_positives = 0  # Wrong matches (shouldn't exist)
-    true_negatives = 0  # Correct no-match (no HomePro in ground truth)
+    true_negatives = 0  # Correct no-match (no competitor matches in ground truth)
     false_negatives = 0  # Missed matches (should have found but didn't)
 
     total_matches_found = 0
@@ -344,39 +384,48 @@ def main():
         # Only count matches where is_match is True
         positive_matches = [m for m in validated if m.get('is_match', True)]
         has_match = len(positive_matches) > 0
-        should_have_match = gt_info['has_homepro_match']
+        should_have_match = gt_info['has_match']
         expected_urls = gt_info.get('expected_urls', set())
+        expected_hash_keys = gt_info.get('expected_hash_keys', set())  # Get expected hash keys
 
         if has_match and should_have_match:
             # We found matches, and ground truth says there should be matches
-            # But check if we matched the CORRECT URLs
+            # But check if we matched the CORRECT products (by URL or hash key)
             correct_match_count = 0
             wrong_match_items = []
 
             for match in positive_matches:
-                # Get candidate URL - auto_accepted has 'candidate' wrapper, validated_matches might not
+                # Get candidate data - auto_accepted has 'candidate' wrapper, validated_matches might not
                 candidate = match.get('candidate', match)
 
-                # URL is nested in candidate['product']['url']
+                # Extract candidate URL and hash key
                 candidate_url = ''
+                candidate_hash_key = ''
+
                 if 'product' in candidate:
                     candidate_url = candidate['product'].get('url', '')
+                    candidate_hash_key = candidate['product'].get('product_key', '')
                 else:
                     candidate_url = candidate.get('url', '')
+                    candidate_hash_key = candidate.get('product_key', '')
 
                 # Fallback: try product_key lookup if still no URL
-                if not candidate_url:
-                    candidate_key = candidate.get('product_key', '')
-                    candidate_url = product_url_map.get(candidate_key, '')
+                if not candidate_url and candidate_hash_key:
+                    candidate_url = product_url_map.get(candidate_hash_key, '')
 
                 # Normalize URL - remove query params and fragments for comparison
-                candidate_url_clean = candidate_url.split('?')[0].split('#')[0]
+                candidate_url_clean = candidate_url.split('?')[0].split('#')[0] if candidate_url else ''
                 expected_urls_clean = {url.split('?')[0].split('#')[0] for url in expected_urls}
 
-                if candidate_url_clean in expected_urls_clean:
+                # FIX: Check BOTH URL and hash key
+                # A match is correct if either the URL matches OR the hash key matches
+                url_matches = candidate_url_clean in expected_urls_clean if candidate_url_clean else False
+                hash_matches = candidate_hash_key in expected_hash_keys if candidate_hash_key else False
+
+                if url_matches or hash_matches:
                     correct_match_count += 1
                 else:
-                    # Wrong URL - matched but not in ground truth
+                    # Wrong match - neither URL nor hash key matches ground truth
                     wrong_match_items.append(match)
 
             # Count correct matches (each correct match is a true positive)
@@ -397,7 +446,7 @@ def main():
             total_matches_found += len(positive_matches)
 
         elif has_match and not should_have_match:
-            # Matched but ground truth has NO HomePro at all
+            # Matched but ground truth has NO competitor matches at all
             false_positives += len(positive_matches)
             total_matches_found += len(positive_matches)
             # Track all as wrong matches
@@ -433,7 +482,7 @@ def main():
             unknown_products += 1
             continue
 
-        should_have_match = gt_info['has_homepro_match']
+        should_have_match = gt_info['has_match']
 
         # No candidates = no match
         if should_have_match:
@@ -484,22 +533,22 @@ def main():
     table.add_row(
         "[bold green]✓ Correct Matches[/bold green]",
         f"[green]{true_positives}[/green]",
-        "Found match (ground truth has HomePro)"
+        "Found match (ground truth has matches)"
     )
     table.add_row(
         "[bold green]✓ Correct No-Match[/bold green]",
         f"[green]{true_negatives}[/green]",
-        "No match (ground truth has NO HomePro)"
+        "No match (ground truth has NO matches)"
     )
     table.add_row(
         "[bold red]✗ Wrong Matches[/bold red]",
         f"[red]{false_positives}[/red]",
-        "Found match (ground truth has NO HomePro)"
+        "Found match (ground truth has NO matches)"
     )
     table.add_row(
         "[bold red]✗ Missed Matches[/bold red]",
         f"[red]{false_negatives}[/red]",
-        "No match (ground truth HAS HomePro)"
+        "No match (ground truth HAS matches)"
     )
 
     if unknown_products > 0:
@@ -552,11 +601,22 @@ def main():
 
             console.print(f"  [cyan]Product:[/cyan] {product_key[:12]}...")
             for match in matches:
-                candidate_key = match.get('candidate_key', 'Unknown')
-                confidence = match.get('confidence', 0.0)
-                reasoning = match.get('reasoning', 'No reason')
+                # Extract candidate key from nested structure
+                candidate_obj = match.get('candidate', {})
+                if isinstance(candidate_obj, dict):
+                    # Try to get product_key from candidate.product or candidate directly
+                    candidate_product = candidate_obj.get('product', candidate_obj)
+                    candidate_key = candidate_product.get('product_key', 'Unknown')
+                    candidate_name = candidate_product.get('name', 'Unknown')[:40]
+                else:
+                    candidate_key = 'Unknown'
+                    candidate_name = 'Unknown'
 
-                console.print(f"    → [green]Match:[/green] {candidate_key[:12]}... "
+                confidence = match.get('confidence', 0.0)
+                # Auto-accepted uses 'reason', validated uses 'reasoning'
+                reasoning = match.get('reasoning', match.get('reason', 'No reason'))
+
+                console.print(f"    → [green]Match:[/green] {candidate_name}... "
                             f"([bold]{confidence:.0%}[/bold])")
                 console.print(f"      [dim]{reasoning[:80]}...[/dim]")
             console.print()
@@ -574,11 +634,20 @@ def main():
 
             console.print(f"  [cyan]Product:[/cyan] {product_key[:12]}...")
             for match in matches:
-                candidate_key = match.get('candidate_key', 'Unknown')
-                confidence = match.get('confidence', 0.0)
-                reasoning = match.get('reasoning', 'No reason')
+                # Extract candidate key from nested structure (same as above)
+                candidate_obj = match.get('candidate', {})
+                if isinstance(candidate_obj, dict):
+                    candidate_product = candidate_obj.get('product', candidate_obj)
+                    candidate_key = candidate_product.get('product_key', 'Unknown')
+                    candidate_name = candidate_product.get('name', 'Unknown')[:40]
+                else:
+                    candidate_key = 'Unknown'
+                    candidate_name = 'Unknown'
 
-                console.print(f"    → [red]Wrong Match:[/red] {candidate_key[:12]}... "
+                confidence = match.get('confidence', 0.0)
+                reasoning = match.get('reasoning', match.get('reason', 'No reason'))
+
+                console.print(f"    → [red]Wrong Match:[/red] {candidate_name}... "
                             f"([bold]{confidence:.0%}[/bold])")
                 console.print(f"      [dim]{reasoning[:80]}...[/dim]")
             console.print()
